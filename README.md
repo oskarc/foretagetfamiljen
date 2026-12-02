@@ -4,6 +4,10 @@ A small web app for two parents who share the work of running a home. It keeps t
 
 The name means "The Family Company". The interface is in Swedish.
 
+![The overview page: four key numbers, what there is to do in the next 14 days, who takes today's turns, and the plan for the week](docs/screenshots/oversikt.png)
+
+The overview page. The family in the pictures is made up.
+
 ## What it does
 
 | Page | What you use it for |
@@ -18,6 +22,24 @@ The name means "The Family Company". The interface is in Swedish.
 | **Inställningar** | Settings, such as the names of the two parents. |
 
 The app starts with a list of 89 common responsibilities in 13 areas, written for a family with young children. You hand them out, change them, and remove the ones that do not apply to you.
+
+## Screenshots
+
+**Veckomöte.** The weekly meeting, one step at a time. This step looks back at what you decided last time and what got done.
+
+![A weekly meeting on step 2 of 7: the notes from the last meeting, last week's plan, what was ticked off, what is late, and the question "Did we do what we said?"](docs/screenshots/veckomote.png)
+
+**Möten.** Trends from the saved meetings: how often you met, whether you did what you said, and how the responsibilities are shared over time.
+
+![The meetings page with a card for each kind of meeting and the trends below](docs/screenshots/moten.png)
+
+**Att göra.** What each person has to do, here within the next 14 days.
+
+![The to-do page with one list for each parent, one for both, and one for what has no owner](docs/screenshots/attgora.png)
+
+**Årshjul.** Everything that repeats during the year, month by month.
+
+![The year wheel with a count for each month, and a card for each month listing birthdays and yearly tasks](docs/screenshots/arshjul.png)
 
 ## Run it
 
