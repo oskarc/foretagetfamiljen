@@ -73,19 +73,26 @@ public class AnsvarTests
     }
 
     [Fact]
-    public async Task A_guide_line_becomes_one_plain_todo_however_many_clicks()
+    public void Upgrade_renames_and_turns_each_guide_line_into_one_todo_in_order_once()
     {
         using var db = NewDb();
-        var r = new Responsibility { Name = "Tvätt" };
-        db.Areas.Add(new Area { Name = "Test", Responsibilities = [r] });
+        var r = new Responsibility
+        {
+            Name = "Nattning",
+            Guide = new() { Tasks = "Bada\nTuras om enligt veckoschemat\nSaga", Intro = "I appens veckoschema ser ni vem." },
+            Todos = [new() { Title = "Bada", Done = true }],
+        };
+        db.Areas.Add(new Area { Name = "Test", Guide = new() { Ownership = "Fyll i veckoschemat i appen." }, Responsibilities = [r] });
         db.SaveChanges();
-        var page = new DetaljModel(db);
 
-        await page.OnPostAddLineAsync(r.Id, "Tvätta lakan");
-        await page.OnPostAddLineAsync(r.Id, "Tvätta lakan");
+        Seed.TodosFromGuides(db);
+        Seed.TodosFromGuides(db); // a second run adds nothing
 
-        var t = Assert.Single(db.Todos);
-        Assert.Equal(("Tvätta lakan", null, Repeat.None, false), (t.Title, t.Due, t.Repeat, t.Done));
+        var titles = db.Todos.AsNoTracking().OrderBy(t => t.Id).Select(t => t.Title).ToList();
+        Assert.Equal(["Bada", "Turas om", "Saga"], titles); // the done "Bada" is not added again
+        var saved = db.Responsibilities.AsNoTracking().Single();
+        Assert.Equal("På sidan Rutiner ser ni vem.", saved.Guide.Intro);
+        Assert.Equal("Fyll i sidan Rutiner.", db.Areas.AsNoTracking().Single().Guide.Ownership);
     }
 
     [Fact]

@@ -19,10 +19,13 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<FamilyDb>();
     // Copy the database before its schema changes, so a failed upgrade never costs the family's data.
     var file = db.Database.GetDbConnection().DataSource;
-    if (db.Database.GetPendingMigrations().Any() && File.Exists(file))
+    var pending = db.Database.GetPendingMigrations().ToList();
+    if (pending.Count > 0 && File.Exists(file))
         db.Database.ExecuteSql($"VACUUM INTO {file + DateTime.Now.ToString(".yyyyMMdd-HHmmss") + ".bak"}");
     db.Database.Migrate();
     Seed.Run(db);
+    // The empty migration marks that this database has had the upgrade, so it runs exactly once.
+    if (pending.Any(m => m.EndsWith("_GuideLinesAsTodos"))) Seed.TodosFromGuides(db);
 }
 
 if (!app.Environment.IsDevelopment())

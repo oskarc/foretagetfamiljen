@@ -176,4 +176,40 @@ public static class Seed
         }
         db.SaveChanges();
     }
+
+    // "Veckoschema" became "Rutiner". Applied in this order, longer phrases first; the Guide JSON files already use the result.
+    public static readonly (string From, string To)[] Renames =
+    [
+        ("I appens veckoschema ser ni", "På sidan Rutiner ser ni"),
+        ("Appens veckoschema visar", "Sidan Rutiner visar"),
+        ("veckoschemat i appen", "sidan Rutiner"),
+        (" enligt veckoschemat", ""), // "Turas om med nattningen" says enough
+        ("i veckoschemat", "på sidan Rutiner"),
+        ("veckoschemat", "sidan Rutiner"),
+        ("kan titta i schemat och veta", "kan titta där och veta"),
+        ("Din partner tittar i schemat och vet", "Din partner tittar där och vet"),
+    ];
+
+    static string? Renamed(string? s) => s is null ? null : Renames.Aggregate(s, (t, r) => t.Replace(r.From, r.To));
+
+    // Once per database (Program.cs runs it with the GuideLinesAsTodos migration), so to-dos the family deleted never come back.
+    // The new name goes into the texts first, then each "Vad ingår" line becomes a to-do of its responsibility.
+    // shortcut: Guide.Tasks stays in the database for responsibilities though it is no longer shown or edited there; clear it if it ever confuses.
+    public static void TodosFromGuides(FamilyDb db)
+    {
+        var areas = db.Areas.Include(a => a.Responsibilities.OrderBy(r => r.Id)).ThenInclude(r => r.Todos).ToList();
+        foreach (var g in areas.Select(a => a.Guide).Concat(areas.SelectMany(a => a.Responsibilities).Select(r => r.Guide)))
+            (g.Intro, g.Tasks, g.Value, g.Ownership) = (Renamed(g.Intro), Renamed(g.Tasks), Renamed(g.Value), Renamed(g.Ownership));
+        foreach (var r in areas.SelectMany(a => a.Responsibilities))
+        {
+            foreach (var t in r.Todos) t.Title = Renamed(t.Title)!;
+            var titles = r.Todos.Select(t => t.Title).ToHashSet();
+            foreach (var line in r.Guide.TaskLines)
+            {
+                var title = line.Length > 200 ? line[..200].TrimEnd() : line; // a to-do title holds 200 characters
+                if (titles.Add(title)) db.Todos.Add(new TodoItem { ResponsibilityId = r.Id, Title = title });
+            }
+        }
+        db.SaveChanges();
+    }
 }

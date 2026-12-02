@@ -27,7 +27,7 @@ public class OmradeModel(FamilyDb db) : PageModel
     async Task<bool> LoadAsync(int id)
     {
         var area = await db.Areas
-            .Include(a => a.Responsibilities.OrderBy(r => r.Id)).ThenInclude(r => r.Todos.Where(t => !t.Done))
+            .Include(a => a.Responsibilities.OrderBy(r => r.Id)).ThenInclude(r => r.Todos.Where(t => !t.Done && t.Due != null)) // counted on the cards; undated ones live on each responsibility's page
             .FirstOrDefaultAsync(a => a.Id == id);
         if (area is null) return false;
         Area = area;

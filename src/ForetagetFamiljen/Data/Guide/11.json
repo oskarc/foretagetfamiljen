@@ -10,7 +10,7 @@
     "Blicka framåt mot kommande veckor"
   ],
   "value": "Vardagen blir förutsägbar för både barn och vuxna, och ni slipper dagliga förhandlingar om vem som gör vad.",
-  "ownership": "Den som äger området håller i planeringen och ser till att veckoschemat i appen stämmer. Den andra föräldern kan titta i schemat och veta vad som gäller i stället för att själv bära veckan i huvudet.",
+  "ownership": "Den som äger området håller i planeringen och ser till att sidan Rutiner stämmer. Den andra föräldern kan titta där och veta vad som gäller i stället för att själv bära veckan i huvudet.",
   "responsibilities": [
     {
       "name": "Hålla familjekalendern uppdaterad",
@@ -34,24 +34,24 @@
         "Förbereda det som behövs, som matsäck eller gympapåse"
       ],
       "value": "Veckan börjar med en gemensam bild, och det mesta som annars blir stress löses innan det händer.",
-      "ownership": "Du tar initiativ till genomgången, har underlaget redo och ser till att det ni bestämmer hamnar i veckoschemat. Din partner behöver bara vara med en kvart."
+      "ownership": "Du tar initiativ till genomgången, har underlaget redo och ser till att det ni bestämmer hamnar på sidan Rutiner. Din partner behöver bara vara med en kvart."
     },
     {
       "name": "Planera hämtningar och lämningar",
-      "intro": "Vem som lämnar och hämtar på förskolan varje dag och vad som gäller när någon jobbar sent eller är bortrest. Appens veckoschema visar vem som har lämning, hämtning, middag och nattning varje dag.",
+      "intro": "Vem som lämnar och hämtar på förskolan varje dag och vad som gäller när någon jobbar sent eller är bortrest. Sidan Rutiner visar vem som har lämning, hämtning, middag och nattning varje dag.",
       "tasks": [
         "Lägga upp ett grundschema för veckan",
-        "Fylla i lämning och hämtning i veckoschemat",
+        "Fylla i lämning och hämtning på sidan Rutiner",
         "Justera vid resor, möten och sjukdom",
         "Meddela förskolan när någon annan hämtar",
         "Ha en reserv om någon blir sen"
       ],
       "value": "Barnen blir aldrig stående kvar på förskolan, och båda kan planera arbetsdagen efter ett schema som stämmer.",
-      "ownership": "Du ser till att veckoschemat i appen alltid är rätt och att ändringar stäms av direkt. Din partner tittar i schemat och vet vilka dagar hen lämnar eller hämtar, utan att behöva fråga."
+      "ownership": "Du ser till att sidan Rutiner alltid är rätt och att ändringar stäms av direkt. Din partner tittar där och vet vilka dagar hen lämnar eller hämtar, utan att behöva fråga."
     },
     {
       "name": "Morgonrutiner med barnen",
-      "intro": "Morgonen från väckning till lämning: frukost, påklädning, tandborstning och att komma iväg i tid. Appens veckoschema visar vem som har lämning, hämtning, middag och nattning varje dag.",
+      "intro": "Morgonen från väckning till lämning: frukost, påklädning, tandborstning och att komma iväg i tid. Sidan Rutiner visar vem som har lämning, hämtning, middag och nattning varje dag.",
       "tasks": [
         "Ha en fast ordning som barnen känner igen",
         "Lägga fram kläder och packa väskor kvällen innan",
@@ -59,19 +59,19 @@
         "Anpassa rutinen när barnen växer eller börjar skolan"
       ],
       "value": "Lugnare morgnar för alla och en dag som börjar bra för både barn och vuxna.",
-      "ownership": "Du utformar rutinen, justerar den när den inte fungerar och ser till att det som behövs är förberett. Den som har morgonen enligt veckoschemat kan följa rutinen utan att behöva tänka ut den."
+      "ownership": "Du utformar rutinen, justerar den när den inte fungerar och ser till att det som behövs är förberett. Den som har morgonen kan följa rutinen utan att behöva tänka ut den."
     },
     {
       "name": "Kvällsrutiner med barnen",
-      "intro": "Kvällen från middag till sömn: bad, tandborstning, saga och nattning. I appens veckoschema ser ni vem som har lämning, hämtning, middag och nattning varje dag.",
+      "intro": "Kvällen från middag till sömn: bad, tandborstning, saga och nattning. På sidan Rutiner ser ni vem som har lämning, hämtning, middag och nattning varje dag.",
       "tasks": [
         "Ha en förutsägbar ordning och fasta tider",
         "Förbereda morgondagen med kläder och väskor",
-        "Turas om med nattningen enligt veckoschemat",
+        "Turas om med nattningen",
         "Anpassa läggtiderna efter ålder och inför skolstarten"
       ],
       "value": "Barnen somnar lättare och sover bättre, och ni får en stund för er själva på kvällen.",
-      "ownership": "Du håller ihop rutinen och märker när den behöver ändras, till exempel inför skolstarten. Den som nattar enligt veckoschemat vet hur kvällen ska gå till utan att det måste förhandlas."
+      "ownership": "Du håller ihop rutinen och märker när den behöver ändras, till exempel inför skolstarten. Den som nattar vet hur kvällen ska gå till utan att det måste förhandlas."
     },
     {
       "name": "Planera bådas egentid",

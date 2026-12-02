@@ -12,20 +12,19 @@
         ("Försenat", Model.Upcoming.Where(t => t.Due < Model.Today).ToList()),
         ("Denna vecka", Model.Upcoming.Where(t => t.Due >= Model.Today && t.Due <= Model.Sunday).ToList()),
         ("Nästa vecka och framåt", Model.Upcoming.Where(t => t.Due > Model.Sunday).ToList()),
-        ("Utan datum", Model.Undated),
     };
 }
 
 <header class="page-head">
     <div class="head-row">
-        <h1 class="cap">@Model.Today.ToString("dddd d MMMM")</h1>
+        <h1 class="cap date-title">@Model.Today.ToString("dddd d MMMM")</h1>
         @* One group, so on a phone both buttons drop under the date together. *@
         <div class="d-flex gap-2">
             <a class="btn btn-sm btn-outline-secondary" asp-page="/Veckomote">Veckomöte</a>
             <a class="btn btn-sm btn-outline-secondary" asp-page="/Manadsmote">Månadsmöte</a>
         </div>
     </div>
-    <p>Vecka @Model.Week</p>
+    <p>@(Family.NamesAreDefault ? $"Vecka {Model.Week}" : $"Hej {Family.Name(Owner.Parent1)} och {Family.Name(Owner.Parent2)}, det är vecka {Model.Week}.")</p>
 </header>
 
 @if (Family.NamesAreDefault)
@@ -44,7 +43,7 @@
 }
 
 <div class="tiles">
-    <section class="panel tile">
+    <section class="tile@(Model.Overdue > 0 ? " late" : "")">
         <h2 class="label">Försenat</h2>
         <p class="value mb-1">@Model.Overdue</p>
         @if (Model.Overdue > 0)
@@ -56,19 +55,19 @@
             <p class="status status-good" data-icon="✓">Inget försenat</p>
         }
     </section>
-    <section class="panel tile">
+    <section class="tile">
         <h2 class="label">Kvar denna vecka</h2>
         <p class="value mb-1">@Model.ThisWeek</p>
         <p class="small text-muted mb-0">t.o.m. söndag @Model.Sunday.ToString("d MMM")</p>
     </section>
-    <section class="panel tile">
+    <section class="tile">
         <h2 class="label">Klart senaste 30 dagarna</h2>
         <p class="value mb-1">@Model.Done30</p>
         <p class="small text-muted mb-0">
             @(Model.Done30 == 0 ? "Bocka av att göra för att följa upp" : $"{Model.OnTime30 * 100 / Model.Done30} % i tid")
         </p>
     </section>
-    <section class="panel tile">
+    <section class="tile">
         <h2 class="label">Ej fördelade ansvar</h2>
         <p class="value mb-1">@unassigned <small>av @total</small></p>
         @if (unassigned > 0)
@@ -86,9 +85,9 @@
     <div class="col-xl-7">
         <section class="panel h-100">
             <h2>Att göra, närmaste 14 dagarna <a asp-page="/AttGora" asp-route-tid="14">Per person →</a></h2>
-            @if (Model.Upcoming.Count == 0 && Model.Undated.Count == 0)
+            @if (Model.Upcoming.Count == 0)
             {
-                <p class="empty">Inget att göra just nu. Lägg till under ett ansvar.</p>
+                <p class="empty">Inget att göra de närmaste 14 dagarna.</p>
             }
             @foreach (var (label, todos) in todoGroups.Where(g => g.Item2.Count > 0))
             {
@@ -105,7 +104,7 @@
 
     <div class="col-xl-5">
         <section class="panel mb-3">
-            <h2>Idag <a asp-page="/Schema">Veckoschema →</a></h2>
+            <h2>Idag <a asp-page="/Schema">Rutiner →</a></h2>
             <ul class="rows">
                 @foreach (var r in todayRoutines)
                 {
@@ -195,7 +194,7 @@
         <section class="panel h-100">
             <h2>Områden</h2>
             <div class="area-row head">
-                <span>Område</span><span>Ägare</span><span class="right">Fördelat</span><span class="right">Att göra</span>
+                <span>Område</span><span>Ägare</span><span class="right">Fördelat</span><span class="right">Med datum</span>
             </div>
             @foreach (var a in Model.Areas)
             {

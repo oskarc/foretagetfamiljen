@@ -1,10 +1,11 @@
 @* What an area or responsibility is about, what it involves, what it gives and what owning it means. *@
 @model Guide
 @{
-    // Set by the responsibility page only: there a "Vad ingår" line can be turned into a to-do.
-    var openTodos = ViewData["OpenTodos"] as HashSet<string>;
+    // Set by the responsibility page: there the "Vad ingår" lines are its to-dos, listed below the guide.
+    var tasksAreTodos = ViewData["TasksAreTodos"] is true;
+    var empty = tasksAreTodos ? string.IsNullOrWhiteSpace(Model.Intro + Model.Value + Model.Ownership) : Model.IsEmpty;
 }
-@if (Model.IsEmpty)
+@if (empty)
 {
     <p class="empty">Ingen beskrivning än. Skriv en under ”Redigera”.</p>
 }
@@ -16,32 +17,18 @@ else
             <p class="intro">@Model.Intro</p>
         }
         <div class="guide-grid">
-            <section>
-                <h3>Vad ingår</h3>
-                <ul>
-                    @foreach (var line in Model.TaskLines)
-                    {
-                        <li>
-                            @line
-                            @if (openTodos is not null)
-                            {
-                                var title = line.Length > 200 ? line[..200].TrimEnd() : line; // a to-do title holds 200 characters
-                                if (openTodos.Contains(title))
-                                {
-                                    <span class="small text-muted text-nowrap ms-1">tillagd</span>
-                                }
-                                else
-                                {
-                                    <form method="post" asp-page-handler="AddLine" class="d-inline ms-1">
-                                        <button name="title" value="@title" class="btn btn-link btn-sm p-0 border-0 align-baseline text-nowrap"
-                                                aria-label="Lägg till som att göra: @line">+ Att göra</button>
-                                    </form>
-                                }
-                            }
-                        </li>
-                    }
-                </ul>
-            </section>
+            @if (!tasksAreTodos)
+            {
+                <section>
+                    <h3>Vad ingår</h3>
+                    <ul>
+                        @foreach (var line in Model.TaskLines)
+                        {
+                            <li>@line</li>
+                        }
+                    </ul>
+                </section>
+            }
             <section>
                 <h3>Vad det ger familjen</h3>
                 <p>@Model.Value</p>

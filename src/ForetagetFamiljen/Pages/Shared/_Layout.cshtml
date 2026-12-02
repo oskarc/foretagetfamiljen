@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - FöretagetFamiljen</title>
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="~/fonts/FamiljenGrotesk-wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
@@ -14,7 +16,15 @@
 <body class="app">
     <a class="visually-hidden-focusable" href="#main">Hoppa till innehållet</a>
     <nav class="side" aria-label="Huvudmeny">
-        <a class="brand" asp-page="/Index">FöretagetFamiljen</a>
+        @* The logo: two parents as two circles, what they share is the overlap. *@
+        <a class="brand" asp-page="/Index">
+            <svg viewBox="0 0 40 26" aria-hidden="true">
+                <circle cx="13" cy="13" r="13" fill="#2a78d6" />
+                <circle cx="27" cy="13" r="13" fill="#eb6834" />
+                <path d="M20 2.05A13 13 0 0 1 20 23.95A13 13 0 0 1 20 2.05Z" fill="#1baf7a" />
+            </svg>
+            <span><span>Företaget</span> <span>Familjen</span></span>
+        </a>
         <ul>
             <li><a asp-page="/Index" aria-current="@Current("/Index")">Översikt</a></li>
             @* Weekly plan and the two meetings all belong to the meetings, so they light up Möten. *@
@@ -22,7 +32,7 @@
             <li><a asp-page="/AttGora" aria-current="@Current("/AttGora")">Att göra</a></li>
             <li><a asp-page="/Kalender/Index" aria-current="@Current("/Kalender")">Kalender</a></li>
             <li><a asp-page="/Arshjul" aria-current="@Current("/Arshjul")">Årshjul</a></li>
-            <li><a asp-page="/Schema" aria-current="@Current("/Schema")">Veckoschema</a></li>
+            <li><a asp-page="/Schema" aria-current="@Current("/Schema")">Rutiner</a></li>
             <li><a asp-page="/Ansvar/Index" aria-current="@Current("/Ansvar")">Ansvar</a></li>
             <li><a asp-page="/Installningar" aria-current="@Current("/Installningar")">Inställningar</a></li>
         </ul>

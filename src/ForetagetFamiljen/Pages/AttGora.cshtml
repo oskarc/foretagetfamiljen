@@ -25,8 +25,8 @@
         var dated = todos.Where(t => t.Due is not null).ToList();
         var undated = todos.Where(t => t.Due is null).ToList();
         <div class="col-lg-6">
-            <section class="panel h-100">
-                <h2>@Family.Chip(o) <span class="text-muted fw-normal">@todos.Count</span></h2>
+            <section class="panel h-100 o-@Family.Css(o)">
+                <h2 class="person-head">@Family.Chip(o) <span class="count">@dated.Count</span></h2>
                 @if (todos.Count == 0)
                 {
                     <p class="empty">Inget att göra @Model.InWords.</p>
@@ -42,13 +42,16 @@
                 }
                 @if (undated.Count > 0)
                 {
-                    <h3 class="day-label">Utan datum</h3>
-                    <ul class="rows">
-                        @foreach (var t in undated)
-                        {
-                            <partial name="_Todo" model="(t, true)" />
-                        }
-                    </ul>
+                    @* Only under "Allt": an undated to-do lives under its responsibility, so it starts folded away. *@
+                    <details class="edit mt-3">
+                        <summary>Utan datum (@undated.Count)</summary>
+                        <ul class="rows">
+                            @foreach (var t in undated)
+                            {
+                                <partial name="_Todo" model="(t, true)" />
+                            }
+                        </ul>
+                    </details>
                 }
                 @if (o == Owner.Unassigned)
                 {
@@ -59,4 +62,4 @@
     }
 </div>
 
-<p class="small text-muted">Nytt att göra lägger ni till under det <a asp-page="/Ansvar/Index">ansvar</a> det hör till.</p>
+<p class="small text-muted">Datum sätter ni under det <a asp-page="/Ansvar/Index">ansvar</a> det hör till. Där lägger ni också till nytt att göra.</p>

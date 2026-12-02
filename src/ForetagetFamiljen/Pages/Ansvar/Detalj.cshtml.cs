@@ -28,6 +28,7 @@ public class DetaljModel(FamilyDb db) : PageModel
         // A watcher is one of the parents, and only a shared responsibility has one.
         r.Watcher = item.Owner == Owner.Both && item.Watcher is Owner.Parent1 or Owner.Parent2 ? item.Watcher : Owner.Unassigned;
         r.Notes = item.Notes;
+        item.Guide.Tasks = r.Guide.Tasks; // not on the form: the "Vad ingår" lines are to-dos now
         r.Guide = item.Guide;
         await db.SaveChangesAsync();
         return RedirectToPage(new { id });
@@ -51,21 +52,6 @@ public class DetaljModel(FamilyDb db) : PageModel
         if (!await db.Responsibilities.AnyAsync(r => r.Id == id)) return NotFound();
         db.Todos.Add(new TodoItem { ResponsibilityId = id, Title = newTodo.Title.Trim(), Due = newTodo.Due, Repeat = newTodo.Repeat });
         await db.SaveChangesAsync();
-        return RedirectToPage(new { id });
-    }
-
-    // One click on a "Vad ingår" line: a plain to-do without date or repeat; Ändra sets those afterwards.
-    public async Task<IActionResult> OnPostAddLineAsync(int id, string? title)
-    {
-        title = title?.Trim();
-        if (string.IsNullOrEmpty(title) || title.Length > 200) return BadRequest();
-        if (!await db.Responsibilities.AnyAsync(r => r.Id == id)) return NotFound();
-        // Already an open to-do (a double click, a second tab): the line says "tillagd" when the page reloads.
-        if (!await db.Todos.AnyAsync(t => t.ResponsibilityId == id && !t.Done && t.Title == title))
-        {
-            db.Todos.Add(new TodoItem { ResponsibilityId = id, Title = title });
-            await db.SaveChangesAsync();
-        }
         return RedirectToPage(new { id });
     }
 
@@ -135,7 +121,7 @@ public class DetaljModel(FamilyDb db) : PageModel
     async Task<bool> LoadAsync(int id)
     {
         var item = await db.Responsibilities.Include(r => r.Area)
-            .Include(r => r.Todos.OrderBy(t => t.Done).ThenBy(t => t.Due == null).ThenBy(t => t.Due))
+            .Include(r => r.Todos.OrderBy(t => t.Done).ThenBy(t => t.Due == null).ThenBy(t => t.Due).ThenBy(t => t.Id))
             .FirstOrDefaultAsync(r => r.Id == id);
         if (item is null) return false;
         Item = item;

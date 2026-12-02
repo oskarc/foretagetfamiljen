@@ -14,7 +14,7 @@ public class IndexModel(FamilyDb db) : PageModel
     {
         Areas = await db.Areas.OrderBy(a => a.SortOrder)
             .Include(a => a.Responsibilities.OrderBy(r => r.Id))
-            .ThenInclude(r => r.Todos.Where(t => !t.Done))
+            .ThenInclude(r => r.Todos.Where(t => !t.Done && t.Due != null)) // counted next to each name; undated ones live on its page
             .ToListAsync();
         Balance = await db.OwnerCountsByRhythmAsync();
     }

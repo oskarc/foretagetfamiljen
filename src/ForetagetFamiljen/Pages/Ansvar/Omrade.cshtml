@@ -8,7 +8,7 @@
 <header class="page-head">
     <p class="crumb"><a asp-page="Index" asp-fragment="o@(Model.Area.Id)">← Alla områden</a></p>
     <h1>@Model.Area.Name</h1>
-    <p>@rs.Count(r => r.Owner != Owner.Unassigned) av @rs.Count ansvar fördelade · @rs.Sum(r => r.Todos.Count) att göra</p>
+    <p>@rs.Count(r => r.Owner != Owner.Unassigned) av @rs.Count ansvar fördelade@(rs.Any(r => r.Todos.Count > 0) ? $" · {rs.Sum(r => r.Todos.Count)} att göra med datum" : "")</p>
 </header>
 
 <div class="row g-3 mb-4">
@@ -42,7 +42,7 @@
             <p>@(r.Guide.Intro ?? "Ingen beskrivning än.")</p>
             <div class="d-flex justify-content-between align-items-center">
                 @Family.Chip(r.Owner)
-                <span class="small text-muted">@(r.Todos.Count == 0 ? "" : $"{r.Todos.Count} att göra")</span>
+                <span class="small text-muted">@(r.Todos.Count == 0 ? "" : $"{r.Todos.Count} att göra med datum")</span>
             </div>
         </a>
     }

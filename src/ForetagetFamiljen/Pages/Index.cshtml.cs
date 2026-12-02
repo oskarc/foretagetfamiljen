@@ -15,7 +15,6 @@ public class IndexModel(FamilyDb db) : PageModel
     public int Week => ISOWeek.GetWeekOfYear(Today.ToDateTime(TimeOnly.MinValue));
 
     public List<TodoItem> Upcoming { get; private set; } = [];
-    public List<TodoItem> Undated { get; private set; } = [];
     public List<CalendarEvent> Events { get; private set; } = [];
     public List<Routine> Routines { get; private set; } = [];
     public List<AreaStat> Areas { get; private set; } = [];
@@ -36,7 +35,6 @@ public class IndexModel(FamilyDb db) : PageModel
     {
         var open = db.Todos.Include(t => t.Responsibility).Where(t => !t.Done);
         Upcoming = await open.Where(t => t.Due <= Today.AddDays(14)).OrderBy(t => t.Due).ToListAsync();
-        Undated = await open.Where(t => t.Due == null).OrderBy(t => t.Id).ToListAsync();
         Events = await db.EventsBetween(Today, Today.AddDays(6)).ToListAsync();
         Routines = await db.RoutinesInOrder().ToListAsync();
         Plan = await db.WeekPlans.FindAsync(Schedule.MondayOf(Today));
@@ -59,7 +57,7 @@ public class IndexModel(FamilyDb db) : PageModel
                 a.Id,
                 a.Name,
                 Owners = a.Responsibilities.Select(r => r.Owner).ToList(),
-                Open = a.Responsibilities.SelectMany(r => r.Todos).Count(t => !t.Done),
+                Open = a.Responsibilities.SelectMany(r => r.Todos).Count(t => !t.Done && t.Due != null), // undated ones live under their responsibility
             }).ToListAsync();
         Areas = areas.Select(a => new AreaStat(a.Id, a.Name,
             a.Owners.GroupBy(o => o).ToDictionary(g => g.Key, g => g.Count()),

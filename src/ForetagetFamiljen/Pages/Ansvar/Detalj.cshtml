@@ -3,6 +3,8 @@
 @{
     ViewData["Title"] = Model.Item.Name;
     var onTime = Model.History.Count(c => c.OnTime);
+    // The guide's "Vad ingår" lines are this page's to-dos, so _Guide and _GuideFields leave them out.
+    ViewData["TasksAreTodos"] = true;
 }
 
 <header class="page-head">
@@ -19,13 +21,12 @@
     <div class="col-xl-8">
         <section class="panel mb-3">
             <h2>Vad ansvaret innebär</h2>
-            @* With this set, _Guide gives each "Vad ingår" line a button that adds it as a to-do. *@
-            @{ ViewData["OpenTodos"] = Model.Item.Todos.Where(t => !t.Done).Select(t => t.Title).ToHashSet(); }
             <partial name="_Guide" model="Model.Item.Guide" />
         </section>
 
         <section class="panel mb-3">
             <h2>Att göra</h2>
+            <p class="small text-muted">Det som ingår i ansvaret. Ta bort det som inte gäller er. Det som har ett datum syns också på sidan <a asp-page="/AttGora">Att göra</a>.</p>
             @if (Model.Item.Todos.Count == 0)
             {
                 <p class="empty">Inget att göra här just nu.</p>

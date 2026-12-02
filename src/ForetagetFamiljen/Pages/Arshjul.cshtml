@@ -27,7 +27,7 @@
 <section class="panel mb-3">
     <h2>Under året</h2>
     <div class="yr">
-        @* January at the top, clockwise. Each segment jumps to its month below; the count is text, so colour only marks the current month. *@
+        @* January at the top, clockwise. Each segment jumps to its month below; the count is text; the shade only repeats it (none, 1–2, 3 or more) and yellow marks the current month. *@
         <svg class="yr-wheel" viewBox="-100 -100 200 200" role="group" aria-label="Antal återkommande per månad">
             @for (var m = 1; m <= 12; m++)
             {
@@ -35,7 +35,7 @@
                 var mid = a0 + 15;
                 var (x, y) = (77 * Math.Cos(mid * Math.PI / 180), 77 * Math.Sin(mid * Math.PI / 180));
                 var n = Model.Months[m - 1].Count;
-                <a href="#m@(m)" class="@(m == today.Month ? "now" : null)" aria-label="@Count(m)">
+                <a href="#m@(m)" class="lv-@(n == 0 ? 0 : n < 3 ? 1 : 2)@(m == today.Month ? " now" : "")" aria-label="@Count(m)">
                     <title>@Count(m)</title>
                     <path d="M@(P(a0, R)) A@(F(R)) @(F(R)) 0 0 1 @(P(a0 + 30, R)) L@(P(a0 + 30, r)) A@(F(r)) @(F(r)) 0 0 0 @(P(a0, r))Z" />
                     <text x="@F(x)" y="@F(y - 8)">@(dtf.GetMonthName(m)[..3])</text>
@@ -125,10 +125,10 @@
     </div>
     <div class="col-lg-4">
         <section class="panel h-100" id="dag">
-            <h2>Varje dag <a asp-page="/Schema">Veckoschema →</a></h2>
+            <h2>Varje dag <a asp-page="/Schema">Rutiner →</a></h2>
             @if (Model.Daily.Count == 0)
             {
-                <p class="empty">Inga dagliga rutiner. Lägg till dem i veckoschemat.</p>
+                <p class="empty">Inga dagliga rutiner. Lägg till dem under Rutiner.</p>
             }
             <ul class="rows">
                 @foreach (var routine in Model.Daily)
@@ -145,7 +145,7 @@
                     </li>
                 }
             </ul>
-            <p class="small text-muted mt-2 mb-0">Vem som gör vad olika dagar står i veckoschemat.</p>
+            <p class="small text-muted mt-2 mb-0">Vem som gör vad olika dagar står under Rutiner.</p>
         </section>
     </div>
 </div>

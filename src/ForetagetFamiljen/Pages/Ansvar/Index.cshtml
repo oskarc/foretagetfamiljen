@@ -40,7 +40,7 @@
                             <a asp-page="Detalj" asp-route-id="@r.Id">@r.Name</a>
                             @if (r.Todos.Count > 0)
                             {
-                                <span class="small text-muted ms-1">@r.Todos.Count att göra</span>
+                                <span class="small text-muted ms-1">@r.Todos.Count att göra med datum</span>
                             }
                             @if (!string.IsNullOrWhiteSpace(r.Notes))
                             {

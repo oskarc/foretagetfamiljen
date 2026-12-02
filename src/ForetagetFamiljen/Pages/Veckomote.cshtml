@@ -132,9 +132,9 @@ else
                     // Each event of the coming days with its day, for the lists per parent.
                     var coming = Enumerable.Range(0, 8).Select(i => Model.Today.AddDays(i))
                         .SelectMany(d => Schedule.On(Model.Events, d).Select(e => (Day: d, Event: e))).ToList();
-                    <h2>Hur mycket tid har vi? <a asp-page="/Schema">Veckoschema →</a></h2>
+                    <h2>Hur mycket tid har vi? <a asp-page="/Schema">Rutiner →</a></h2>
                     <p class="meeting-ask">Titta på vad var och en har eget i veckan. Får båda egen tid, och blir det tid för er två?</p>
-                    <p class="small text-muted">Det var och en har eget i kalendern till och med @inAWeek, och passen i veckoschemat.</p>
+                    <p class="small text-muted">Det var och en har eget i kalendern till och med @inAWeek, och passen under Rutiner.</p>
                     @foreach (var o in new[] { Owner.Parent1, Owner.Parent2 })
                     {
                         var own = coming.Where(x => x.Event.Who == o).ToList();

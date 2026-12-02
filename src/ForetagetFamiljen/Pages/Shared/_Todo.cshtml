@@ -8,7 +8,7 @@
 <li>
     <form method="post" asp-page="/Ansvar/Detalj" asp-page-handler="Done" asp-route-id="@t.ResponsibilityId"
           asp-route-todoId="@t.Id" asp-route-returnUrl="@(Model.Overview ? (Context.Request.Path + Context.Request.QueryString).ToString() : null)">
-        <button class="btn btn-sm @(t.Done ? "btn-success" : "btn-outline-secondary")"
+        <button class="tick@(t.Done ? " done" : "")"
                 title="@(t.Done ? "Ångra" : t.Repeat == Repeat.None ? "Klar" : "Klar – flyttas till nästa gång")"
                 aria-label="@(t.Done ? "Markera som ej klar" : "Markera som klar"): @t.Title">✓</button>
     </form>
