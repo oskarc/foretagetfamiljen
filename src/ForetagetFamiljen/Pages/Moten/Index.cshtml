@@ -1,0 +1,217 @@
+@page
+@model ForetagetFamiljen.Pages.Moten.IndexModel
+@{
+    ViewData["Title"] = "Möten";
+    var t = Model.Trends;
+    var weekly = t.Weekly;
+    var followed = weekly.Where(m => m.Followed is not null).ToList();
+    var monthly = t.Meetings.Count(m => m.Kind == MeetingKind.Monthly);
+    var feels = new[]
+    {
+        (Who: Owner.Parent1, Answers: t.Meetings.Where(m => m.Feel1 is not null).Select(m => (m.HeldOn, Feel: m.Feel1!.Value)).ToList()),
+        (Who: Owner.Parent2, Answers: t.Meetings.Where(m => m.Feel2 is not null).Select(m => (m.HeldOn, Feel: m.Feel2!.Value)).ToList()),
+    };
+    var plans = new[] { ("Veckohandlat", t.Shoppers), ("Föreslagit helgen", t.Weekends) };
+}
+
+<header class="page-head">
+    <h1>Möten</h1>
+    <p>Veckomötet och månadsmötet, det ni har sparat och hur det har gått över tid.</p>
+</header>
+
+<div class="row g-3 mb-3">
+    @foreach (var c in Model.Cards)
+    {
+        var isWeekly = c.Kind == MeetingKind.Weekly;
+        var steps = Meetings.Steps(c.Kind).Length;
+        <div class="col-md-6">
+            <section class="panel h-100">
+                <h2>@c.Kind.Label()</h2>
+                <p class="mb-2">@(isWeekly ? "En kort avstämning varje vecka." : "En längre genomgång en gång i månaden.")</p>
+                @if (c.Open is { } open)
+                {
+                    <p class="text-muted">Pågår sedan @open.HeldOn.ToString("dddd d MMMM"), steg @(Math.Clamp(open.Step, 0, steps - 1) + 1) av @steps</p>
+                    <a class="btn btn-primary" asp-page="@(isWeekly ? "/Veckomote" : "/Manadsmote")">Fortsätt mötet</a>
+                }
+                else
+                {
+                    <p class="text-muted">
+                        @(c.Last is { } last ? $"Senast: {last:dddd d MMMM}, {MeetingTrends.Ago(last, Model.Today)}" : "Inget möte sparat än")
+                    </p>
+                    <a class="btn btn-primary" asp-page="@(isWeekly ? "/Veckomote" : "/Manadsmote")">@(isWeekly ? "Till veckomötet" : "Till månadsmötet")</a>
+                }
+            </section>
+        </div>
+    }
+</div>
+
+<section class="panel mb-3">
+    <h2>Trender</h2>
+    @if (t.Meetings.Count == 0)
+    {
+        <p class="empty">@(Model.History.Count == 0 ? "Trenderna visas när ni har sparat ert första möte." : $"Inget möte sparat de senaste {MeetingTrends.Weeks} veckorna.")</p>
+    }
+    else
+    {
+        <div class="trends">
+            <div class="trend">
+                <h3>Möten ni har hållit</h3>
+                <p>@t.HeldSentence</p>
+                <ol class="strip">
+                    @foreach (var (monday, held) in t.WeeksHeld)
+                    {
+                        var week = VeckomoteModel.WeekOf(monday);
+                        <li>
+                            <span class="strip-mark@(held ? " on" : "")" aria-hidden="true">@(held ? "✓" : "")</span>
+                            <span class="strip-cap" aria-hidden="true">v @week</span>
+                            <span class="visually-hidden">Vecka @week: @(held ? "veckomöte" : "inget veckomöte")</span>
+                        </li>
+                    }
+                </ol>
+                @if (monthly > 0)
+                {
+                    <p class="mt-2 mb-0">Månadsmöte @monthly @(monthly == 1 ? "gång" : "gånger") sedan @t.Since.ToString("d MMMM").</p>
+                }
+            </div>
+
+            @if (followed.Count > 0)
+            {
+                <div class="trend">
+                    <h3>Gjorde vi som vi sa?</h3>
+                    <p class="cap">@MeetingTrends.Tally(followed.Select(m => m.Followed!.Value), f => f.Label()).</p>
+                    <ol class="strip">
+                        @foreach (var m in followed)
+                        {
+                            <li>
+                                <span class="strip-mark lv-@((int)m.Followed!.Value)">@m.Followed.Value.Label()</span>
+                                <span class="strip-cap">@m.HeldOn.ToString("d'/'M")</span>
+                            </li>
+                        }
+                    </ol>
+                </div>
+            }
+
+            @if (weekly.Count > 0)
+            {
+                <div class="trend">
+                    <h3>Avbockat och sent</h3>
+                    <p>@t.DoneSentence</p>
+                    <table class="table table-sm caption-top mb-0">
+                        <caption class="small">Avbockat veckan före varje veckomöte, och det som var försenat när mötet hölls.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="fw-normal text-muted small">Möte</th>
+                                <th scope="col" class="fw-normal text-muted small text-end">Avbockat</th>
+                                <th scope="col" class="fw-normal text-muted small text-end">Varav sent</th>
+                                <th scope="col" class="fw-normal text-muted small text-end">Försenat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var m in weekly)
+                            {
+                                <tr>
+                                    <th scope="row" class="fw-normal">@m.HeldOn.ToString("d MMM")</th>
+                                    <td class="text-end num">@m.DoneCount</td>
+                                    <td class="text-end num">@m.LateCount</td>
+                                    <td class="text-end num">@m.OverdueCount</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            <div class="trend">
+                <h3>Fördelningen över tid</h3>
+                <p>@t.SplitSentence</p>
+                @foreach (var m in t.Split)
+                {
+                    var owned = MeetingTrends.Owned(m);
+                    <div class="split-row">
+                        <span>@m.HeldOn.ToString("d MMM")</span>
+                        <partial name="_Stack" model="owned" />
+                        <span>@m.Unowned ej fördelade</span>
+                        <span class="visually-hidden">@string.Join(", ", Family.Order.Select(o => $"{Family.Name(o)} {owned[o]}"))</span>
+                    </div>
+                }
+                <ul class="legend">
+                    @foreach (var o in Family.Order)
+                    {
+                        <li>@Family.Chip(o)</li>
+                    }
+                </ul>
+            </div>
+
+            @if (feels.Any(f => f.Answers.Count > 0))
+            {
+                <div class="trend">
+                    <h3>Hur det har känts</h3>
+                    <p>Era svar tillsammans: @MeetingTrends.Tally(feels.SelectMany(f => f.Answers.Select(a => a.Feel)), f => f.Label()).</p>
+                    <p class="small text-muted">Var och en svarar för sig, för att se hur det går över tid.</p>
+                    @foreach (var (who, answers) in feels.Where(f => f.Answers.Count > 0))
+                    {
+                        <h4 class="day-label">@Family.Chip(who)</h4>
+                        <ol class="strip">
+                            @foreach (var (day, feel) in answers)
+                            {
+                                <li>
+                                    <span class="strip-mark lv-@((int)feel)">@feel.Label()</span>
+                                    <span class="strip-cap">@day.ToString("d'/'M")</span>
+                                </li>
+                            }
+                        </ol>
+                    }
+                </div>
+            }
+
+            @if (t.Shoppers.Count > 0 || t.Weekends.Count > 0)
+            {
+                <div class="trend">
+                    <h3>Veckohandling och helg</h3>
+                    <p>Vem som har veckohandlat och föreslagit helgen, enligt veckoplanerna sedan @t.Since.ToString("d MMMM").</p>
+                    @foreach (var (label, counts) in plans.Where(p => p.Item2.Count > 0))
+                    {
+                        <h4 class="day-label">@label</h4>
+                        <partial name="_Stack" model="counts" />
+                        <ul class="legend mt-1">
+                            @foreach (var o in Family.Order.Where(counts.ContainsKey))
+                            {
+                                <li>@Family.Chip(o)<span class="num">: @counts[o] @(counts[o] == 1 ? "vecka" : "veckor")</span></li>
+                            }
+                        </ul>
+                    }
+                </div>
+            }
+        </div>
+    }
+</section>
+
+<section class="panel">
+    <h2>Tidigare möten</h2>
+    @if (Model.History.Count == 0)
+    {
+        <p class="empty">Inget möte sparat än.</p>
+    }
+    else
+    {
+        <ul class="rows">
+            @foreach (var m in Model.History)
+            {
+                var notes = m.Notes.Count;
+                <li>
+                    <span class="grow">
+                        <a class="cap d-inline-block" asp-page="Mote" asp-route-id="@m.Id">@m.HeldOn.ToString(m.HeldOn.Year == Model.Today.Year ? "dddd d MMMM" : "dddd d MMMM yyyy")</a>
+                        <span class="sub">
+                            @m.Kind.Label()
+                            @if (m.Followed is { } f)
+                            {
+                                <text>· Gjorde som vi sa: @f.Label().ToLower()</text>
+                            }
+                            · @(notes == 0 ? "inget skrivet" : notes == 1 ? "1 anteckning" : $"{notes} anteckningar")
+                        </span>
+                    </span>
+                </li>
+            }
+        </ul>
+    }
+</section>

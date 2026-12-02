@@ -1,0 +1,53 @@
+@page "{id:int}"
+@model OmradeModel
+@{
+    ViewData["Title"] = Model.Area.Name;
+    var rs = Model.Area.Responsibilities;
+}
+
+<header class="page-head">
+    <p class="crumb"><a asp-page="Index" asp-fragment="o@(Model.Area.Id)">← Alla områden</a></p>
+    <h1>@Model.Area.Name</h1>
+    <p>@rs.Count(r => r.Owner != Owner.Unassigned) av @rs.Count ansvar fördelade · @rs.Sum(r => r.Todos.Count) att göra</p>
+</header>
+
+<div class="row g-3 mb-4">
+    <div class="col-xl-8">
+        <section class="panel h-100">
+            <h2>Om området</h2>
+            <partial name="_Guide" model="Model.Area.Guide" />
+            <details class="edit mt-3" open="@(!ViewData.ModelState.IsValid)">
+                <summary>Redigera beskrivning</summary>
+                <form method="post" asp-page-handler="Save" asp-route-id="@Model.Area.Id">
+                    <partial name="_GuideFields" for="Area.Guide" />
+                    <button class="btn btn-primary">Spara</button>
+                </form>
+            </details>
+        </section>
+    </div>
+    <div class="col-xl-4">
+        <section class="panel h-100">
+            <h2>Vem äger vad</h2>
+            <partial name="_Fordelning" model="Model.Counts" />
+        </section>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">Ansvar i området</h2>
+<div class="cards">
+    @foreach (var r in rs)
+    {
+        <a class="panel" asp-page="Detalj" asp-route-id="@r.Id">
+            <h3>@r.Name</h3>
+            <p>@(r.Guide.Intro ?? "Ingen beskrivning än.")</p>
+            <div class="d-flex justify-content-between align-items-center">
+                @Family.Chip(r.Owner)
+                <span class="small text-muted">@(r.Todos.Count == 0 ? "" : $"{r.Todos.Count} att göra")</span>
+            </div>
+        </a>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

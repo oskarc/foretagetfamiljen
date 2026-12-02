@@ -1,0 +1,51 @@
+@* A meeting page before the meeting is started: what the meeting is, its agenda, the start button and the latest meetings held. *@
+@model MeetingPageModel
+@{
+    var weekly = Model.Kind == MeetingKind.Weekly;
+}
+<div class="meeting">
+    @if (Context.Request.Query.ContainsKey("sparat"))
+    {
+        <p class="status status-good mb-3" data-icon="✓" role="status">
+            Mötet är sparat. Bra jobbat.
+            @if (int.TryParse(Context.Request.Query["sparat"], out var saved))
+            {
+                <a asp-page="/Moten/Mote" asp-route-id="@saved">Se mötet</a>
+            }
+        </p>
+    }
+
+    <section class="panel mb-3">
+        <h2>Så går mötet till</h2>
+        <p>
+            @(weekly ? "En kort avstämning en gång i veckan, tillsammans." : "En längre genomgång en gång i månaden, tillsammans.")
+            Ni tar ett steg i taget. Det ni skriver sparas och kommer tillbaka i tillbakablicken på nästa möte.
+        </p>
+        <ol class="meeting-agenda">
+            @foreach (var s in Model.Steps)
+            {
+                <li><strong>@s.Title</strong> <span>@s.About</span></li>
+            }
+        </ol>
+        <form method="post" asp-page-handler="Start">
+            <button class="btn btn-primary btn-lg">@(weekly ? "Starta veckomötet" : "Starta månadsmötet")</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Senaste möten <a asp-page="/Moten/Index">Alla möten →</a></h2>
+        @if (Model.Recent.Count == 0)
+        {
+            <p class="empty">Inget möte sparat än.</p>
+        }
+        else
+        {
+            <ul class="rows">
+                @foreach (var m in Model.Recent)
+                {
+                    <partial name="_MeetingRow" model="m" />
+                }
+            </ul>
+        }
+    </section>
+</div>

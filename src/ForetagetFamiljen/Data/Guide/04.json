@@ -1,0 +1,91 @@
+{
+  "name": "Barnens fritid och sociala liv",
+  "intro": "Barnens aktiviteter, kompisar och kalas. Det mesta här bygger på kontakter med andra föräldrar och på att någon tar initiativ.",
+  "tasks": [
+    "Hitta aktiviteter som passar barnen och familjen",
+    "Ordna utrustning och skjutsar till aktiviteterna",
+    "Ta initiativ till lekträffar",
+    "Svara på kalasinbjudningar och fixa presenter",
+    "Planera barnens egna födelsedagar"
+  ],
+  "value": "Barnen får vänner och intressen utanför förskolan, utan att veckorna fylls av mer än familjen orkar med.",
+  "ownership": "Den som äger området har koll på vad barnen gör, vilka de leker med och vilka inbjudningar som väntar på svar. Den andra föräldern slipper vara den som i sista stund upptäcker att kalaset är i morgon.",
+  "responsibilities": [
+    {
+      "name": "Hitta och anmäla till aktiviteter",
+      "intro": "Simskola, dans, fotboll eller kulturskola. Många aktiviteter har anmälan inför varje termin och platserna tar ofta slut fort.",
+      "tasks": [
+        "Prata med barnen om vad de vill prova",
+        "Ta reda på vad som finns och när anmälan öppnar",
+        "Anmäla och betala terminsavgifter",
+        "Väga in tider, resvägar och familjens ork",
+        "Avsluta det som inte längre fungerar"
+      ],
+      "value": "Barnen får prova saker de tycker om, och ni väljer aktiviteter som går ihop med resten av veckan.",
+      "ownership": "Du bevakar anmälningsdatum, föreslår alternativ och ser till att anmälan och betalning blir gjorda. Din partner behöver inte hålla reda på när simskolan öppnar för höstterminen."
+    },
+    {
+      "name": "Utrustning till aktiviteter",
+      "intro": "Badkläder, fotbollsskor, danskläder eller hjälm. Varje aktivitet har sina saker som ska finnas, passa och vara packade.",
+      "tasks": [
+        "Ta reda på vad som behövs inför terminsstarten",
+        "Köpa, låna eller ärva utrustning",
+        "Byta ut det som blivit för litet eller gått sönder",
+        "Ha en packad väska för varje aktivitet"
+      ],
+      "value": "Barnen kommer till träningen med det de behöver och känner sig som en i gruppen.",
+      "ownership": "Du vet vad varje aktivitet kräver och ser till att det finns, passar och ligger packat. Den som skjutsar behöver bara ta väskan och gå."
+    },
+    {
+      "name": "Logistik kring aktiviteter",
+      "intro": "Vem skjutsar, vem hämtar och vem stannar och tittar. Aktiviteter efter förskolan behöver passa ihop med jobb, middag och syskon.",
+      "tasks": [
+        "Lägga in tider i familjekalendern",
+        "Fördela skjutsarna mellan er",
+        "Samåka med andra föräldrar när det går",
+        "Hålla koll på ändrade tider, inställda pass och avslutningar"
+      ],
+      "value": "Aktiviteterna blir en rolig del av veckan i stället för en daglig källa till stress.",
+      "ownership": "Du ser till att varje aktivitet har en vuxen som kör och hämtar, och fångar upp ändringar i tid. Din partner kan titta i kalendern och veta vad som gäller."
+    },
+    {
+      "name": "Ordna lekdejter",
+      "intro": "Att bjuda hem kompisar eller ordna så att barnen får leka hos andra. Förskolebarn behöver ofta en vuxen som tar första steget.",
+      "tasks": [
+        "Lyssna efter vilka barnen gärna leker med",
+        "Ta kontakt med andra föräldrar",
+        "Bestämma tid och vem som hämtar och lämnar",
+        "Bjuda tillbaka när barnet har varit hos någon"
+      ],
+      "value": "Barnen får fördjupa vänskaper utanför förskolan, och ni lär känna andra familjer i området.",
+      "ownership": "Du håller kontakten med andra föräldrar och tar initiativ till lekträffar då och då. Din partner behöver inte fundera på om ni är skyldiga någon en inbjudan."
+    },
+    {
+      "name": "Kompisars barnkalas och presenter",
+      "intro": "Inbjudningar som ska besvaras, presenter som ska köpas och kalas som ska passas in i helgen.",
+      "tasks": [
+        "Svara på inbjudningar i tid",
+        "Föra in kalaset i kalendern",
+        "Köpa och slå in en present inom en rimlig budget",
+        "Ha några presenter i reserv hemma",
+        "Ordna skjuts dit och hem"
+      ],
+      "value": "Barnen kan gå på kalas utan stress, och ni slipper springa till affären samma förmiddag.",
+      "ownership": "Du ser till att varje inbjudan får ett svar, att presenten finns och att någon skjutsar. Din partner behöver bara veta att kalaset står i kalendern."
+    },
+    {
+      "name": "Barnens egna födelsedagar",
+      "intro": "Firandet hemma på morgonen, kalas med kompisar och ofta ett eget firande med släkten.",
+      "tasks": [
+        "Bestämma form för kalaset tillsammans med barnet",
+        "Skicka inbjudningar och kolla om förskolan har regler för det",
+        "Planera mat, tårta och lekar",
+        "Köpa presenter från er",
+        "Bjuda släkten och samordna med dem",
+        "Kolla med förskolan hur de firar födelsedagar"
+      ],
+      "value": "Barnet får en födelsedag att minnas, och ni har tid att vara med i stället för att stressa.",
+      "ownership": "Du börjar planera i god tid, håller ihop gästlistan och fördelar uppgifterna så att din partner vet vad hen ska göra. Ingen behöver inse veckan innan att inbjudningarna aldrig skickades."
+    }
+  ]
+}

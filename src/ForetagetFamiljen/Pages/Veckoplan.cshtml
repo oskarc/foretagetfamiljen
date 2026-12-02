@@ -1,0 +1,20 @@
+@page "{monday:datetime?}"
+@model VeckoplanModel
+@{
+    ViewData["Title"] = "Veckans plan";
+}
+
+<header class="page-head">
+    <p class="crumb"><a asp-page="/Index">← Översikt</a></p>
+    <h1>Plan för vecka @VeckomoteModel.WeekOf(Model.Monday)</h1>
+    <p>@Model.Monday.ToString("d MMM") – @Model.Monday.AddDays(6).ToString("d MMM")</p>
+</header>
+
+<form method="post" class="panel narrow">
+    <partial name="_PlanFields" for="Plan" />
+    <button class="btn btn-primary mt-3">Spara</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

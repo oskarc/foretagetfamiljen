@@ -1,0 +1,117 @@
+{
+  "name": "Ekonomi och administration",
+  "intro": "Hushållets pengar och papper: budget, räkningar, abonnemang, försäkringar, lån, sparande och kontakter med myndigheter.",
+  "tasks": [
+    "Göra och följa upp hushållsbudgeten",
+    "Betala räkningar i tid",
+    "Se över abonnemang, försäkringar och lån",
+    "Sköta barnens sparande",
+    "Deklarera och hålla kontakt med myndigheter"
+  ],
+  "value": "Ekonomin blir förutsägbar, ni betalar inte för sådant ni inte använder och viktiga papper finns där de ska.",
+  "ownership": "Den som äger området har överblick över pengar, avtal och datum och tar upp större beslut med den andra. Ni har båda insyn, men bara en av er behöver bevaka förfallodagar och förnyelser.",
+  "responsibilities": [
+    {
+      "name": "Hushållsbudget",
+      "intro": "En plan för vad familjens pengar går till varje månad: fasta kostnader, mat, sparande och sådant som bara kommer en gång om året.",
+      "tasks": [
+        "Sammanställa inkomster och fasta utgifter",
+        "Komma överens om hur ni delar på kostnaderna",
+        "Följa upp utfallet varje månad",
+        "Planera för årliga utgifter som försäkringar och semester",
+        "Bygga upp en buffert för oväntade kostnader"
+      ],
+      "value": "Ni vet vad ni har råd med, kan spara mot gemensamma mål och slipper överraskningar i slutet av månaden.",
+      "ownership": "Du håller budgeten aktuell, följer upp den och tar upp det med din partner när något drar iväg. Din partner kan fatta vardagsbeslut om inköp utan att räkna på hela ekonomin."
+    },
+    {
+      "name": "Räkningar och gemensamma utgifter",
+      "intro": "Boendekostnad, el, förskoleavgift och andra räkningar som ska betalas i tid, plus fördelningen av det ni delar på.",
+      "tasks": [
+        "Betala räkningar i tid eller lägga upp autogiro",
+        "Godkänna e-fakturor",
+        "Kontrollera att beloppen stämmer",
+        "Fördela gemensamma utgifter enligt det ni kommit överens om",
+        "Se till att det finns pengar på det gemensamma kontot"
+      ],
+      "value": "Inga påminnelseavgifter, inga inkassokrav och en fördelning som ingen behöver diskutera varje månad.",
+      "ownership": "Du ser till att allt betalas i tid och att det gemensamma kontot räcker. Din partner behöver inte logga in på banken för att se om elräkningen är betald."
+    },
+    {
+      "name": "Abonnemang",
+      "intro": "Mobil, bredband, elavtal, strömningstjänster, tidningar och appar. Abonnemangen blir lätt fler och dyrare om ingen ser över dem.",
+      "tasks": [
+        "Ha en lista över alla abonnemang och vad de kostar",
+        "Säga upp det som inte används",
+        "Jämföra elavtal, mobil och bredband någon gång per år",
+        "Hålla koll på provperioder som övergår till betalning"
+      ],
+      "value": "Pengar som annars försvinner i små dragningar varje månad stannar i hushållet.",
+      "ownership": "Du vet vad familjen betalar för och ser över det regelbundet. Din partner behöver inte undra vad en okänd dragning på kontot är."
+    },
+    {
+      "name": "Försäkringar och försäkringsärenden",
+      "intro": "Hemförsäkring, barnförsäkring, livförsäkring och andra försäkringar familjen har, och de ärenden som uppstår när något händer.",
+      "tasks": [
+        "Se över att familjen har de försäkringar ni behöver",
+        "Jämföra villkor och pris med jämna mellanrum",
+        "Kolla vad kommunens olycksfallsförsäkring för barnen täcker",
+        "Anmäla skador och driva ärendena till slut",
+        "Spara kvitton och annan dokumentation"
+      ],
+      "value": "Familjen är skyddad när något händer, och ersättningen kommer utan att ärendet glöms bort på vägen.",
+      "ownership": "Du vet vilka försäkringar ni har och var villkoren finns, och driver ärenden tills de är avslutade. Din partner behöver inte sitta i telefonkö hos försäkringsbolaget eller leta efter kvitton."
+    },
+    {
+      "name": "Bolån och ränteförhandlingar",
+      "intro": "Att hålla koll på bolånet, bindningstider och amortering, och att förhandla räntan när det är läge.",
+      "tasks": [
+        "Bevaka när räntan ska bindas om",
+        "Jämföra räntor mellan banker",
+        "Förhandla med banken med andra erbjudanden som underlag",
+        "Se över amorteringen när förutsättningarna ändras"
+      ],
+      "value": "Lägre räntekostnad varje månad, vilket över tid kan bli mycket pengar.",
+      "ownership": "Du bevakar villkorsändringar och tar initiativ till att förhandla. Större beslut, som bindningstid, tar ni tillsammans, men din partner behöver inte hålla koll på när villkoren löper ut."
+    },
+    {
+      "name": "Barnens sparande",
+      "intro": "Ett regelbundet sparande till barnen, till exempel av barnbidraget, och beslut om hur pengarna ska sparas.",
+      "tasks": [
+        "Bestämma hur mycket ni sparar och till vad",
+        "Välja sparform tillsammans",
+        "Lägga upp en automatisk överföring",
+        "Se över sparandet någon gång per år",
+        "Ta hand om pengar barnen får i present"
+      ],
+      "value": "Barnen får en ekonomisk grund att stå på när de blir äldre, utan att ni behöver tänka på det varje månad.",
+      "ownership": "Du ser till att sparandet är igång, följer upp det och tar upp förändringar med din partner. Den andra föräldern behöver inte komma ihåg att föra över pengar."
+    },
+    {
+      "name": "Deklaration och ROT-avdrag",
+      "intro": "Deklarationen lämnas till Skatteverket på våren. Den behöver granskas och ibland kompletteras med avdrag, till exempel ROT-avdrag efter en renovering.",
+      "tasks": [
+        "Samla underlag som fakturor och kvitton under året",
+        "Granska de förifyllda uppgifterna i båda era deklarationer",
+        "Lägga till avdrag som saknas",
+        "Kontrollera att ROT- och RUT-avdragen stämmer",
+        "Lämna in i tid, senast i början av maj"
+      ],
+      "value": "Rätt skatt blir betald, ni får de avdrag ni har rätt till och slipper överraskande restskatt.",
+      "ownership": "Du samlar underlagen, påminner din partner om att godkänna sin deklaration och ser till att allt lämnas in i tid. Ingen behöver leta efter kvitton kvällen före sista dagen."
+    },
+    {
+      "name": "Myndighetskontakter",
+      "intro": "Kontakter med Försäkringskassan, Skatteverket, kommunen och Polisen, till exempel om föräldrapenning, barnbidrag, förskoleavgift och pass.",
+      "tasks": [
+        "Planera och ansöka om föräldrapenning",
+        "Lämna inkomstuppgift till kommunen för förskoleavgiften",
+        "Ansöka om pass eller nationellt id-kort till barnen hos Polisen",
+        "Anmäla flytt och andra ändringar till Skatteverket",
+        "Läsa brev från myndigheter i den digitala brevlådan"
+      ],
+      "value": "Ni får de ersättningar ni har rätt till, avgifterna blir rätt och inga ärenden blir liggande.",
+      "ownership": "Du vet vilka ärenden som pågår och vad som är nästa steg, och ser till att uppgifterna för er båda stämmer. Din partner behöver bara signera när det krävs."
+    }
+  ]
+}

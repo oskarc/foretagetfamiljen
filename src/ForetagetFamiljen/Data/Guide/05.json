@@ -1,0 +1,114 @@
+{
+  "name": "Mat och hushåll",
+  "intro": "Allt som har med mat och förbrukningsvaror att göra, från planering och inköp till matlagning, disk och påfyllning av toapapper.",
+  "tasks": [
+    "Planera veckans mat",
+    "Hålla koll på vad som finns hemma",
+    "Handla mat och förbrukningsvaror",
+    "Laga mat och hålla ordning i köket",
+    "Packa matsäckar och matlådor"
+  ],
+  "value": "Det finns mat på bordet varje kväll utan att någon behöver improvisera framför kylskåpet klockan fem, och ni köper mindre i onödan.",
+  "ownership": "Den som äger området ser till att det finns en plan, att den handlas hem och att den blir till mat. Den andra föräldern behöver inte fråga vad det blir till middag eller om det finns mjölk till frukosten.",
+  "responsibilities": [
+    {
+      "name": "Veckans matplanering",
+      "intro": "En plan för veckans middagar, gjord innan ni handlar. Planen styr inköpen och gör kvällarna enklare.",
+      "tasks": [
+        "Bestämma veckans middagar, gärna samma dag varje vecka",
+        "Ta hänsyn till vem som lagar mat och vilka kvällar som är fullbokade",
+        "Planera in rester och enkla kvällar",
+        "Skriva inköpslistan utifrån planen",
+        "Ha en lista med rätter som barnen gillar"
+      ],
+      "value": "Färre beslut i vardagen, mindre matsvinn och mindre stress när alla är hungriga.",
+      "ownership": "Du gör planen varje vecka och lägger den där ni båda ser den. Din partner kan laga kvällens middag utan att först behöva hitta på vad det ska bli."
+    },
+    {
+      "name": "Inventera kyl, frys och skafferi",
+      "intro": "Att veta vad som finns hemma innan ni planerar och handlar, och att använda det som snart blir för gammalt.",
+      "tasks": [
+        "Gå igenom kylen inför matplaneringen",
+        "Hålla ordning i frysen och skriva upp vad som finns",
+        "Fylla på baslagret med till exempel pasta, ris, mjöl och konserver",
+        "Ta vara på det som snart går ut"
+      ],
+      "value": "Mindre mat slängs, ni köper inte dubbelt och det finns alltid något att laga en stressig kväll.",
+      "ownership": "Du vet vad som finns och vad som håller på att ta slut. Din partner kan lita på att baslagret räcker och att inget ligger bortglömt längst in i kylen."
+    },
+    {
+      "name": "Matinköp",
+      "intro": "Den veckovisa storhandlingen och påfyllningar däremellan, i butik eller på nätet.",
+      "tasks": [
+        "Handla utifrån inköpslistan",
+        "Beställa hemleverans eller matkasse om det passar er",
+        "Göra kompletteringsköp under veckan",
+        "Ha en delad inköpslista som båda kan fylla på"
+      ],
+      "value": "Det som behövs finns hemma när det ska användas, och ni slipper små dyra vändor till affären varje dag.",
+      "ownership": "Du ser till att handlingen blir gjord, oavsett om du gör den själv eller ber din partner ta en vända. Den andra föräldern behöver bara skriva upp det som tar slut."
+    },
+    {
+      "name": "Matlagning",
+      "intro": "Att laga vardagsmiddagen och ibland mat i förväg. Den som lagar behöver inte vara samma person som planerar.",
+      "tasks": [
+        "Laga middag enligt veckans plan",
+        "Laga dubbla satser och frysa in",
+        "Ta hänsyn till barnens smak utan att laga flera rätter",
+        "Låta barnen hjälpa till med enkla moment"
+      ],
+      "value": "Familjen äter bra mat tillsammans, och storkok gör de kommande kvällarna lättare.",
+      "ownership": "Du ser till att det blir middag varje kväll, antingen genom att laga den själv eller genom att ni delar upp kvällarna i veckoschemat. Din partner behöver inte undra vem som står vid spisen i kväll."
+    },
+    {
+      "name": "Disk och köksordning",
+      "intro": "Disk, diskmaskin, avtorkade bänkar och ett kök som är redo för nästa måltid.",
+      "tasks": [
+        "Plocka i och ur diskmaskinen",
+        "Diska det som inte går i maskinen",
+        "Torka av bänkar och bord efter middagen",
+        "Bära ut soporna och byta disktrasor",
+        "Hålla kylskåpet rent"
+      ],
+      "value": "Köket är redo när frukosten ska fram, och morgonen börjar inte med att leta efter en ren skål.",
+      "ownership": "Du ser till att köket är i ordning varje kväll och delar gärna ut uppgifter som barnen klarar. Din partner slipper räkna efter vem som tömde diskmaskinen senast."
+    },
+    {
+      "name": "Hushållsartiklar",
+      "intro": "Förbrukningsvaror som toapapper, diskmedel, tvättmedel, soppåsar och batterier. Små saker som stoppar vardagen när de tar slut.",
+      "tasks": [
+        "Hålla koll på lagret av förbrukningsvaror",
+        "Köpa större förpackningar när det lönar sig",
+        "Ha en fast plats för reservlagret",
+        "Fylla på glödlampor, batterier och diskmaskinstabletter"
+      ],
+      "value": "Toapappret tar aldrig slut, och ingen behöver åka iväg sent på kvällen för att köpa tvättmedel.",
+      "ownership": "Du märker när lagret börjar sina och köper nytt innan något tar slut. Din partner kan räkna med att det alltid finns en extra rulle i förrådet."
+    },
+    {
+      "name": "Hygienprodukter",
+      "intro": "Tvål, schampo, tandkräm, blöjor, solskydd och annat som familjen använder i badrummet varje dag.",
+      "tasks": [
+        "Fylla på tandkräm, tvål och schampo",
+        "Köpa blöjor eller nattblöjor så länge de behövs",
+        "Ha solskydd och myggmedel inför sommaren",
+        "Byta tandborstar regelbundet",
+        "Ersätta hårsnoddar, kammar och nagelsaxar som försvinner"
+      ],
+      "value": "Badrummet fungerar morgon och kväll, och ingen behöver låna någon annans saker i nödfall.",
+      "ownership": "Du ser till att det som behövs finns i badrumsskåpet. Din partner ska inte behöva upptäcka den tomma tandkrämstuben mitt i kvällsrutinen."
+    },
+    {
+      "name": "Matlådor och matsäckar",
+      "intro": "Matsäck till förskolans utflykter, vattenflaskor och ibland matlådor till jobbet för de vuxna. Förskolan meddelar när barnen behöver ta med något.",
+      "tasks": [
+        "Hålla koll på dagar då barnet behöver matsäck",
+        "Packa matsäck och vattenflaska kvällen före",
+        "Ha matlådor och termos som fungerar",
+        "Planera de vuxnas matlådor utifrån middagsresterna"
+      ],
+      "value": "Barnet har med sig mat när förskolan går på utflykt, och de vuxna sparar både tid och pengar på lunchen.",
+      "ownership": "Du ser till att matsäcken är packad när den behövs och att det finns matlådor att ta med till jobbet. Din partner behöver inte upptäcka på morgonen att det är utflyktsdag."
+    }
+  ]
+}

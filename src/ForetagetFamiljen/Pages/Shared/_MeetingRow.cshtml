@@ -1,0 +1,9 @@
+@* One stored meeting in a list (ul.rows): its day, linking to the meeting, and the answer to "did we do as we said". *@
+@model Meeting
+<li>
+    <a class="grow cap" asp-page="/Moten/Mote" asp-route-id="@Model.Id">@Model.HeldOn.ToString("dddd d MMMM")</a>
+    @if (Model.Followed is { } followed)
+    {
+        <span class="small text-muted">Gjorde som vi sa: @followed.Label().ToLower()</span>
+    }
+</li>

@@ -1,0 +1,103 @@
+{
+  "name": "Bilen",
+  "intro": "Allt som håller bilen laglig, säker och körbar: service, besiktning, däck, försäkring, bränsle och barnens bilstolar.",
+  "tasks": [
+    "Hålla koll på service och besiktning",
+    "Byta däck i rätt tid",
+    "Ha en försäkring som passar",
+    "Ta hand om reparationer",
+    "Hålla bilen tankad och någorlunda ren",
+    "Se till att bilstolarna passar barnen"
+  ],
+  "value": "Bilen fungerar när ni behöver den, är säker för barnen och ger färre dyra överraskningar.",
+  "ownership": "Den som äger området har koll på datum, varningslampor och däck och agerar innan något blir akut. Den andra föräldern kan sätta sig i bilen och köra utan att fundera på när den senast var på verkstad.",
+  "responsibilities": [
+    {
+      "name": "Service och besiktning",
+      "intro": "Regelbunden service enligt bilens serviceprogram och kontrollbesiktning när det är dags. Hos Transportstyrelsen kan du se när bilen senast ska besiktas.",
+      "tasks": [
+        "Hålla koll på när service och besiktning ska göras",
+        "Boka tid och lämna in bilen",
+        "Åtgärda eventuella anmärkningar i tid",
+        "Spara serviceprotokoll och kvitton"
+      ],
+      "value": "Bilen håller längre, behåller sitt värde och får inte körförbud.",
+      "ownership": "Du bevakar datumen, bokar tid och ser till att bilen kommer dit. Din partner ska inte behöva upptäcka ett körförbud samma dag som hen ska skjutsa till simskolan."
+    },
+    {
+      "name": "Däckbyte och däckinköp",
+      "intro": "Byte mellan sommar- och vinterdäck och nya däck när de gamla är slitna. Vid vinterväglag krävs vinterdäck från 1 december till 31 mars.",
+      "tasks": [
+        "Boka däckbyte i god tid före säsongen",
+        "Kontrollera mönsterdjupet, minst 3 mm på vinterdäck",
+        "Köpa nya däck när det behövs",
+        "Förvara däcken hemma eller på däckhotell",
+        "Efterdra hjulmuttrarna efter bytet"
+      ],
+      "value": "Ni kör säkert i alla väder och slipper köerna till däckverkstaden första snödagen.",
+      "ownership": "Du bokar bytet innan rusningen börjar och vet när däcken behöver bytas ut. Din partner kan köra till förskolan en frostig morgon utan att oroa sig för väglaget."
+    },
+    {
+      "name": "Bilförsäkring",
+      "intro": "Trafikförsäkring är obligatorisk, och de flesta har dessutom halv- eller helförsäkring. Villkor och pris är värda att se över ibland.",
+      "tasks": [
+        "Se till att försäkringen förnyas",
+        "Jämföra pris och villkor inför förnyelsen",
+        "Kontrollera självrisker och vad som ingår",
+        "Anmäla skador och följa ärendet till slut"
+      ],
+      "value": "Ni är skyddade vid olyckor och stöld och betalar inte mer än ni behöver.",
+      "ownership": "Du vet vilken försäkring bilen har, vad den täcker och när den förnyas, och sköter skadeanmälan om något händer. Din partner behöver inte leta efter försäkringsbrevet efter en parkeringsskada."
+    },
+    {
+      "name": "Reparationer och underhåll",
+      "intro": "Varningslampor, konstiga ljud, torkarblad, lampor och spolarvätska. Det som behöver göras mellan servicetillfällena.",
+      "tasks": [
+        "Ta varningslampor och ljud på allvar och boka verkstad",
+        "Byta torkarblad och trasiga lampor",
+        "Fylla på spolarvätska och kontrollera oljan",
+        "Kontrollera lufttrycket i däcken",
+        "Begära offert och jämföra verkstäder vid större jobb"
+      ],
+      "value": "Små fel blir inte stora, och bilen är säker att köra med barnen i baksätet.",
+      "ownership": "Du reagerar på varningar, åtgärdar småsaker och ser till att större fel kommer till verkstaden. Din partner kan säga att det låter konstigt och sedan släppa det."
+    },
+    {
+      "name": "Tankning",
+      "intro": "Att det finns bränsle eller laddning i bilen, så att ingen står med tom tank en stressig morgon.",
+      "tasks": [
+        "Tanka eller ladda innan det blir lågt",
+        "Fylla på inför längre resor",
+        "Ha betalkort eller laddbricka lätt tillgängligt",
+        "Hålla koll på vad bränslet kostar i hushållsbudgeten"
+      ],
+      "value": "Bilen är redo när den behövs, och morgonen störs inte av ett oplanerat stopp.",
+      "ownership": "Du ser till att tanken aldrig är nästan tom när den andra ska köra. Din partner kan ta bilen utan att först kontrollera mätaren."
+    },
+    {
+      "name": "Biltvätt och städning",
+      "intro": "Tvätt av bilen utvändigt och städning invändigt, där smulor, sand och glömda vantar samlas.",
+      "tasks": [
+        "Tvätta bilen i en biltvätt med jämna mellanrum",
+        "Spola bort vägsaltet under vintern",
+        "Dammsuga och plocka ur skräp",
+        "Torka av bilstolarna och tvätta klädseln vid behov"
+      ],
+      "value": "Bilen blir trevligare att åka i, rostar mindre och behåller sitt värde.",
+      "ownership": "Du ser till att bilen tvättas och städas regelbundet. Din partner behöver inte börja varje bilresa med att rensa baksätet."
+    },
+    {
+      "name": "Barnens bilstolar",
+      "intro": "Att bilstolarna passar barnens längd och vikt och sitter rätt. I Sverige rekommenderas bakåtvänt åkande så länge som möjligt, minst till fyra års ålder.",
+      "tasks": [
+        "Kontrollera att stolen passar barnets längd och vikt",
+        "Byta till bältesstol eller bälteskudde vid rätt tidpunkt",
+        "Montera rätt och kontrollera förankringen",
+        "Stänga av krockkudden om barnet sitter bakåtvänt fram",
+        "Ordna stol när någon annan ska skjutsa"
+      ],
+      "value": "Barnen åker så säkert som möjligt, och det finns alltid en fungerande stol, även när mormor ska hämta.",
+      "ownership": "Du vet vilken stol varje barn behöver nu och härnäst och ser till att den sitter rätt. Din partner kan spänna fast barnen utan att undra om stolen fortfarande passar."
+    }
+  ]
+}

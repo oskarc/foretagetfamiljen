@@ -1,0 +1,75 @@
+﻿@page "{id:int?}"
+@model HandelseModel
+@{
+    ViewData["Title"] = Model.IsNew ? "Ny händelse" : "Ändra händelse";
+}
+
+<header class="page-head">
+    <p class="crumb"><a asp-page="Index" asp-route-datum="@Schedule.NextOn(Model.Item, Schedule.Today).ToString("yyyy-MM-dd")">← Veckan</a></p>
+    <h1>@ViewData["Title"]</h1>
+</header>
+
+<div class="panel narrow">
+    <form method="post" class="mb-4">
+        <div class="mb-3">
+            <label asp-for="Item.Title" class="form-label">Vad</label>
+            <input asp-for="Item.Title" class="form-control" placeholder="T.ex. Simning, Tandläkare, Hämta på förskolan" />
+            <span asp-validation-for="Item.Title" class="text-danger"></span>
+        </div>
+        <div class="row g-2 mb-3">
+            <div class="col-md-6">
+                <label asp-for="Item.Date" class="form-label">Datum</label>
+                <input asp-for="Item.Date" type="date" class="form-control" />
+                <span asp-validation-for="Item.Date" class="text-danger"></span>
+            </div>
+            <div class="col-6 col-md-3">
+                <label asp-for="Item.Start" class="form-label">Från</label>
+                <input asp-for="Item.Start" type="time" class="form-control" step="60" />
+                <span asp-validation-for="Item.Start" class="text-danger"></span>
+            </div>
+            <div class="col-6 col-md-3">
+                <label asp-for="Item.End" class="form-label">Till</label>
+                <input asp-for="Item.End" type="time" class="form-control" step="60" />
+                <span asp-validation-for="Item.End" class="text-danger"></span>
+            </div>
+            <div class="form-text">Lämna tiderna tomma för en heldagshändelse.</div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Item.Who" class="form-label">Vem tar det</label>
+            <select asp-for="Item.Who" asp-items="Family.OwnerOptions()" class="form-select"></select>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="Item.RepeatWeekly" class="form-check-input" />
+            <label asp-for="Item.RepeatWeekly" class="form-check-label">Upprepa varje vecka</label>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="Item.RepeatYearly" class="form-check-input" aria-describedby="yearly-help" />
+            <label asp-for="Item.RepeatYearly" class="form-check-label">Upprepa varje år</label>
+            <div id="yearly-help" class="form-text">För födelsedagar och årsdagar. De visas på sidan Månadsmöte i god tid före.</div>
+            <span asp-validation-for="Item.RepeatYearly" class="text-danger"></span>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="Item.Vab" class="form-check-input" aria-describedby="vab-help" />
+            <label asp-for="Item.Vab" class="form-check-label">VAB (hemma med sjukt barn)</label>
+            <div id="vab-help" class="form-text">VAB-dagar räknas per förälder på sidan Månadsmöte. Välj därför den förälder som är hemma under Vem tar det.</div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Item.Notes" class="form-label">Anteckningar</label>
+            <textarea asp-for="Item.Notes" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Item.Notes" class="text-danger"></span>
+        </div>
+        <button class="btn btn-primary">Spara</button>
+    </form>
+
+    @if (!Model.IsNew)
+    {
+        <form method="post" asp-page-handler="Delete"
+              onsubmit="return confirm(@(Model.Item.RepeatWeekly ? "'Ta bort händelsen? Den försvinner från alla veckor.'" : Model.Item.RepeatYearly ? "'Ta bort händelsen? Den försvinner från alla år.'" : "'Ta bort händelsen?'"))">
+            <button class="btn btn-sm btn-outline-danger">Ta bort händelsen</button>
+        </form>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

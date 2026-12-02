@@ -1,0 +1,82 @@
+{
+  "name": "Barnens hälsa",
+  "intro": "Barnens tänder, vårdbesök, vaccinationer och mediciner, och hur ni löser vardagen när de blir sjuka.",
+  "tasks": [
+    "Hålla koll på kallelser från BVC och tandvården",
+    "Boka och följa med på vårdbesök",
+    "Hålla husapoteket påfyllt",
+    "Samordna vem som stannar hemma vid sjukdom",
+    "Veta var recept, journaler och vaccinationsuppgifter finns"
+  ],
+  "value": "Barnen får den vård de behöver i tid, och sjukdagar blir hanterbara i stället för kaotiska.",
+  "ownership": "Den som äger området har överblicken: vet när nästa besök är, har koll på vaccinationerna och kan svara när vården ställer frågor. Den andra föräldern behöver inte komma ihåg kallelser eller leta efter febernedsättande mitt i natten.",
+  "responsibilities": [
+    {
+      "name": "Tandläkare",
+      "intro": "Barn kallas regelbundet till tandvården, oftast folktandvården om ni inte har valt en annan klinik. Tandvården för barn är avgiftsfri.",
+      "tasks": [
+        "Hålla koll på kallelser och boka om vid behov",
+        "Följa med på besöken",
+        "Följa upp råd om tandborstning och fluor",
+        "Byta tandborstar och köpa barntandkräm",
+        "Kontakta tandvården vid skador eller tandvärk",
+        "Stå som första kontakt hos tandvården, så att kallelserna kommer till dig"
+      ],
+      "value": "Problem upptäcks tidigt, och barnen vänjer sig vid tandvården innan något gör ont.",
+      "ownership": "Du bevakar kallelserna, ser till att tiderna passar och tar med dig hem det tandvården säger. Din partner behöver inte hålla reda på när barnen var där senast."
+    },
+    {
+      "name": "Vårdbesök",
+      "intro": "Hälsobesök på BVC, besök på vårdcentralen och kontakt med vården när barnet är sjukt eller har skadat sig. På 1177 får ni hjälp att bedöma vart ni ska vända er.",
+      "tasks": [
+        "Boka och gå på BVC:s hälsobesök",
+        "Ringa 1177 eller vårdcentralen vid sjukdom",
+        "Följa med på besök och anteckna vad som sägs",
+        "Hålla koll på remisser och återbesök",
+        "Ha uppgifter om allergier och tidigare sjukdomar samlade",
+        "Stå som första kontakt hos vårdcentralen och BVC"
+      ],
+      "value": "Barnen får rätt vård i tid, och det finns en förälder som har hela bilden när vården ställer frågor.",
+      "ownership": "Du håller ihop barnens vårdkontakter, vet vilka återbesök som väntar och följer upp det vården har sagt. Om din partner måste åka akut med barnet finns historiken samlad, så hen inte behöver ha den i huvudet."
+    },
+    {
+      "name": "Vaccinationer",
+      "intro": "Barnen erbjuds vaccinationer enligt det nationella vaccinationsprogrammet, på BVC fram till skolstarten och sedan via elevhälsan. Till det kommer vissa vaccin som ni själva tar ställning till.",
+      "tasks": [
+        "Ha koll på vilka vaccinationer som är gjorda och vilka som väntar",
+        "Boka vaccinationstider på BVC",
+        "Ta ställning till influensa- och TBE-vaccin, kolla vad som gäller i er region",
+        "Kolla vaccinationer i god tid före utlandsresor",
+        "Ha vaccinationsuppgifterna lätta att hitta"
+      ],
+      "value": "Barnen får sitt skydd i rätt tid, och ni slipper stress inför resor eller när vården frågar.",
+      "ownership": "Du vet var barnen befinner sig i programmet och ser till att inget faller bort när ansvaret går över från BVC till skolan. Din partner behöver inte fundera på om en dos har missats."
+    },
+    {
+      "name": "Mediciner och apoteksinköp",
+      "intro": "Husapoteket med febernedsättande, plåster och annat som behövs när barnen blir sjuka eller skadar sig, plus receptbelagd medicin som ska hämtas ut och ges rätt.",
+      "tasks": [
+        "Hålla husapoteket påfyllt med läkemedel i barndoser",
+        "Ha termometer, plåster och koksaltlösning hemma",
+        "Kontrollera utgångsdatum och lämna gamla läkemedel till apoteket",
+        "Hämta ut recept och hålla koll på uttag som finns kvar",
+        "Ge medicin enligt ordination och skriva upp tiderna"
+      ],
+      "value": "När febern kommer klockan två på natten finns det som behövs hemma, och ingen behöver leta upp ett apotek som har öppet.",
+      "ownership": "Du ser till att husapoteket är komplett och att mediciner ges rätt. Din partner kan räkna med att det finns febernedsättande i rätt styrka och vet var det står."
+    },
+    {
+      "name": "Samordna VAB",
+      "intro": "När barnet är sjukt behöver någon stanna hemma. Arbetsgivaren ska få veta, och ersättningen, tillfällig föräldrapenning, söker ni hos Försäkringskassan.",
+      "tasks": [
+        "Bestämma vem som stannar hemma, gärna dag för dag",
+        "Meddela arbetsgivaren och sjukanmäla barnet på förskolan",
+        "Begära ersättning hos Försäkringskassan när barnet är friskt",
+        "Ha en reservplan med släkt eller vänner",
+        "Se till att VAB-dagarna fördelas rimligt mellan er över tid"
+      ],
+      "value": "Sjukdagar löses snabbt och rättvist, ingen går miste om ersättning och båda kan planera jobbet så gott det går.",
+      "ownership": "Du ser till att det finns en tydlig plan för vem som stannar hemma, att ersättningen söks och att fördelningen blir rimlig över tid. Din partner behöver inte förhandla fram varje sjukdag från början."
+    }
+  ]
+}

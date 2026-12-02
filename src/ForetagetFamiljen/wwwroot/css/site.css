@@ -1,0 +1,291 @@
+/* FöretagetFamiljen. Owner colours are validated (dataviz validator, light surface); text never uses them. */
+:root {
+  --page: #f9f9f7;
+  --card: #fcfcfb;
+  --sunk: #f1f0eb;
+  --line: #e1e0d9;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65; /* 4.7:1 on --sunk, 5.3:1 on --card: small text stays readable */
+  --p1: #2a78d6;
+  --p2: #eb6834;
+  --both: #1baf7a;
+  --good: #0ca30c;
+  --warning: #fab219;
+  --critical: #d03b3b;
+  --bs-body-bg: var(--page);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-border-color: var(--line);
+  --bs-secondary-color: var(--ink-2);
+  --bs-link-color-rgb: 10, 88, 202; /* Bootstrap's #0d6efd is 4.4:1 here, too light for small links */
+  --bs-link-hover-color-rgb: 8, 66, 152;
+}
+
+.btn:focus-visible, .form-control:focus, .form-select:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 .1rem #fff, 0 0 0 .25rem #258cfb;
+}
+
+/* App shell: sidebar + content */
+.app { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); min-height: 100vh; }
+.side { border-right: 1px solid var(--line); padding: 1.25rem .75rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--card); }
+.side .brand { display: block; font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; padding: 0 .75rem; margin-bottom: 1.5rem; }
+.side ul { list-style: none; padding: 0; margin: 0; }
+.side li a { display: block; padding: .45rem .75rem; border-radius: .5rem; color: var(--ink-2); text-decoration: none; }
+.side li a:hover { background: var(--sunk); color: var(--ink); }
+.side li a[aria-current] { background: #e9e8e2; color: var(--ink); font-weight: 600; }
+.side-people { margin-top: 2rem !important; padding: 0 .75rem !important; display: grid; gap: .35rem; }
+.content { padding: 1.75rem 2rem 3rem; max-width: 92rem; }
+@media (max-width: 768px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } /* rows: a short page must not stretch the menu */
+  .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .side ul:first-of-type { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .side-people { display: none !important; }
+  .content { padding: 1rem; }
+}
+
+/* Page header and panels */
+.page-head { margin-bottom: 1.5rem; }
+.page-head h1 { font-size: 1.6rem; font-weight: 650; margin: 0; }
+.cap::first-letter { text-transform: uppercase; } /* "Tisdag 1 december": Swedish keeps month names lower case */
+.page-head p { color: var(--ink-2); margin: .25rem 0 0; }
+.page-head .crumb { font-size: .875rem; margin-bottom: .25rem; }
+.head-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.head-row h1 { margin-right: auto; }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem 1.25rem; }
+.panel > h2, .panel-title { font-size: 1rem; font-weight: 600; margin: 0 0 .75rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.panel > h2 a, .panel-title a { font-size: .85rem; font-weight: 400; }
+.narrow { max-width: 40rem; }
+.empty { color: var(--muted); margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Stat tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.tile .label { color: var(--ink-2); font-size: .875rem; }
+.tile .value { font-size: 2.25rem; font-weight: 650; line-height: 1.15; font-variant-numeric: proportional-nums; }
+.tile .value small { font-size: 1rem; font-weight: 400; color: var(--muted); }
+@media (max-width: 576px) {
+  /* Two by two, so the to-do list starts on the first screen */
+  .tiles { grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .tile { padding: .75rem .85rem; }
+  .tile .value { font-size: 1.75rem; }
+}
+
+/* Status: always icon + label, never colour alone */
+.status { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; color: var(--ink-2); margin: 0; }
+.status::before { content: attr(data-icon); display: inline-grid; place-items: center; width: 1.05rem; height: 1.05rem; border-radius: 50%; color: #fff; font-size: .7rem; font-weight: 700; flex: none; }
+.status-good::before { background: var(--good); }
+.status-warning::before { background: var(--warning); color: var(--ink); }
+.status-critical::before { background: var(--critical); }
+
+/* Owners: a coloured dot next to the name; "ej fördelat" is a hollow dashed ring */
+.who { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; color: var(--ink-2); white-space: nowrap; }
+.who::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; flex: none; }
+.who-p1::before { background: var(--p1); }
+.who-p2::before { background: var(--p2); }
+.who-both::before { background: var(--both); }
+.who-none::before { border: 1.5px dashed var(--muted); }
+
+/* Stacked owner bar: 2px gaps, rounded ends, unassigned as texture */
+.stack { display: flex; gap: 2px; height: .7rem; min-width: 4rem; }
+.stack .seg { min-width: 3px; }
+.stack .seg:first-child { border-radius: 4px 0 0 4px; }
+.stack .seg:last-child { border-radius: 0 4px 4px 0; }
+.stack .seg:only-child { border-radius: 4px; }
+.seg-p1 { background: var(--p1); }
+.seg-p2 { background: var(--p2); }
+.seg-both { background: var(--both); }
+.seg-none { background: repeating-linear-gradient(135deg, #cfcec7 0 2px, #ecebe5 2px 5px); }
+.legend { list-style: none; padding: 0; margin: .75rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; font-size: .875rem; }
+.legend .who { font-size: .875rem; }
+
+/* Lists of rows */
+.rows { list-style: none; padding: 0; margin: 0; }
+.rows > li { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .5rem 0; border-top: 1px solid var(--line); }
+.rows > li:first-child { border-top: 0; }
+.rows .grow { flex: 1; min-width: 0; }
+/* Phones: a to-do's title gets its own line; repeat, date and owner wrap below it, lined up with the title. */
+@media (max-width: 576px) {
+  .rows > li > form:first-child { flex: 0 0 2rem; }
+  .rows form + .grow { flex-basis: calc(100% - 2.6rem); }
+  .rows form + .grow + * { margin-left: 2.6rem; }
+}
+.rows .sub { display: block; font-size: .8rem; color: var(--muted); }
+.rows .time { font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: .85rem; min-width: 3.2rem; }
+.rows .time.date { min-width: 4.8rem; white-space: nowrap; } /* a weekday and a date, "tors 31/12" */
+.day-label { font-size: .8rem; font-weight: 600; color: var(--ink-2); margin: 1rem 0 .1rem; }
+.day-label::first-letter { text-transform: uppercase; }
+.day-label:first-child, h2 + .day-label { margin-top: 0; }
+.day-label .num { font-weight: 400; color: var(--muted); margin-left: .25rem; }
+
+/* Area table on the dashboard and the Ansvar page */
+.area-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(4rem, 1fr) 5.5rem 4rem; gap: .75rem; align-items: center; padding: .45rem 0; border-top: 1px solid var(--line); font-size: .9rem; }
+.area-row:first-of-type { border-top: 0; }
+.area-row.head { font-size: .8rem; font-weight: 600; color: var(--ink-2); border-top: 0; padding-bottom: 0; }
+.area-row .right { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+/* Phones: the area name gets its own line, the bar and numbers go under it. */
+@media (max-width: 576px) {
+  .area-row { grid-template-columns: minmax(0, 1fr) 5.5rem 3.5rem; row-gap: .25rem; }
+  .area-row > :first-child { grid-column: 1 / -1; }
+  .area-row.head > :first-child { display: none; }
+}
+
+/* Guide: intro + three blocks */
+.guide .intro { font-size: 1.05rem; color: var(--ink); max-width: 60rem; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+.guide-grid section { background: var(--sunk); border-radius: .6rem; padding: .85rem 1rem; }
+.guide-grid h3 { font-size: .9rem; font-weight: 600; color: var(--ink); margin: 0 0 .4rem; }
+.guide-grid p, .guide-grid ul { margin: 0; font-size: .925rem; }
+.guide-grid ul { padding-left: 1.1rem; }
+details.edit > summary { cursor: pointer; color: var(--ink-2); font-size: .9rem; }
+details.edit[open] > summary { margin-bottom: .75rem; }
+
+/* Responsibility cards on an area page */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.cards a.panel { color: var(--ink); text-decoration: none; display: block; }
+.cards a.panel:hover { border-color: #c9c8c1; }
+.cards h3 { font-size: 1rem; font-weight: 600; margin: 0 0 .35rem; }
+.cards p { font-size: .875rem; color: var(--ink-2); margin: 0 0 .5rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Week view */
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .75rem; }
+.day { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: .6rem .7rem; min-height: 12rem; font-size: .85rem; }
+.day.today { border: 2px solid var(--ink); }
+.day h2 { font-size: .9rem; font-weight: 600; margin: 0 0 .5rem; }
+.day .routine { color: var(--ink-2); display: flex; justify-content: space-between; gap: .35rem; }
+.day hr { margin: .4rem 0; border-color: var(--line); opacity: 1; }
+@media (max-width: 1100px) { .week { grid-template-columns: 1fr; } .day { min-height: 0; } }
+
+/* Calendar items: owner colour as a left edge, owner name in text for screen readers */
+/* position: relative keeps the screen-reader text inside the clipped item, or it widens the page */
+.item { position: relative; display: block; padding: .1rem .35rem; border-radius: .3rem; margin-top: .2rem; color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--sunk); border-left: 3px solid transparent; font-size: .8rem; }
+.item:hover { background: #e9e8e2; color: var(--ink); }
+.item.o-p1 { border-left-color: var(--p1); }
+.item.o-p2 { border-left-color: var(--p2); }
+.item.o-both { border-left-color: var(--both); }
+.item.o-none { border-left: 3px dashed var(--muted); }
+.item .t { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* Month view. Scroll boxes are positioned so hidden screen-reader text cannot escape them. */
+.month-wrap, .table-responsive { position: relative; }
+.month-wrap { overflow-x: auto; }
+.month { display: grid; grid-template-columns: 2.25rem repeat(7, minmax(7rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; min-width: 52rem; }
+.month > * { background: var(--card); }
+.month .dow { font-size: .8rem; font-weight: 600; color: var(--ink-2); padding: .4rem .5rem; text-transform: capitalize; }
+.month .wk { font-size: .75rem; color: var(--muted); padding: .5rem 0; text-align: center; text-decoration: none; }
+.month .wk:hover { color: var(--ink); }
+.mday { min-height: 7.5rem; padding: .3rem .4rem .5rem; min-width: 0; }
+.mday.out { background: var(--sunk); }
+.mday.out .dnum { color: var(--muted); }
+.dnum { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; font-weight: 600; font-size: .85rem; color: var(--ink); text-decoration: none; border-radius: 50%; }
+.mday.today .dnum { background: var(--ink); color: #fff; }
+.mdow { display: none; }
+@media (max-width: 768px) {
+  /* On a phone the month is a list of days grouped by week, not a grid to scroll sideways */
+  .month { display: block; min-width: 0; }
+  .month .dow, .mday.out { display: none; }
+  .month .wk { display: block; text-align: left; padding: .4rem .75rem; background: var(--sunk); font-weight: 600; color: var(--ink-2); }
+  .month .wk::before { content: "Vecka "; }
+  .mday { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: .5rem; min-height: 0; padding: .5rem .75rem; border-top: 1px solid var(--line); }
+  .mday > * { grid-column: 2; }
+  .mday > .dnum { grid-column: 1; grid-row: 1; }
+  .mday > .mdow { display: block; grid-column: 1; grid-row: 2; text-align: center; font-size: .75rem; color: var(--ink-2); }
+  .mday .item:first-of-type { margin-top: 0; }
+}
+
+/* Daily schedule grid */
+.sched { width: 100%; border-collapse: separate; border-spacing: 0; }
+.sched th, .sched td { padding: .5rem .25rem; border-top: 1px solid var(--line); vertical-align: middle; }
+/* The routine name stays put while the days scroll sideways on a phone */
+.sched tbody th, .sched thead th:first-child { min-width: 9rem; padding-right: .75rem; position: sticky; left: 0; z-index: 1; background: var(--card); }
+.sched thead th { border-top: 0; font-size: .8rem; font-weight: 600; color: var(--ink-2); text-transform: capitalize; }
+.sched .owner-sel { min-width: 6.5rem; }
+.owner-sel { border-left-width: 4px; }
+.owner-sel.o-p1 { border-left-color: var(--p1); }
+.owner-sel.o-p2 { border-left-color: var(--p2); }
+.owner-sel.o-both { border-left-color: var(--both); }
+.owner-sel.o-none { border-left-style: dashed; border-left-color: var(--muted); }
+.sched .off { color: var(--muted); text-align: center; }
+.sched input[type=time] { max-width: 7.5rem; }
+
+/* A to-do's "Ändra" form opens on its own line under the row, at full width */
+.rows details[open] { flex-basis: 100%; }
+
+/* Text typed on several lines, such as the week's menu, keeps its line breaks */
+.pre { white-space: pre-line; }
+
+/* Möten */
+/* A meeting is read together, one step at a time: one column, and what to do in larger text */
+.meeting { max-width: 52rem; }
+.meeting-steps { margin-bottom: 1rem; }
+.meeting-steps p { font-size: .85rem; color: var(--ink-2); margin: 0 0 .4rem; }
+.meeting-steps ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.meeting-steps ol button { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink-2); font-size: .85rem; white-space: nowrap; }
+.meeting-steps ol button:hover { background: var(--sunk); color: var(--ink); }
+.meeting-steps ol button:focus-visible { outline: 0; box-shadow: 0 0 0 .1rem #fff, 0 0 0 .25rem #258cfb; }
+.meeting-steps ol .done { background: var(--sunk); color: var(--ink); }
+.meeting-steps ol button[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.meeting-step > h2 { font-size: 1.35rem; flex-wrap: wrap; gap: .1rem 1rem; }
+/* On a phone the link or the dates beside the heading go under it, in one piece */
+.meeting-step > h2 a, .meeting-step > h2 span { white-space: nowrap; }
+.meeting-step > h2 span { font-size: .85rem; }
+.meeting-ask { font-size: 1.2rem; line-height: 1.4; max-width: 40rem; margin: 0 0 1rem; }
+.meeting-agenda { padding-left: 1.4rem; margin: 0 0 1.25rem; }
+.meeting-agenda li { margin-bottom: .4rem; }
+.meeting-agenda span { display: block; font-size: .9rem; color: var(--ink-2); }
+.meeting-notes { background: var(--sunk); border-radius: .5rem; padding: .6rem .85rem; margin: .25rem 0 0; }
+.meeting-notes dt { font-size: .8rem; font-weight: 600; color: var(--ink-2); }
+.meeting-notes dd { margin: 0 0 .5rem; white-space: pre-line; }
+.meeting-notes dd:last-child { margin-bottom: 0; }
+.meeting-form { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1rem; }
+.meeting-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.meeting-feel { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin-bottom: .35rem; }
+.meeting-feel > span { min-width: 5rem; font-weight: 600; }
+@media (max-width: 576px) {
+  /* The name on its own line, so the three answers stay together */
+  .meeting-feel > span { flex-basis: 100%; }
+}
+
+/* Årshjul */
+/* Phones: the wheel above the months, which stack. Wide: the wheel stays beside the month grid while it scrolls. */
+.yr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.yr-wheel { display: block; width: 100%; max-width: 19rem; margin: 0 auto; }
+.yr-wheel path { fill: var(--sunk); stroke: var(--card); stroke-width: 2; } /* the stroke is the 2px gap between months */
+.yr-wheel a { text-decoration: none; }
+.yr-wheel a:hover path { fill: #e9e8e2; }
+.yr-wheel text { font-size: 11px; fill: var(--ink-2); text-anchor: middle; dominant-baseline: central; }
+.yr-wheel text.n { font-size: 15px; font-weight: 650; fill: var(--ink); }
+.yr-wheel text.zero { font-weight: 400; fill: var(--muted); }
+.yr-wheel .now path { fill: var(--ink); }
+.yr-wheel .now text { fill: #fff; font-weight: 650; }
+.yr-months { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .75rem; }
+.yr-month { border: 1px solid var(--line); border-radius: .6rem; padding: .5rem .75rem; font-size: .875rem; }
+.yr-month.now { border: 2px solid var(--ink); }
+.yr-month h3 { font-size: .9rem; font-weight: 600; margin: 0 0 .25rem; }
+.yr-month .rows > li { padding: .3rem 0; gap: .45rem; }
+.yr-month .rows .time { min-width: 1.3rem; }
+@media (min-width: 992px) {
+  .yr { grid-template-columns: 18rem minmax(0, 1fr); align-items: start; }
+  .yr-wheel { position: sticky; top: 1rem; }
+}
+
+/* Att göra */
+.by-owner .rows .who { display: none; }
+
+/* Möten: historik och trender */
+.trends { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.75rem 2.5rem; }
+.trend h3 { font-size: .95rem; font-weight: 600; margin: 0 0 .2rem; }
+.trend > p { margin: 0 0 .6rem; }
+/* A row of marks, one per week or meeting, with a small caption under each; the text inside carries the answer, the shade only repeats it */
+.strip { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem .3rem; }
+.strip li { display: flex; flex-direction: column; align-items: center; gap: .15rem; }
+.strip-mark { display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 .45rem; border-radius: .4rem; font-size: .8rem; border: 1.5px dashed var(--muted); background: var(--card); color: var(--ink-2); }
+.strip-mark.on, .strip-mark.lv-0 { background: var(--ink-2); border: 1.5px solid var(--ink-2); color: #fff; }
+.strip-mark.lv-1 { background: #d6d5ce; border: 1.5px solid #d6d5ce; color: var(--ink); }
+.strip-mark.lv-2 { border: 1.5px solid var(--ink-2); color: var(--ink); }
+.strip-mark.lv-0, .strip-mark.lv-1, .strip-mark.lv-2 { min-width: 3.4rem; }
+.strip-cap { font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.split-row { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr) 6.5rem; gap: .75rem; align-items: center; padding: .3rem 0; font-size: .85rem; }
+.split-row > :first-child { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.split-row > :nth-child(3) { color: var(--ink-2); font-size: .8rem; font-variant-numeric: tabular-nums; }

@@ -1,0 +1,76 @@
+@page "{id:int}"
+@model ForetagetFamiljen.Pages.Moten.MoteModel
+@{
+    var m = Model.Meeting;
+    var weekly = m.Kind == MeetingKind.Weekly;
+    ViewData["Title"] = $"{m.Kind.Label()} {m.HeldOn:d MMMM}";
+    var owned = MeetingTrends.Owned(m);
+    var feels = new[] { (Owner.Parent1, m.Feel1), (Owner.Parent2, m.Feel2) }.Where(f => f.Item2 is not null).ToList();
+}
+
+<header class="page-head">
+    <p class="crumb"><a asp-page="Index">← Möten</a></p>
+    <h1>@m.Kind.Label() @m.HeldOn.ToString(m.HeldOn.Year == Schedule.Today.Year ? "dddd d MMMM" : "dddd d MMMM yyyy")</h1>
+</header>
+
+<div class="narrow">
+    <section class="panel mb-3">
+        <h2>Det ni skrev</h2>
+        @if (m.Notes.Count == 0)
+        {
+            <p class="empty">Inget skrivet på det här mötet.</p>
+        }
+        else
+        {
+            <partial name="_MeetingNotes" model="m" />
+        }
+    </section>
+
+    @if (m.Followed is not null || feels.Count > 0)
+    {
+        <section class="panel mb-3">
+            <h2>Svaren</h2>
+            <ul class="rows">
+                @if (m.Followed is { } followed)
+                {
+                    <li><span class="grow">Gjorde vi som vi sa?</span> <strong>@followed.Label()</strong></li>
+                }
+                @foreach (var (who, feel) in feels)
+                {
+                    <li><span class="grow">Hur kändes det? @Family.Chip(who)</span> <strong>@feel!.Value.Label()</strong></li>
+                }
+            </ul>
+        </section>
+    }
+
+    <section class="panel mb-3">
+        <h2>Siffrorna när mötet avslutades</h2>
+        <ul class="rows">
+            <li><span class="grow">Avbockat @(weekly ? "veckan före" : "de 30 dagarna före")</span> <span class="num">@m.DoneCount</span></li>
+            <li><span class="grow">Varav efter sitt datum</span> <span class="num">@m.LateCount</span></li>
+            <li><span class="grow">Försenat då</span> <span class="num">@m.OverdueCount</span></li>
+        </ul>
+        <h3 class="day-label mb-2">Fördelningen av ansvar</h3>
+        <partial name="_Stack" model="owned" />
+        <ul class="legend mt-2">
+            @foreach (var o in Family.Order)
+            {
+                <li>@Family.Chip(o)<span class="num">: @owned[o]</span></li>
+            }
+        </ul>
+    </section>
+
+    @if (Model.Plan is not null)
+    {
+        <section class="panel mb-3">
+            <h2>Planen för vecka @VeckomoteModel.WeekOf(Model.Plan.Monday)</h2>
+            <partial name="_Plan" model="Model.Plan" />
+        </section>
+    }
+
+    @* The text is read from data-confirm, as on the other pages. *@
+    <form method="post" asp-page-handler="Delete" asp-route-id="@m.Id"
+          data-confirm="Ta bort mötet och det ni skrev på det? Det går inte att ångra." onsubmit="return confirm(this.dataset.confirm)">
+        <button class="btn btn-sm btn-outline-danger">Ta bort mötet</button>
+    </form>
+</div>

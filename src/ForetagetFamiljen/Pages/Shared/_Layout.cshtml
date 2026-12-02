@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FöretagetFamiljen</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+@{
+    var page = ViewContext.RouteData.Values["page"] as string ?? "";
+    string? Current(string prefix) => page == prefix || page.StartsWith(prefix + "/") ? "page" : null;
+}
+<body class="app">
+    <a class="visually-hidden-focusable" href="#main">Hoppa till innehållet</a>
+    <nav class="side" aria-label="Huvudmeny">
+        <a class="brand" asp-page="/Index">FöretagetFamiljen</a>
+        <ul>
+            <li><a asp-page="/Index" aria-current="@Current("/Index")">Översikt</a></li>
+            @* Weekly plan and the two meetings all belong to the meetings, so they light up Möten. *@
+            <li><a asp-page="/Moten/Index" aria-current="@(Current("/Moten") ?? Current("/Veckomote") ?? Current("/Manadsmote") ?? Current("/Veckoplan"))">Möten</a></li>
+            <li><a asp-page="/AttGora" aria-current="@Current("/AttGora")">Att göra</a></li>
+            <li><a asp-page="/Kalender/Index" aria-current="@Current("/Kalender")">Kalender</a></li>
+            <li><a asp-page="/Arshjul" aria-current="@Current("/Arshjul")">Årshjul</a></li>
+            <li><a asp-page="/Schema" aria-current="@Current("/Schema")">Veckoschema</a></li>
+            <li><a asp-page="/Ansvar/Index" aria-current="@Current("/Ansvar")">Ansvar</a></li>
+            <li><a asp-page="/Installningar" aria-current="@Current("/Installningar")">Inställningar</a></li>
+        </ul>
+        <ul class="side-people" aria-label="Färger">
+            @foreach (var o in Family.Order)
+            {
+                <li>@Family.Chip(o)</li>
+            }
+        </ul>
+    </nav>
+    <main id="main" class="content">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,101 @@
+{
+  "name": "Familjens vardagslogistik",
+  "intro": "Den löpande planeringen som får vardagen att gå ihop: kalendern, veckans upplägg, lämningar och hämtningar, morgnar och kvällar.",
+  "tasks": [
+    "Hålla familjekalendern uppdaterad",
+    "Gå igenom kommande vecka",
+    "Planera lämningar och hämtningar",
+    "Hålla morgon- och kvällsrutinerna fungerande",
+    "Se till att båda får egentid",
+    "Blicka framåt mot kommande veckor"
+  ],
+  "value": "Vardagen blir förutsägbar för både barn och vuxna, och ni slipper dagliga förhandlingar om vem som gör vad.",
+  "ownership": "Den som äger området håller i planeringen och ser till att veckoschemat i appen stämmer. Den andra föräldern kan titta i schemat och veta vad som gäller i stället för att själv bära veckan i huvudet.",
+  "responsibilities": [
+    {
+      "name": "Hålla familjekalendern uppdaterad",
+      "intro": "En gemensam kalender där allt som påverkar familjen finns: jobbresor, aktiviteter, förskolans datum, kalas och läkarbesök.",
+      "tasks": [
+        "Föra in nya datum så fort de dyker upp",
+        "Se till att båda har tillgång till kalendern",
+        "Lägga in återkommande händelser",
+        "Ta bort eller ändra det som har flyttats eller ställts in"
+      ],
+      "value": "Båda vet vad som händer utan att behöva fråga, och krockar upptäcks i tid.",
+      "ownership": "Du ser till att allt som rör familjen står i kalendern och att det stämmer. Din partner lägger in sina egna saker och kan lita på att resten redan finns där."
+    },
+    {
+      "name": "Samordna kommande vecka",
+      "intro": "En kort genomgång av veckan som kommer, gärna på söndagskvällen: vem gör vad, vilka dagar är pressade och vad behöver förberedas.",
+      "tasks": [
+        "Gå igenom veckans kalender tillsammans",
+        "Fördela lämningar, hämtningar, middagar och nattningar",
+        "Upptäcka krockar och lösa dem",
+        "Förbereda det som behövs, som matsäck eller gympapåse"
+      ],
+      "value": "Veckan börjar med en gemensam bild, och det mesta som annars blir stress löses innan det händer.",
+      "ownership": "Du tar initiativ till genomgången, har underlaget redo och ser till att det ni bestämmer hamnar i veckoschemat. Din partner behöver bara vara med en kvart."
+    },
+    {
+      "name": "Planera hämtningar och lämningar",
+      "intro": "Vem som lämnar och hämtar på förskolan varje dag och vad som gäller när någon jobbar sent eller är bortrest. Appens veckoschema visar vem som har lämning, hämtning, middag och nattning varje dag.",
+      "tasks": [
+        "Lägga upp ett grundschema för veckan",
+        "Fylla i lämning och hämtning i veckoschemat",
+        "Justera vid resor, möten och sjukdom",
+        "Meddela förskolan när någon annan hämtar",
+        "Ha en reserv om någon blir sen"
+      ],
+      "value": "Barnen blir aldrig stående kvar på förskolan, och båda kan planera arbetsdagen efter ett schema som stämmer.",
+      "ownership": "Du ser till att veckoschemat i appen alltid är rätt och att ändringar stäms av direkt. Din partner tittar i schemat och vet vilka dagar hen lämnar eller hämtar, utan att behöva fråga."
+    },
+    {
+      "name": "Morgonrutiner med barnen",
+      "intro": "Morgonen från väckning till lämning: frukost, påklädning, tandborstning och att komma iväg i tid. Appens veckoschema visar vem som har lämning, hämtning, middag och nattning varje dag.",
+      "tasks": [
+        "Ha en fast ordning som barnen känner igen",
+        "Lägga fram kläder och packa väskor kvällen innan",
+        "Hålla tiden så att ingen behöver jäkta",
+        "Anpassa rutinen när barnen växer eller börjar skolan"
+      ],
+      "value": "Lugnare morgnar för alla och en dag som börjar bra för både barn och vuxna.",
+      "ownership": "Du utformar rutinen, justerar den när den inte fungerar och ser till att det som behövs är förberett. Den som har morgonen enligt veckoschemat kan följa rutinen utan att behöva tänka ut den."
+    },
+    {
+      "name": "Kvällsrutiner med barnen",
+      "intro": "Kvällen från middag till sömn: bad, tandborstning, saga och nattning. I appens veckoschema ser ni vem som har lämning, hämtning, middag och nattning varje dag.",
+      "tasks": [
+        "Ha en förutsägbar ordning och fasta tider",
+        "Förbereda morgondagen med kläder och väskor",
+        "Turas om med nattningen enligt veckoschemat",
+        "Anpassa läggtiderna efter ålder och inför skolstarten"
+      ],
+      "value": "Barnen somnar lättare och sover bättre, och ni får en stund för er själva på kvällen.",
+      "ownership": "Du håller ihop rutinen och märker när den behöver ändras, till exempel inför skolstarten. Den som nattar enligt veckoschemat vet hur kvällen ska gå till utan att det måste förhandlas."
+    },
+    {
+      "name": "Planera bådas egentid",
+      "intro": "Tid för var och en att träna, träffa vänner eller bara vara ledig, utan att det sker på bekostnad av den andra.",
+      "tasks": [
+        "Prata om vad var och en behöver",
+        "Lägga in egentid i kalendern som vilket möte som helst",
+        "Se till att fördelningen blir jämn över tid",
+        "Planera barnpassningen kring egentiden"
+      ],
+      "value": "Båda föräldrarna får återhämtning, och hela familjen mår bättre när ingen går på reserven.",
+      "ownership": "Du ser till att egentid planeras in för er båda, inte bara för den som frågar först. Din partner behöver inte förhandla om varje träningspass."
+    },
+    {
+      "name": "Ha framförhållning inför kommande veckor",
+      "intro": "Att blicka längre fram än nästa vecka: resor, lov, kalas, deklaration och annat som kräver förberedelser.",
+      "tasks": [
+        "Gå igenom de kommande månaderna regelbundet",
+        "Fånga upp datum som kräver förberedelser",
+        "Lägga in påminnelser i god tid",
+        "Fördela större förberedelser mellan er"
+      ],
+      "value": "Färre saker kommer som en överraskning, och mer kan lösas i lugn takt.",
+      "ownership": "Du blickar framåt åt hela familjen och tar upp det som behöver förberedas innan det blir bråttom. Din partner kan fokusera på den här veckan."
+    }
+  ]
+}

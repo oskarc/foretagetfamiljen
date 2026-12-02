@@ -1,0 +1,12 @@
+@* The "did we do as we said" choice of the step "tillbaka", inside the step form. *@
+@model MeetingPageModel
+<fieldset class="mb-3">
+    <legend class="col-form-label pt-0">Gjorde vi som vi sa?</legend>
+    @foreach (var f in Enum.GetValues<Followed>())
+    {
+        <div class="form-check form-check-inline">
+            <input type="radio" asp-for="Followed" value="@f" id="Followed-@f" class="form-check-input" />
+            <label for="Followed-@f" class="form-check-label">@f.Label()</label>
+        </div>
+    }
+</fieldset>

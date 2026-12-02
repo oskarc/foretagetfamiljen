@@ -1,0 +1,22 @@
+@* Edit fields for a Guide; use with <partial for="X.Guide" /> so the field names keep their prefix. *@
+@model Guide
+<div class="mb-3">
+    <label asp-for="Intro" class="form-label">Introduktion</label>
+    <textarea asp-for="Intro" class="form-control" rows="2"></textarea>
+    <span asp-validation-for="Intro" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Tasks" class="form-label">Vad ingår <span class="text-muted">(en sak per rad)</span></label>
+    <textarea asp-for="Tasks" class="form-control" rows="5"></textarea>
+    <span asp-validation-for="Tasks" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Value" class="form-label">Vad det ger familjen</label>
+    <textarea asp-for="Value" class="form-control" rows="2"></textarea>
+    <span asp-validation-for="Value" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Ownership" class="form-label">Att vara ansvarig</label>
+    <textarea asp-for="Ownership" class="form-control" rows="2"></textarea>
+    <span asp-validation-for="Ownership" class="text-danger"></span>
+</div>

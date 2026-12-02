@@ -1,0 +1,33 @@
+@* Who has how many responsibilities, split by how often they are done. The table doubles as the bar's legend. *@
+@model Dictionary<Rhythm, Dictionary<Owner, int>>
+@{
+    var rhythms = Enum.GetValues<Rhythm>();
+    var totals = Family.Order.ToDictionary(o => o, o => Model.Values.Sum(owners => owners.GetValueOrDefault(o)));
+}
+<partial name="_Stack" model="totals" />
+<table class="table table-sm caption-top mt-1 mb-0">
+    <caption class="small">Antal ansvar, efter hur ofta de görs.</caption>
+    <thead>
+        <tr>
+            <th scope="col" class="fw-normal text-muted small">Vem</th>
+            @foreach (var r in rhythms)
+            {
+                <th scope="col" class="fw-normal text-muted small text-end">@r.Label()</th>
+            }
+            <th scope="col" class="fw-normal text-muted small text-end">Totalt</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Family.Order)
+        {
+            <tr>
+                <th scope="row" class="fw-normal">@Family.Chip(o)</th>
+                @foreach (var r in rhythms)
+                {
+                    <td class="text-end num">@(Model.GetValueOrDefault(r)?.GetValueOrDefault(o) ?? 0)</td>
+                }
+                <td class="text-end num">@totals[o]</td>
+            </tr>
+        }
+    </tbody>
+</table>

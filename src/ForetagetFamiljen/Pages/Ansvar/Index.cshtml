@@ -1,0 +1,76 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Ansvar";
+}
+
+<header class="page-head">
+    <div class="head-row">
+        <h1>Ansvar</h1>
+        <a class="btn btn-sm btn-outline-secondary" asp-page="/Arshjul">Årshjul</a>
+    </div>
+    <p>Välj vem som äger varje ansvar, det sparas direkt. Klicka på ett område eller ett ansvar för att läsa vad det innebär.</p>
+</header>
+
+<section class="panel mb-4">
+    <h2>Fördelning totalt</h2>
+    <partial name="_Balans" model="Model.Balance" />
+</section>
+
+@foreach (var area in Model.Areas)
+{
+    var rs = area.Responsibilities;
+    <section class="panel mb-3" id="o@(area.Id)">
+        @{ var assigned = rs.Count(r => r.Owner != Owner.Unassigned); }
+        <h2>
+            @* .panel > h2 a styles the small "→" links; this one is the heading itself. *@
+            <a class="fs-6 fw-semibold text-reset" asp-page="Omrade" asp-route-id="@area.Id">@area.Name</a>
+            <span class="small text-muted fw-normal text-nowrap">@assigned av @rs.Count fördelade</span>
+        </h2>
+        @if (area.Guide.Intro is { } intro)
+        {
+            <p class="small text-muted">@intro</p>
+        }
+        <table class="table table-sm align-middle mb-2">
+            <tbody>
+                @foreach (var r in rs)
+                {
+                    <tr id="a@(r.Id)">
+                        <td>
+                            <a asp-page="Detalj" asp-route-id="@r.Id">@r.Name</a>
+                            @if (r.Todos.Count > 0)
+                            {
+                                <span class="small text-muted ms-1">@r.Todos.Count att göra</span>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(r.Notes))
+                            {
+                                <span class="text-muted small" title="Har anteckningar">✎</span>
+                            }
+                            @if (r.Owner == Owner.Both)
+                            {
+                                @* A shared responsibility still needs one of the two to keep an eye on it. *@
+                                if (r.Watcher is Owner.Parent1 or Owner.Parent2)
+                                {
+                                    <span class="small text-muted ms-1">håller koll: @Family.Name(r.Watcher)</span>
+                                }
+                                else
+                                {
+                                    <a class="small ms-1" asp-page="Detalj" asp-route-id="@r.Id" asp-fragment="Item_Watcher"
+                                       aria-label="Välj vem som håller koll på @r.Name">välj vem som håller koll</a>
+                                }
+                            }
+                        </td>
+                        <td class="text-end" style="width:12rem">
+                            <partial name="_OwnerSelect" model="(r, (string?)null)" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <form method="post" asp-page-handler="Add" asp-route-areaId="@area.Id" class="d-flex gap-2" style="max-width:30rem">
+            <input name="name" class="form-control form-control-sm" required maxlength="200"
+                   placeholder="Nytt ansvar" aria-label="Nytt ansvar i @area.Name" />
+            <button class="btn btn-sm btn-outline-secondary text-nowrap">Lägg till</button>
+        </form>
+    </section>
+}

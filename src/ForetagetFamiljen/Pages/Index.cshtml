@@ -1,0 +1,217 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Översikt";
+    var unassigned = Model.Counts.GetValueOrDefault(Owner.Unassigned);
+    var total = Model.Counts.Values.Sum();
+    var todayRoutines = Model.Routines.Where(r => r.RunsOn(Model.Today.DayOfWeek)).ToList();
+    var todayEvents = Schedule.On(Model.Events, Model.Today).ToList();
+    // Same cut-offs as the tiles, so each tile's number is the count of one group below.
+    var todoGroups = new[]
+    {
+        ("Försenat", Model.Upcoming.Where(t => t.Due < Model.Today).ToList()),
+        ("Denna vecka", Model.Upcoming.Where(t => t.Due >= Model.Today && t.Due <= Model.Sunday).ToList()),
+        ("Nästa vecka och framåt", Model.Upcoming.Where(t => t.Due > Model.Sunday).ToList()),
+        ("Utan datum", Model.Undated),
+    };
+}
+
+<header class="page-head">
+    <div class="head-row">
+        <h1 class="cap">@Model.Today.ToString("dddd d MMMM")</h1>
+        @* One group, so on a phone both buttons drop under the date together. *@
+        <div class="d-flex gap-2">
+            <a class="btn btn-sm btn-outline-secondary" asp-page="/Veckomote">Veckomöte</a>
+            <a class="btn btn-sm btn-outline-secondary" asp-page="/Manadsmote">Månadsmöte</a>
+        </div>
+    </div>
+    <p>Vecka @Model.Week</p>
+</header>
+
+@if (Family.NamesAreDefault)
+{
+    <div class="panel mb-3">
+        <p class="status status-warning" data-icon="!">Ni heter fortfarande ”Förälder 1” och ”Förälder 2”. <a asp-page="/Installningar">Skriv in era namn</a></p>
+    </div>
+}
+
+@foreach (var m in Model.OpenMeetings)
+{
+    var weekly = m.Kind == MeetingKind.Weekly;
+    <div class="panel mb-3">
+        <p class="mb-0">@(weekly ? "Veckomötet" : "Månadsmötet") från @m.HeldOn.ToString("dddd d'/'M") är inte avslutat. <a asp-page="@(weekly ? "/Veckomote" : "/Manadsmote")">Fortsätt mötet</a></p>
+    </div>
+}
+
+<div class="tiles">
+    <section class="panel tile">
+        <h2 class="label">Försenat</h2>
+        <p class="value mb-1">@Model.Overdue</p>
+        @if (Model.Overdue > 0)
+        {
+            <p class="status status-critical" data-icon="!">Datumet har passerat</p>
+        }
+        else
+        {
+            <p class="status status-good" data-icon="✓">Inget försenat</p>
+        }
+    </section>
+    <section class="panel tile">
+        <h2 class="label">Kvar denna vecka</h2>
+        <p class="value mb-1">@Model.ThisWeek</p>
+        <p class="small text-muted mb-0">t.o.m. söndag @Model.Sunday.ToString("d MMM")</p>
+    </section>
+    <section class="panel tile">
+        <h2 class="label">Klart senaste 30 dagarna</h2>
+        <p class="value mb-1">@Model.Done30</p>
+        <p class="small text-muted mb-0">
+            @(Model.Done30 == 0 ? "Bocka av att göra för att följa upp" : $"{Model.OnTime30 * 100 / Model.Done30} % i tid")
+        </p>
+    </section>
+    <section class="panel tile">
+        <h2 class="label">Ej fördelade ansvar</h2>
+        <p class="value mb-1">@unassigned <small>av @total</small></p>
+        @if (unassigned > 0)
+        {
+            <p class="small mb-0"><a asp-page="/Ansvar/Index">Fördela några i taget</a></p>
+        }
+        else
+        {
+            <p class="status status-good" data-icon="✓">Allt har en ägare</p>
+        }
+    </section>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-xl-7">
+        <section class="panel h-100">
+            <h2>Att göra, närmaste 14 dagarna <a asp-page="/AttGora" asp-route-tid="14">Per person →</a></h2>
+            @if (Model.Upcoming.Count == 0 && Model.Undated.Count == 0)
+            {
+                <p class="empty">Inget att göra just nu. Lägg till under ett ansvar.</p>
+            }
+            @foreach (var (label, todos) in todoGroups.Where(g => g.Item2.Count > 0))
+            {
+                <h3 class="day-label">@label <span class="num">@todos.Count</span></h3>
+                <ul class="rows">
+                    @foreach (var t in todos)
+                    {
+                        <partial name="_Todo" model="(t, true)" />
+                    }
+                </ul>
+            }
+        </section>
+    </div>
+
+    <div class="col-xl-5">
+        <section class="panel mb-3">
+            <h2>Idag <a asp-page="/Schema">Veckoschema →</a></h2>
+            <ul class="rows">
+                @foreach (var r in todayRoutines)
+                {
+                    <li>
+                        <span class="time">@r.Time?.ToString("HH:mm")</span>
+                        <span class="grow">@r.Name</span>
+                        @Family.Chip(r.WhoOn(Model.Today.DayOfWeek))
+                    </li>
+                }
+            </ul>
+            <h3 class="day-label mt-3">I kalendern</h3>
+            @if (todayEvents.Count == 0)
+            {
+                <p class="empty small">Inget inplanerat.</p>
+            }
+            @foreach (var e in todayEvents)
+            {
+                <partial name="_Event" model="e" />
+            }
+        </section>
+
+        <section class="panel mb-3">
+            <h2>Veckans plan <a asp-page="/Veckoplan">@(Model.Plan is null ? "Skriv in →" : "Ändra →")</a></h2>
+            @if (Model.Plan is null)
+            {
+                <p class="empty small">Ingen plan för veckan än. Den görs på veckomötet.</p>
+            }
+            else
+            {
+                <partial name="_Plan" model="Model.Plan" />
+            }
+        </section>
+
+        <section class="panel">
+            <h2>Kommande sju dagarna <a asp-page="/Kalender/Index">Vecka →</a></h2>
+            @{ var any = false; }
+            @for (var i = 1; i < 7; i++)
+            {
+                var day = Model.Today.AddDays(i);
+                var events = Schedule.On(Model.Events, day).ToList();
+                if (events.Count == 0) continue;
+                any = true;
+                <h3 class="day-label">@(i == 1 ? "Imorgon" : day.ToString("dddd d'/'M"))</h3>
+                @foreach (var e in events)
+                {
+                    <partial name="_Event" model="e" />
+                }
+            }
+            @if (!any)
+            {
+                <p class="empty small">Inget inplanerat.</p>
+            }
+        </section>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-xl-5">
+        <section class="panel mb-3">
+            <h2>Vem bär vad <a asp-page="/Ansvar/Index">Ansvar →</a></h2>
+            <partial name="_Balans" model="Model.Balance" />
+        </section>
+
+        <section class="panel">
+            <h2>Senast klart</h2>
+            @if (Model.Recent.Count == 0)
+            {
+                <p class="empty">Inget avklarat än.</p>
+            }
+            <ul class="rows">
+                @foreach (var c in Model.Recent)
+                {
+                    <li>
+                        <span class="time">@c.DoneOn.ToString("d MMM")</span>
+                        <span class="grow">
+                            @c.Title
+                            <a class="sub" asp-page="/Ansvar/Detalj" asp-route-id="@c.ResponsibilityId">@c.Responsibility!.Name</a>
+                        </span>
+                        @Family.Chip(c.Who)
+                    </li>
+                }
+            </ul>
+        </section>
+    </div>
+
+    <div class="col-xl-7">
+        <section class="panel h-100">
+            <h2>Områden</h2>
+            <div class="area-row head">
+                <span>Område</span><span>Ägare</span><span class="right">Fördelat</span><span class="right">Att göra</span>
+            </div>
+            @foreach (var a in Model.Areas)
+            {
+                <div class="area-row">
+                    <a asp-page="/Ansvar/Omrade" asp-route-id="@a.Id">@a.Name</a>
+                    <partial name="_Stack" model="a.Owners" />
+                    <span class="right">@a.Assigned av @a.Total</span>
+                    <span class="right">@a.Open</span>
+                </div>
+            }
+            <ul class="legend">
+                @foreach (var o in Family.Order)
+                {
+                    <li>@Family.Chip(o)</li>
+                }
+            </ul>
+        </section>
+    </div>
+</div>

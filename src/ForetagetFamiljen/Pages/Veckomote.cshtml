@@ -1,0 +1,245 @@
+@page
+@model VeckomoteModel
+@{
+    ViewData["Title"] = "Veckomöte";
+}
+
+<header class="page-head">
+    <h1>Veckomöte</h1>
+    <p>Vecka @Model.Week</p>
+</header>
+
+@if (Model.Meeting is not { } meeting)
+{
+    <partial name="_MeetingStart" model="Model" />
+}
+else
+{
+    var key = Model.Current.Key;
+    var weekAgo = Model.Today.AddDays(-7).ToString("dddd d'/'M");
+    var inAWeek = Model.Today.AddDays(7).ToString("dddd d'/'M");
+    var planWeek = VeckomoteModel.WeekOf(Model.PlanMonday);
+
+    <div class="meeting">
+        <partial name="_MeetingSteps" model="Model" />
+
+        @* One step: its heading, what to do, what is needed for it, and last the step form. The to-do rows post forms
+           of their own, so everything with them stays above the step form: a form cannot sit inside another. *@
+        <section class="panel meeting-step">
+            @switch (key)
+            {
+                case "tack":
+                    ViewData["NoteLabel"] = "Det vi tackade för (om ni vill spara det)";
+                    <h2>Tack</h2>
+                    <p class="meeting-ask">Börja med ett tack. Säg var sin sak som den andra gjorde i veckan och som du uppskattade.</p>
+                    break;
+
+                case "tillbaka":
+                    ViewData["NoteLabel"] = "Var blev det annorlunda, och varför? Vad ändrar vi till nästa vecka?";
+                    <h2>Tillbakablick <a asp-page="/Moten/Index">Trender →</a></h2>
+                    <p class="meeting-ask">Titta på vad ni bestämde förra gången och på vad som blev gjort.</p>
+                    @if (Model.Recent.FirstOrDefault() is { Notes.Count: > 0 } last)
+                    {
+                        <h3 class="day-label">Det här bestämde vi förra mötet <span class="num">@last.HeldOn.ToString("dddd d'/'M")</span></h3>
+                        <partial name="_MeetingNotes" model="last" />
+                    }
+                    <h3 class="day-label">Planen för vecka @VeckomoteModel.WeekOf(Model.PlanMonday.AddDays(-7))</h3>
+                    @if (Model.LastPlan is null)
+                    {
+                        <p class="empty small">Ingen plan sparad för den veckan.</p>
+                    }
+                    else
+                    {
+                        <partial name="_Plan" model="Model.LastPlan" />
+                    }
+                    <h3 class="day-label">Avbockat sedan @weekAgo <span class="num">@Model.Done.Count</span></h3>
+                    @if (Model.Done.Count == 0)
+                    {
+                        <p class="empty small">Inget avbockat den här veckan.</p>
+                    }
+                    else
+                    {
+                        <ul class="rows">
+                            @foreach (var c in Model.Done)
+                            {
+                                <li>
+                                    <span class="time">@c.DoneOn.ToString("d MMM")</span>
+                                    <span class="grow">
+                                        @c.Title
+                                        <a class="sub" asp-page="/Ansvar/Detalj" asp-route-id="@c.ResponsibilityId">@c.Responsibility!.Name</a>
+                                    </span>
+                                    @Family.Chip(c.Who)
+                                </li>
+                            }
+                        </ul>
+                    }
+                    <h3 class="day-label">Försenat just nu <span class="num">@Model.Overdue.Count</span></h3>
+                    @if (Model.Overdue.Count == 0)
+                    {
+                        <p class="empty small">Inget är försenat.</p>
+                    }
+                    else
+                    {
+                        <ul class="rows">
+                            @foreach (var t in Model.Overdue)
+                            {
+                                <partial name="_Todo" model="(t, true)" />
+                            }
+                        </ul>
+                    }
+                    break;
+
+                case "vecka":
+                    ViewData["NoteLabel"] = "Det vi kom fram till";
+                    <h2>Kommande vecka <a asp-page="/Kalender/Index">Vecka →</a></h2>
+                    <p class="meeting-ask">Gå igenom veckan dag för dag. Är det klart vem som tar vad?</p>
+                    <h3 class="day-label">I kalendern</h3>
+                    var any = false;
+                    @for (var i = 0; i <= 7; i++)
+                    {
+                        var day = Model.Today.AddDays(i);
+                        var events = Schedule.On(Model.Events, day).ToList();
+                        if (events.Count == 0) continue;
+                        any = true;
+                        <h4 class="day-label mt-2">@(i == 0 ? "Idag" : i == 1 ? "Imorgon" : day.ToString("dddd d'/'M"))</h4>
+                        @foreach (var e in events)
+                        {
+                            <partial name="_Event" model="e" />
+                        }
+                    }
+                    @if (!any)
+                    {
+                        <p class="empty small">Inget inplanerat.</p>
+                    }
+                    <h3 class="day-label">Att göra till och med @inAWeek <span class="num">@Model.Coming.Count</span></h3>
+                    @if (Model.Coming.Count == 0)
+                    {
+                        <p class="empty small">Inget att göra med datum den kommande veckan.</p>
+                    }
+                    else
+                    {
+                        <ul class="rows">
+                            @foreach (var t in Model.Coming)
+                            {
+                                <partial name="_Todo" model="(t, true)" />
+                            }
+                        </ul>
+                    }
+                    break;
+
+                case "tid":
+                    ViewData["NoteLabel"] = "Det vi kom fram till";
+                    // Each event of the coming days with its day, for the lists per parent.
+                    var coming = Enumerable.Range(0, 8).Select(i => Model.Today.AddDays(i))
+                        .SelectMany(d => Schedule.On(Model.Events, d).Select(e => (Day: d, Event: e))).ToList();
+                    <h2>Hur mycket tid har vi? <a asp-page="/Schema">Veckoschema →</a></h2>
+                    <p class="meeting-ask">Titta på vad var och en har eget i veckan. Får båda egen tid, och blir det tid för er två?</p>
+                    <p class="small text-muted">Det var och en har eget i kalendern till och med @inAWeek, och passen i veckoschemat.</p>
+                    @foreach (var o in new[] { Owner.Parent1, Owner.Parent2 })
+                    {
+                        var own = coming.Where(x => x.Event.Who == o).ToList();
+                        <h3 class="day-label">@Family.Chip(o) <span class="num">@own.Count i kalendern</span></h3>
+                        @if (own.Count == 0)
+                        {
+                            <p class="empty small">Inget eget i kalendern.</p>
+                        }
+                        else
+                        {
+                            <ul class="rows small">
+                                @foreach (var (day, e) in own)
+                                {
+                                    <li>
+                                        <span class="time date">@day.ToString("ddd d'/'M")</span>
+                                        <a class="grow" asp-page="/Kalender/Handelse" asp-route-id="@e.Id">@e.Title</a>
+                                        <span class="text-muted text-nowrap">@(e.Start is TimeOnly start ? start.ToString("HH:mm") + (e.End is TimeOnly end ? "–" + end.ToString("HH:mm") : "") : "Heldag")</span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    }
+                    <h3 class="day-label mb-2">Pass i veckan</h3>
+                    <partial name="_Fordelning" model="Model.Turns" />
+                    break;
+
+                case "plan":
+                    ViewData["NoteLabel"] = "Övrigt om veckan";
+                    <h2>
+                        Veckans plan
+                        <span class="small text-muted fw-normal">Vecka @planWeek, @Model.PlanMonday.ToString("d MMM") – @Model.PlanMonday.AddDays(6).ToString("d MMM")</span>
+                    </h2>
+                    <p class="meeting-ask">Vad äter vi, vem veckohandlar och vem föreslår vad vi gör i helgen?</p>
+                    break;
+
+                case "darpa":
+                    ViewData["NoteLabel"] = "Det vi kom fram till";
+                    var ahead = Schedule.Special(Model.Events, Model.Today.AddDays(8), Model.Today.AddDays(14)).ToList();
+                    <h2>
+                        Veckan därpå
+                        <span class="small text-muted fw-normal">@Model.Today.AddDays(8).ToString("d MMM") – @Model.Today.AddDays(14).ToString("d MMM")</span>
+                    </h2>
+                    <p class="meeting-ask">Behöver något förberedas redan nu?</p>
+                    <p class="small text-muted">Det som upprepas varje vecka visas inte här.</p>
+                    @if (ahead.Count == 0 && Model.Ahead.Count == 0)
+                    {
+                        <p class="empty small">Inget inplanerat veckan därpå.</p>
+                    }
+                    @foreach (var g in ahead.GroupBy(x => x.Day))
+                    {
+                        <h3 class="day-label">@g.Key.ToString("dddd d'/'M")</h3>
+                        @foreach (var (_, e) in g)
+                        {
+                            <partial name="_Event" model="e" />
+                        }
+                    }
+                    @if (Model.Ahead.Count > 0)
+                    {
+                        <h3 class="day-label">Att göra <span class="num">@Model.Ahead.Count</span></h3>
+                        <ul class="rows">
+                            @foreach (var t in Model.Ahead)
+                            {
+                                <partial name="_Todo" model="(t, true)" />
+                            }
+                        </ul>
+                    }
+                    break;
+
+                case "avslut":
+                    ViewData["NoteLabel"] = "Något att komma ihåg till nästa möte";
+                    <h2>Avslut</h2>
+                    <p class="meeting-ask">Sammanfatta: vad tar var och en med sig från mötet?</p>
+                    <h3 class="day-label">Det ni har skrivit på mötet</h3>
+                    @if (meeting.Notes.Count == 0)
+                    {
+                        <p class="empty small">Inget skrivet på det här mötet.</p>
+                    }
+                    else
+                    {
+                        <partial name="_MeetingNotes" model="meeting" />
+                    }
+                    <h3 class="day-label">Planen för vecka @planWeek</h3>
+                    <partial name="_Plan" model="Model.Plan" />
+                    break;
+            }
+
+            <form method="post" asp-page-handler="Go" id="@MeetingPageModel.FormId" class="meeting-form">
+                @switch (key)
+                {
+                    case "tillbaka":
+                        <partial name="_MeetingFollowed" model="Model" />
+                        break;
+
+                    case "plan":
+                        <div class="mb-3">
+                            <partial name="_PlanFields" for="Plan" />
+                        </div>
+                        break;
+
+                    case "avslut":
+                        <partial name="_MeetingFeel" model="Model" />
+                        break;
+                }
+                <partial name="_MeetingNav" model="Model" />
+            </form>
+        </section>
+    </div>
+}

@@ -1,0 +1,62 @@
+@page
+@model AttGoraModel
+@{
+    ViewData["Title"] = "Att göra";
+}
+
+<header class="page-head">
+    <h1>Att göra</h1>
+    <p>@(Model.Until is DateOnly end ? $"Vad var och en har att göra, till och med {end:d MMMM}." : "Allt som är kvar att göra.")</p>
+</header>
+
+<nav class="head-row mb-3" aria-label="Tidsram">
+    @foreach (var c in AttGoraModel.Choices)
+    {
+        <a class="btn btn-sm @(c.Key == Model.Tid ? "btn-primary" : "btn-outline-secondary")" asp-route-tid="@c.Key"
+           aria-current="@(c.Key == Model.Tid ? "true" : null)">@c.Label</a>
+    }
+</nav>
+
+@* by-owner hides the owner on each row: the panel heading already says whose it is. *@
+<div class="row g-3 mb-3 by-owner">
+    @foreach (var o in Family.Order.Where(o => o is Owner.Parent1 or Owner.Parent2 || Model.ByOwner.ContainsKey(o)))
+    {
+        var todos = Model.ByOwner.GetValueOrDefault(o) ?? [];
+        var dated = todos.Where(t => t.Due is not null).ToList();
+        var undated = todos.Where(t => t.Due is null).ToList();
+        <div class="col-lg-6">
+            <section class="panel h-100">
+                <h2>@Family.Chip(o) <span class="text-muted fw-normal">@todos.Count</span></h2>
+                @if (todos.Count == 0)
+                {
+                    <p class="empty">Inget att göra @Model.InWords.</p>
+                }
+                @if (dated.Count > 0)
+                {
+                    <ul class="rows">
+                        @foreach (var t in dated)
+                        {
+                            <partial name="_Todo" model="(t, true)" />
+                        }
+                    </ul>
+                }
+                @if (undated.Count > 0)
+                {
+                    <h3 class="day-label">Utan datum</h3>
+                    <ul class="rows">
+                        @foreach (var t in undated)
+                        {
+                            <partial name="_Todo" model="(t, true)" />
+                        }
+                    </ul>
+                }
+                @if (o == Owner.Unassigned)
+                {
+                    <p class="small text-muted mt-3 mb-0">Ge ansvaret en ägare under <a asp-page="/Ansvar/Index">Ansvar</a>, så hamnar det hos rätt person.</p>
+                }
+            </section>
+        </div>
+    }
+</div>
+
+<p class="small text-muted">Nytt att göra lägger ni till under det <a asp-page="/Ansvar/Index">ansvar</a> det hör till.</p>

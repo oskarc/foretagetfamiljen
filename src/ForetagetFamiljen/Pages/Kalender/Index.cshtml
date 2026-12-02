@@ -1,0 +1,39 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = $"Vecka {Model.Week}";
+    // The month a week belongs to: today's when it is this week, else its Thursday's (as week numbers do). A week that starts in the old month then still opens the right one.
+    var inMonth = Model.Today >= Model.Monday && Model.Today <= Model.Monday.AddDays(6) ? Model.Today : Model.Monday.AddDays(3);
+}
+
+<header class="page-head head-row">
+    <h1>Vecka @Model.Week <span class="text-muted fs-6 fw-normal">@inMonth.ToString("MMMM yyyy")</span></h1>
+    <a class="btn btn-sm btn-outline-secondary" asp-route-datum="@Model.Monday.AddDays(-7).ToString("yyyy-MM-dd")">← Förra</a>
+    <a class="btn btn-sm btn-outline-secondary" asp-page="Index">Denna vecka</a>
+    <a class="btn btn-sm btn-outline-secondary" asp-route-datum="@Model.Monday.AddDays(7).ToString("yyyy-MM-dd")">Nästa →</a>
+    <a class="btn btn-sm btn-outline-secondary" asp-page="Manad" asp-route-datum="@inMonth.ToString("yyyy-MM-dd")">Månad</a>
+    <a class="btn btn-sm btn-primary" asp-page="Handelse">Ny händelse</a>
+</header>
+
+<partial name="_CalLegend" />
+
+<div class="week">
+    @for (var i = 0; i < 7; i++)
+    {
+        var day = Model.Monday.AddDays(i);
+        <section class="day @(day == Model.Today ? "today" : "")" aria-current="@(day == Model.Today ? "date" : null)">
+            <h2 class="cap">@day.ToString("dddd d'/'M")</h2>
+            @foreach (var r in Model.Routines.Where(r => r.RunsOn(day.DayOfWeek)))
+            {
+                @* A routine the family added can have a long name: the owner then drops to the next line, still to the right, instead of sticking out of the day. *@
+                <div class="routine flex-wrap row-gap-0"><span class="text-break">@r.Name</span> <span class="ms-auto">@Family.Chip(r.WhoOn(day.DayOfWeek))</span></div>
+            }
+            <hr />
+            @foreach (var e in Schedule.On(Model.Events, day))
+            {
+                <partial name="_Event" model="e" />
+            }
+            <a class="small text-muted d-inline-block mt-1" asp-page="Handelse" asp-route-datum="@day.ToString("yyyy-MM-dd")">+ Lägg till</a>
+        </section>
+    }
+</div>

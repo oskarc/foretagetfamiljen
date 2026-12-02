@@ -1,0 +1,150 @@
+@page "{id:int}"
+@model DetaljModel
+@{
+    ViewData["Title"] = Model.Item.Name;
+    var onTime = Model.History.Count(c => c.OnTime);
+}
+
+<header class="page-head">
+    <p class="crumb">
+        <a asp-page="Index" asp-fragment="a@(Model.Item.Id)">← Ansvar</a>
+        <span class="text-muted">·</span>
+        <a asp-page="Omrade" asp-route-id="@Model.Item.AreaId">@Model.Item.Area!.Name</a>
+    </p>
+    <h1>@Model.Item.Name</h1>
+    <p>@Family.Chip(Model.Item.Owner)</p>
+</header>
+
+<div class="row g-3">
+    <div class="col-xl-8">
+        <section class="panel mb-3">
+            <h2>Vad ansvaret innebär</h2>
+            @* With this set, _Guide gives each "Vad ingår" line a button that adds it as a to-do. *@
+            @{ ViewData["OpenTodos"] = Model.Item.Todos.Where(t => !t.Done).Select(t => t.Title).ToHashSet(); }
+            <partial name="_Guide" model="Model.Item.Guide" />
+        </section>
+
+        <section class="panel mb-3">
+            <h2>Att göra</h2>
+            @if (Model.Item.Todos.Count == 0)
+            {
+                <p class="empty">Inget att göra här just nu.</p>
+            }
+            @{ ViewData["EditTodo"] = Model.EditTodo; }
+            <ul class="rows mb-3">
+                @foreach (var t in Model.Item.Todos)
+                {
+                    <partial name="_Todo" model="(t, false)" />
+                }
+            </ul>
+
+            <form method="post" asp-page-handler="AddTodo" asp-route-id="@Model.Item.Id" class="row g-2">
+                <div class="col-md-6">
+                    <label asp-for="NewTodo.Title" class="form-label small">Nytt att göra</label>
+                    <input asp-for="NewTodo.Title" class="form-control" />
+                    <span asp-validation-for="NewTodo.Title" class="text-danger"></span>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label asp-for="NewTodo.Due" class="form-label small">Datum</label>
+                    <input asp-for="NewTodo.Due" type="date" class="form-control" />
+                    <span asp-validation-for="NewTodo.Due" class="text-danger"></span>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label asp-for="NewTodo.Repeat" class="form-label small">Upprepa</label>
+                    <select asp-for="NewTodo.Repeat" asp-items="Schedule.RepeatOptions()" class="form-select"></select>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-outline-primary">Lägg till</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel mb-3">
+            <h2>
+                Historik
+                @if (Model.History.Count > 0)
+                {
+                    <span class="small text-muted fw-normal">@onTime av @Model.History.Count i tid</span>
+                }
+            </h2>
+            @if (Model.History.Count == 0)
+            {
+                <p class="empty">Inget avklarat än. När något bockas av hamnar det här.</p>
+            }
+            <ul class="rows">
+                @foreach (var c in Model.History)
+                {
+                    <li>
+                        <span class="time">@c.DoneOn.ToString("d MMM")</span>
+                        <span class="grow">@c.Title</span>
+                        @if (c.OnTime)
+                        {
+                            <span class="status status-good" data-icon="✓">I tid</span>
+                        }
+                        else
+                        {
+                            <span class="status status-warning" data-icon="!">@(c.DoneOn.DayNumber - c.Due!.Value.DayNumber) dagar sent</span>
+                        }
+                        @Family.Chip(c.Who)
+                        @if (Model.Undoable.Contains(c.Id))
+                        {
+                            <form method="post" asp-page-handler="Undo" asp-route-id="@Model.Item.Id" asp-route-completionId="@c.Id">
+                                <button class="btn btn-sm btn-link" aria-label="Ångra: @c.Title, @c.DoneOn.ToString("d MMM")">Ångra</button>
+                            </form>
+                        }
+                    </li>
+                }
+            </ul>
+        </section>
+    </div>
+
+    <div class="col-xl-4">
+        <form method="post" asp-page-handler="Save" asp-route-id="@Model.Item.Id" class="panel mb-3">
+            <h2>Ägare och anteckningar</h2>
+            <div class="mb-3">
+                <label asp-for="Item.Owner" class="form-label">Ansvarig</label>
+                <select asp-for="Item.Owner" asp-items="Family.OwnerOptions()" class="form-select owner-sel o-@Family.Css(Model.Item.Owner)"
+                        onchange="document.getElementById('watcher').hidden = this.value != '@Owner.Both'"></select>
+            </div>
+            <div id="watcher" class="mb-3" hidden="@(Model.Item.Owner != Owner.Both)">
+                <label asp-for="Item.Watcher" class="form-label">Vem håller koll?</label>
+                <select asp-for="Item.Watcher" class="form-select" aria-describedby="watcher-help">
+                    <option value="@Owner.Unassigned">Ingen utsedd</option>
+                    <option value="@Owner.Parent1">@Family.Name(Owner.Parent1)</option>
+                    <option value="@Owner.Parent2">@Family.Name(Owner.Parent2)</option>
+                </select>
+                <div id="watcher-help" class="form-text">Ni gör det tillsammans, men en av er håller koll på att det blir gjort.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Item.Rhythm" class="form-label">Hur ofta</label>
+                <select asp-for="Item.Rhythm" asp-items="Schedule.RhythmOptions()" class="form-select" aria-describedby="rhythm-help"></select>
+                <div id="rhythm-help" class="form-text">Fördelningen visar vem som har det som görs varje dag, varje vecka och då och då.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Item.Notes" class="form-label">Anteckningar</label>
+                <textarea asp-for="Item.Notes" class="form-control" rows="5"
+                          placeholder="T.ex. kontaktuppgifter, storlekar, vad som gäller"></textarea>
+                <span asp-validation-for="Item.Notes" class="text-danger"></span>
+            </div>
+            <details class="edit mb-3" open="@ViewData.ModelState.Any(kv => kv.Key.StartsWith("Item.", StringComparison.OrdinalIgnoreCase) && kv.Value!.Errors.Count > 0)">
+                <summary>Byt namn och redigera beskrivning</summary>
+                <div class="mb-3">
+                    <label asp-for="Item.Name" class="form-label">Namn</label>
+                    <input asp-for="Item.Name" class="form-control" />
+                    <span asp-validation-for="Item.Name" class="text-danger"></span>
+                </div>
+                <partial name="_GuideFields" for="Item.Guide" />
+            </details>
+            <button class="btn btn-primary">Spara</button>
+        </form>
+
+        <form method="post" asp-page-handler="Delete" asp-route-id="@Model.Item.Id"
+              onsubmit="return confirm('Ta bort ansvaret med allt att göra och all historik?')">
+            <button class="btn btn-sm btn-outline-danger">Ta bort ansvaret</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

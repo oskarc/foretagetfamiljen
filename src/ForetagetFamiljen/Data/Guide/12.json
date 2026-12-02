@@ -1,0 +1,62 @@
+{
+  "name": "Parrelationen",
+  "intro": "Er relation som par, som lätt hamnar i skymundan när barnen är små. Här handlar det om att ta initiativ till tid och samtal tillsammans.",
+  "tasks": [
+    "Ta initiativ till gemensam tid",
+    "Ordna barnvakt",
+    "Planera saker att göra tillsammans",
+    "Ta upp hur ni har det med varandra"
+  ],
+  "value": "En relation som får tid och omsorg blir en tryggare grund för hela familjen, och barnen ser två vuxna som tar hand om varandra.",
+  "ownership": "Här kan ni gärna turas om, men någon behöver ha ansvaret för att det blir av. Den som äger det ser till att tiden finns, så att den andra slipper vara den som alltid måste fråga.",
+  "responsibilities": [
+    {
+      "name": "Ta initiativ till gemensam tid",
+      "intro": "Att se till att ni får tid tillsammans, både kvällar ute och korta stunder hemma när barnen har somnat.",
+      "tasks": [
+        "Föreslå tid tillsammans med jämna mellanrum",
+        "Lägga in den i kalendern så att den inte trängs undan",
+        "Ha några enkla idéer för kvällar hemma",
+        "Lägga undan mobilerna ibland"
+      ],
+      "value": "Ni hinner vara ett par och inte bara ett arbetslag, och har mer att ge både varandra och barnen.",
+      "ownership": "Du tar initiativet och ser till att tiden blir av, även när veckorna är fulla. Din partner behöver inte känna sig ensam om att sakna tid tillsammans."
+    },
+    {
+      "name": "Ordna barnvakt",
+      "intro": "Att hitta och boka barnvakt, vare sig det är mor- och farföräldrar, vänner eller en anlitad barnvakt.",
+      "tasks": [
+        "Ha några personer att fråga",
+        "Boka i god tid",
+        "Lämna instruktioner om rutiner, mat och telefonnummer",
+        "Tacka och ge tillbaka på något sätt"
+      ],
+      "value": "Ni kommer iväg på det ni har planerat, och barnen lär känna fler trygga vuxna.",
+      "ownership": "Du håller kontakten med barnvakterna och ser till att det finns någon när ni behöver det. Din partner behöver bara tacka ja till kvällen."
+    },
+    {
+      "name": "Planera gemensamma aktiviteter",
+      "intro": "Att komma på och boka saker att göra tillsammans: middag, konsert, promenad eller en natt borta.",
+      "tasks": [
+        "Samla idéer på saker ni båda tycker om",
+        "Boka bord, biljetter eller boende",
+        "Prova något nytt ibland",
+        "Planera en längre ledighet för er två någon gång"
+      ],
+      "value": "Gemensamma upplevelser ger minnen och samtalsämnen som inte handlar om barnen.",
+      "ownership": "Du kommer med idéer och sköter bokningarna. Din partner kan njuta av upplevelsen utan att ha behövt planera den."
+    },
+    {
+      "name": "Ta initiativ till samtal om relationen",
+      "intro": "Att ta upp hur ni har det, både det som fungerar och det som skaver, innan det växer till konflikter.",
+      "tasks": [
+        "Ta upp hur ni har det med jämna mellanrum",
+        "Prata om hur ansvaret hemma är fördelat",
+        "Lyssna utan att försvara dig",
+        "Söka stöd, till exempel kommunens familjerådgivning, om ni kör fast"
+      ],
+      "value": "Problem tas om hand medan de är små, och ni håller ihop även när livet är pressat.",
+      "ownership": "Du ser till att samtalen blir av, väljer ett lugnt tillfälle och följer upp det ni har pratat om. Din partner behöver inte vara den som alltid måste ta upp det svåra."
+    }
+  ]
+}

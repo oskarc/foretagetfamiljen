@@ -1,0 +1,12 @@
+@* A stacked bar of how many belong to each owner. The numbers sit next to it in text (legend or row), so the bar is decoration for screen readers. *@
+@model Dictionary<Owner, int>
+<div class="stack" aria-hidden="true">
+    @foreach (var o in Family.Order)
+    {
+        var n = Model.GetValueOrDefault(o);
+        if (n > 0)
+        {
+            <span class="seg seg-@Family.Css(o)" style="flex-grow:@n" title="@Family.Name(o): @n"></span>
+        }
+    }
+</div>

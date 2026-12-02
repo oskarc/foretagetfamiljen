@@ -1,0 +1,31 @@
+@* Edit fields for a week plan; use with <partial for="Plan" /> so the field names keep their prefix. *@
+@model WeekPlan
+@{
+    var mealsHint = "Måndag: \nTisdag: \nOnsdag: \nTorsdag: \nFredag: \nLördag: \nSöndag: ";
+}
+<div class="mb-3">
+    <label asp-for="Meals" class="form-label">Vad äter vi?</label>
+    <textarea asp-for="Meals" class="form-control" rows="7" placeholder="@mealsHint"></textarea>
+    <span asp-validation-for="Meals" class="text-danger"></span>
+</div>
+<div class="row g-3">
+    <div class="col-sm-6">
+        <label asp-for="Shopper" class="form-label">Vem veckohandlar?</label>
+        <select asp-for="Shopper" class="form-select">
+            <option value="@Owner.Unassigned">Inte bestämt</option>
+            <option value="@Owner.Parent1">@Family.Name(Owner.Parent1)</option>
+            <option value="@Owner.Parent2">@Family.Name(Owner.Parent2)</option>
+            <option value="@Owner.Both">@Family.Name(Owner.Both)</option>
+        </select>
+    </div>
+    <div class="col-sm-6">
+        <label asp-for="Weekend" class="form-label">Vem föreslår vad vi gör i helgen?</label>
+        <select asp-for="Weekend" class="form-select" aria-describedby="weekend-help">
+            <option value="@Owner.Unassigned">Inte bestämt</option>
+            <option value="@Owner.Parent1">@Family.Name(Owner.Parent1)</option>
+            <option value="@Owner.Parent2">@Family.Name(Owner.Parent2)</option>
+            <option value="@Owner.Both">@Family.Name(Owner.Both)</option>
+        </select>
+        <div id="weekend-help" class="form-text">Det ni bestämmer er för lägger ni in i kalendern.</div>
+    </div>
+</div>

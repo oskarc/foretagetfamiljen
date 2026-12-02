@@ -1,0 +1,22 @@
+@* A saved week plan to read: the menu, and who takes the shopping and the weekend. *@
+@model WeekPlan
+@if (!string.IsNullOrWhiteSpace(Model.Meals))
+{
+    <p class="pre mb-2">@Model.Meals</p>
+}
+<ul class="legend mt-0">
+    @foreach (var (label, who) in new[] { ("Veckohandlar", Model.Shopper), ("Föreslår helgen", Model.Weekend) })
+    {
+        <li>
+            @label:
+            @if (who == Owner.Unassigned)
+            {
+                <span class="text-muted">inte bestämt</span>
+            }
+            else
+            {
+                @Family.Chip(who)
+            }
+        </li>
+    }
+</ul>

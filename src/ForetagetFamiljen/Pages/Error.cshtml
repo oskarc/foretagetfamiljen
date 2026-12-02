@@ -1,0 +1,13 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Fel";
+}
+
+<h1 class="text-danger">Något gick fel.</h1>
+<p>Försök igen. Om felet kommer tillbaka, notera felkoden nedan.</p>
+
+@if (Model.ShowRequestId)
+{
+    <p><strong>Felkod:</strong> <code>@Model.RequestId</code></p>
+}

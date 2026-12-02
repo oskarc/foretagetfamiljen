@@ -1,0 +1,91 @@
+{
+  "name": "Familjens sociala liv",
+  "intro": "Släkt, vänner, presenter och högtider. Kontakterna som gör familjen till en del av ett större sammanhang och som kräver planering för att bli av.",
+  "tasks": [
+    "Hålla kontakten med släkten",
+    "Bjuda hem vänner",
+    "Hålla koll på födelsedagar och presenter",
+    "Planera jul och andra högtider",
+    "Planera helgerna"
+  ],
+  "value": "Barnen får relationer med släkt och vänner, och ni som vuxna behåller ett socialt liv även under småbarnsåren.",
+  "ownership": "Den som äger området ser till att högtider, födelsedagar och träffar planeras i tid och att ingen glöms bort. Den andra föräldern slipper hålla reda på allas födelsedagar och vem ni träffade senast.",
+  "responsibilities": [
+    {
+      "name": "Kontakt och planering med släkten",
+      "intro": "Att hålla kontakten med mor- och farföräldrar och övrig släkt, planera besök och fördela tiden rättvist mellan båda sidor.",
+      "tasks": [
+        "Planera besök hos släkten och när de kommer till er",
+        "Hjälpa barnen att hålla kontakten med mor- och farföräldrar",
+        "Fördela högtiderna mellan båda släkterna",
+        "Samordna när släkten hjälper till med barnpassning"
+      ],
+      "value": "Barnen får nära relationer med släkten, och ingen sida känner sig bortglömd.",
+      "ownership": "Du håller i trådarna, föreslår datum och stämmer av med din partner innan något bestäms. Din partner ringer gärna sina föräldrar själv men behöver inte driva planeringen."
+    },
+    {
+      "name": "Bjuda hem vänner",
+      "intro": "Middagar, fika och umgänge med vänner eller andra familjer. Med småbarn blir det sällan av om ingen tar initiativ.",
+      "tasks": [
+        "Ta initiativ och föreslå datum",
+        "Planera mat och upplägg som fungerar med barn",
+        "Städa och förbereda",
+        "Hålla koll på vilka ni inte har träffat på länge"
+      ],
+      "value": "Ni behåller vänskaperna genom småbarnsåren, och barnen växer upp med fler vuxna omkring sig.",
+      "ownership": "Du tar initiativet, planerar och fördelar förberedelserna mellan er. Din partner kan se fram emot kvällen utan att ha behövt bära den i huvudet."
+    },
+    {
+      "name": "Presenter och uppvaktningar",
+      "intro": "Födelsedagar, namnsdagar, jämna år och andra tillfällen i släkten och bland vänner. En present, ett kort eller ett samtal.",
+      "tasks": [
+        "Ha en lista med födelsedagar och viktiga datum",
+        "Köpa presenter i god tid",
+        "Skicka kort eller ringa på dagen",
+        "Låta barnen rita teckningar eller göra kort",
+        "Hålla en rimlig budget"
+      ],
+      "value": "De ni bryr er om känner sig ihågkomna, och ni slipper dåligt samvete och köp i sista minuten.",
+      "ownership": "Du har koll på datumen och ser till att uppvaktningen blir av, även för din partners släkt om ni har kommit överens om det. Din partner behöver inte bära alla födelsedagar i huvudet."
+    },
+    {
+      "name": "Julklappar",
+      "intro": "Julklappar till barnen, till varandra och till släkten, och önskelistor som ska samordnas så att barnen inte får tre likadana saker.",
+      "tasks": [
+        "Samla in barnens önskelistor",
+        "Samordna med släkten vem som köper vad",
+        "Bestämma en budget",
+        "Köpa i god tid och gömma klapparna",
+        "Slå in och skriva lappar"
+      ],
+      "value": "December blir lugnare, budgeten håller och barnen får saker de verkligen har önskat sig.",
+      "ownership": "Du håller i listorna, budgeten och samordningen med släkten. Din partner kan köpa det som är hens del utan att behöva ha hela listan i huvudet."
+    },
+    {
+      "name": "Planera jul och andra högtider",
+      "intro": "Jul, påsk, midsommar och andra högtider ni firar. Var ni är, vem som kommer, vad ni ska äta och vilka traditioner som är viktiga.",
+      "tasks": [
+        "Bestämma var och med vem ni firar",
+        "Planera mat och inköp",
+        "Hålla koll på luciafirande och andra högtider på förskolan",
+        "Fördela förberedelserna mellan er",
+        "Hålla liv i traditioner som barnen ser fram emot"
+      ],
+      "value": "Högtiderna blir något hela familjen längtar till i stället för en lång rad måsten.",
+      "ownership": "Du drar igång planeringen i god tid, stämmer av med släkten och delar ut uppgifter. Din partner bidrar med sina delar utan att behöva hålla i helheten."
+    },
+    {
+      "name": "Planera familjeaktiviteter på helgerna",
+      "intro": "Att ha en idé om vad helgen ska innehålla: utflykter, lek, vila och tid för det som behöver göras hemma.",
+      "tasks": [
+        "Fråga barnen vad de vill göra",
+        "Föreslå utflykter och aktiviteter",
+        "Väga aktivitet mot vila",
+        "Kolla väder, öppettider och kostnader",
+        "Förbereda matsäck och kläder"
+      ],
+      "value": "Helgerna blir både roliga och vilsamma, och ingen behöver sitta på lördagsmorgonen och undra vad ni ska hitta på.",
+      "ownership": "Du har förslag redo när helgen kommer och ser till att det finns plats för både aktivitet och vila. Din partner kan säga ja eller nej i stället för att komma på något själv."
+    }
+  ]
+}

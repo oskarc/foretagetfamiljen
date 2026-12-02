@@ -1,0 +1,12 @@
+@* What was written at one meeting, each note under the title of its step, in the order of the agenda. *@
+@model Meeting
+<dl class="meeting-notes">
+    @foreach (var s in Meetings.Steps(Model.Kind))
+    {
+        if (Model.Notes.FirstOrDefault(n => n.Step == s.Key) is { } note)
+        {
+            <dt>@s.Title</dt>
+            <dd>@note.Text</dd>
+        }
+    }
+</dl>

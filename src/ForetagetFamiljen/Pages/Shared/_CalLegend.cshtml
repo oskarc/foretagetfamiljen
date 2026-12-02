@@ -1,0 +1,9 @@
+@* Key for the week and month calendars. *@
+<ul class="legend mb-3">
+    @foreach (var o in Family.Order)
+    {
+        <li>@Family.Chip(o)</li>
+    }
+    <li class="text-muted">Klockslag eller Heldag: händelse</li>
+    <li class="text-muted">Det som ska göras står under <a asp-page="/AttGora">Att göra</a></li>
+</ul>

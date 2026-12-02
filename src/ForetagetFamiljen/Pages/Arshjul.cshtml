@@ -1,0 +1,195 @@
+@page
+@model ArshjulModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Årshjul";
+    var today = Schedule.Today;
+    var dtf = CultureInfo.CurrentCulture.DateTimeFormat;
+    string Count(int m) => $"{dtf.GetMonthName(m)}: {Model.Months[m - 1].Count} återkommande{(m == today.Month ? ", denna månad" : "")}";
+    // SVG coordinates need a decimal point whatever the page's culture.
+    string F(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);
+    string P(double deg, double r) => F(r * Math.Cos(deg * Math.PI / 180)) + " " + F(r * Math.Sin(deg * Math.PI / 180));
+    // Swedish ordinals: 1:a, 2:a, 3:e … 11:e, 12:e … 21:a, 22:a, 31:a.
+    string Ordinal(int d) => d % 10 is 1 or 2 && d is not (11 or 12) ? $"{d}:a" : $"{d}:e";
+    const double R = 98, r = 56;
+}
+
+<header class="page-head">
+    <h1>Årshjul</h1>
+    <p>Allt som återkommer, på ett ställe. Det som har sin tid på året står i hjulet, det som går varje månad, vecka och dag står under.</p>
+</header>
+
+@* The months make a long page on a phone; these jump past them. *@
+<nav class="head-row gap-3 small mb-3" aria-label="På sidan">
+    <a href="#manad">Varje månad</a><a href="#vecka">Varje vecka</a><a href="#dag">Varje dag</a><a href="#forslag">Förslag</a>
+</nav>
+
+<section class="panel mb-3">
+    <h2>Under året</h2>
+    <div class="yr">
+        @* January at the top, clockwise. Each segment jumps to its month below; the count is text, so colour only marks the current month. *@
+        <svg class="yr-wheel" viewBox="-100 -100 200 200" role="group" aria-label="Antal återkommande per månad">
+            @for (var m = 1; m <= 12; m++)
+            {
+                var a0 = -105 + (m - 1) * 30;
+                var mid = a0 + 15;
+                var (x, y) = (77 * Math.Cos(mid * Math.PI / 180), 77 * Math.Sin(mid * Math.PI / 180));
+                var n = Model.Months[m - 1].Count;
+                <a href="#m@(m)" class="@(m == today.Month ? "now" : null)" aria-label="@Count(m)">
+                    <title>@Count(m)</title>
+                    <path d="M@(P(a0, R)) A@(F(R)) @(F(R)) 0 0 1 @(P(a0 + 30, R)) L@(P(a0 + 30, r)) A@(F(r)) @(F(r)) 0 0 0 @(P(a0, r))Z" />
+                    <text x="@F(x)" y="@F(y - 8)">@(dtf.GetMonthName(m)[..3])</text>
+                    <text class="n@(n == 0 ? " zero" : "")" x="@F(x)" y="@F(y + 8)">@n</text>
+                </a>
+            }
+        </svg>
+        <div class="yr-months">
+            @for (var m = 1; m <= 12; m++)
+            {
+                var now = m == today.Month;
+                <section id="m@(m)" class="yr-month@(now ? " now" : "")" aria-current="@(now ? "true" : null)">
+                    <h3><span class="cap d-inline-block">@dtf.GetMonthName(m)</span>@if (now) {<span class="fw-normal text-muted"> · denna månad</span>}</h3>
+                    @if (Model.Months[m - 1].Count == 0)
+                    {
+                        <p class="empty">–</p>
+                    }
+                    else
+                    {
+                        <ul class="rows">
+                            @foreach (var e in Model.Months[m - 1])
+                            {
+                                @* The owner goes under the title, so a narrow box keeps the title on one or two lines. *@
+                                <li>
+                                    <span class="time">@e.Day</span>
+                                    <div class="grow">
+                                        <a asp-page="@e.Page" asp-route-id="@e.Id">@e.Title</a>
+                                        <span class="sub">@if (e.Note is { } note) {<span class="me-2">@note</span>}@Family.Chip(e.Who)</span>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </section>
+            }
+        </div>
+    </div>
+</section>
+
+<div class="row g-3 mb-3">
+    <div class="col-lg-4">
+        <section class="panel h-100" id="manad">
+            <h2>Varje månad</h2>
+            @if (Model.Monthly.Count == 0)
+            {
+                <p class="empty">Inget som återkommer varje månad. Välj ”Varje månad” på en att göra under ett ansvar.</p>
+            }
+            <ul class="rows">
+                @foreach (var e in Model.Monthly)
+                {
+                    <li>
+                        <span class="time date">den @Ordinal(e.Day)</span>
+                        <div class="grow">
+                            <a asp-page="@e.Page" asp-route-id="@e.Id">@e.Title</a>
+                            <span class="sub">@e.Note</span>
+                        </div>
+                        @Family.Chip(e.Who)
+                    </li>
+                }
+            </ul>
+        </section>
+    </div>
+    <div class="col-lg-4">
+        <section class="panel h-100" id="vecka">
+            <h2>Varje vecka</h2>
+            @if (Model.Weekly.Count == 0)
+            {
+                <p class="empty">Inget som återkommer varje vecka.</p>
+            }
+            <ul class="rows">
+                @foreach (var e in Model.Weekly)
+                {
+                    <li>
+                        <span class="time date">@dtf.GetAbbreviatedDayName(Schedule.WeekDays[e.Day]) @e.Time?.ToString("HH:mm")</span>
+                        <div class="grow">
+                            <a asp-page="@e.Page" asp-route-id="@e.Id">@e.Title</a>
+                            @if (e.Note is { } note)
+                            {
+                                <span class="sub">@note</span>
+                            }
+                        </div>
+                        @Family.Chip(e.Who)
+                    </li>
+                }
+            </ul>
+        </section>
+    </div>
+    <div class="col-lg-4">
+        <section class="panel h-100" id="dag">
+            <h2>Varje dag <a asp-page="/Schema">Veckoschema →</a></h2>
+            @if (Model.Daily.Count == 0)
+            {
+                <p class="empty">Inga dagliga rutiner. Lägg till dem i veckoschemat.</p>
+            }
+            <ul class="rows">
+                @foreach (var routine in Model.Daily)
+                {
+                    <li>
+                        <span class="time">@routine.Time?.ToString("HH:mm")</span>
+                        <div class="grow">
+                            @routine.Name
+                            @if (routine.WeekdaysOnly)
+                            {
+                                <span class="sub">vardagar</span>
+                            }
+                        </div>
+                    </li>
+                }
+            </ul>
+            <p class="small text-muted mt-2 mb-0">Vem som gör vad olika dagar står i veckoschemat.</p>
+        </section>
+    </div>
+</div>
+
+<section class="panel narrow mb-3" id="forslag">
+    <h2>Förslag på årliga påminnelser</h2>
+    <p class="small text-muted">Sådant som är lätt att glömma. Lägg till det ni vill ha som att göra under rätt ansvar, så hamnar det med datum i hjulet. Datumen är förslag, kontrollera vad som gäller för er.</p>
+    @foreach (var group in Model.Rows.GroupBy(r => r.Due is null))
+    {
+        <h3 class="day-label">@(group.Key ? "Utan fast datum" : "Med datum")</h3>
+        <ul class="rows">
+            @foreach (var row in group)
+            {
+                var item = row.Item;
+                @* Phones: date, text and button stack, so the text keeps the full width. *@
+                <li id="p@(row.Index)" class="flex-column flex-sm-row align-items-start align-items-sm-center">
+                    @if (row.Due is DateOnly due)
+                    {
+                        <span class="time" style="min-width:6.5rem">@due.ToString(due.Year == today.Year ? "d MMM" : "d MMM yyyy")</span>
+                    }
+                    <div class="grow">
+                        @item.Title
+                        <span class="sub">@item.Note</span>
+                        @if (row.ResponsibilityId is int rid)
+                        {
+                            <a class="sub" asp-page="/Ansvar/Detalj" asp-route-id="@rid">@item.Responsibility</a>
+                        }
+                        else
+                        {
+                            <span class="sub">Ansvaret ”@item.Responsibility” finns inte kvar under det namnet.</span>
+                        }
+                    </div>
+                    @if (row.Added)
+                    {
+                        <span class="status status-good" data-icon="✓">tillagd</span>
+                    }
+                    else if (row.ResponsibilityId is not null)
+                    {
+                        <form method="post" asp-page-handler="Add" asp-route-index="@row.Index">
+                            <button class="btn btn-sm btn-outline-primary text-nowrap" aria-label="Lägg till som att göra: @item.Title">Lägg till</button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</section>

@@ -1,0 +1,184 @@
+{
+  "name": "Hemmet",
+  "intro": "Städning, tvätt, återvinning, underhåll och förvaring. Det som får hemmet att fungera och kännas bra att komma hem till.",
+  "tasks": [
+    "Planera och fördela städningen",
+    "Hålla tvätten i rullning",
+    "Sköta sopsortering och återvinning",
+    "Laga och underhålla det som går sönder",
+    "Ta kontakt med hantverkare vid behov",
+    "Rensa och organisera"
+  ],
+  "value": "Ett hem där saker har sin plats och där ingen behöver gå runt och störa sig på samma smutsiga hörn i veckor.",
+  "ownership": "Att äga hemmet betyder att du har en plan för städning, tvätt och underhåll, märker när något halkar efter och fördelar arbetet. Den andra föräldern behöver inte gå runt och se allt som borde göras.",
+  "responsibilities": [
+    {
+      "name": "Städplanering",
+      "intro": "En överenskommelse om vad som ska städas, hur ofta och av vem. Planen gör städningen till en rutin i stället för en återkommande diskussion.",
+      "tasks": [
+        "Göra ett städschema för veckan",
+        "Fördela uppgifterna mellan er och barnen",
+        "Planera in storstädning några gånger per år",
+        "Köpa in städmaterial",
+        "Följa upp att schemat fungerar"
+      ],
+      "value": "Hemmet hålls rent utan att någon behöver tjata, och ni slipper bråka om vem som gjorde vad senast.",
+      "ownership": "Du håller i planen, justerar den när veckorna förändras och märker när något halkar efter. Din partner gör sina delar utan att behöva ha hela bilden i huvudet."
+    },
+    {
+      "name": "Dammsugning och golv",
+      "intro": "Dammsugning och våttorkning av golven, särskilt i hallen och köket där barnen drar in grus och tappar smulor.",
+      "tasks": [
+        "Dammsuga hela bostaden regelbundet",
+        "Våttorka kök, hall och badrum",
+        "Plocka upp leksaker från golvet först",
+        "Tömma dammsugaren och byta filter",
+        "Skaka eller tvätta mattorna"
+      ],
+      "value": "Rena golv gör hemmet trivsammare och leken på golvet roligare, och gruset stannar i hallen.",
+      "ownership": "Du ser till att golven hålls rena enligt planen och märker när det behövs en extra runda. Din partner slipper känna smulor under fötterna och undra när någon tänker dammsuga."
+    },
+    {
+      "name": "Städning av badrum",
+      "intro": "Toalett, handfat, dusch eller badkar, golv och speglar. Badrummet blir snabbt smutsigt i en barnfamilj.",
+      "tasks": [
+        "Rengöra toalett, handfat och dusch",
+        "Torka golv och speglar",
+        "Rensa golvbrunnen",
+        "Byta handdukar och fylla på toapapper",
+        "Ta bort kalk och mögel innan det sätter sig"
+      ],
+      "value": "Badrummet känns fräscht att använda, och små problem som en igensatt golvbrunn upptäcks innan de blir stora.",
+      "ownership": "Du städar badrummet regelbundet eller ser till att någon gör det, och tar de tyngre momenten som golvbrunnen. Din partner behöver inte lägga märke till kalkfläckarna för att de ska försvinna."
+    },
+    {
+      "name": "Dammning",
+      "intro": "Torka damm på hyllor, lister, lampor och elektronik. Det syns inte från dag till dag men märks när det inte görs.",
+      "tasks": [
+        "Torka damm på ytor och hyllor",
+        "Torka av lister, dörrkarmar och element",
+        "Damma lampor och tavlor",
+        "Torka av fönsterbänkarna"
+      ],
+      "value": "Mindre damm i luften och ett hem som känns omhändertaget, något som allergiker i familjen märker extra tydligt.",
+      "ownership": "Du har dammningen med i städplanen och ser till att den blir av med jämna mellanrum. Din partner behöver inte fundera på när lamporna senast torkades av."
+    },
+    {
+      "name": "Tvätt",
+      "intro": "Sortera, tvätta och torka familjens kläder. Med små barn blir det tvätt nästan varje dag, oavsett om ni har egen maskin eller bokar tvättstugan.",
+      "tasks": [
+        "Sortera tvätten efter färg och temperatur",
+        "Köra maskinen och hänga eller torktumla",
+        "Boka tid i tvättstugan om ni delar en",
+        "Ta hand om fläckar och det som måste handtvättas",
+        "Tvätta ytterkläder och regnkläder vid behov"
+      ],
+      "value": "Rena kläder finns när de behövs, och tvättkorgen växer aldrig till ett berg som tar en hel helg att beta av.",
+      "ownership": "Du håller tvätten i rullning så att den aldrig hinner bli ohanterlig. Din partner kan lägga sina kläder i korgen och lita på att de kommer tillbaka rena."
+    },
+    {
+      "name": "Vika och lägga undan tvätt",
+      "intro": "Steget efter tvättmaskinen som ofta blir liggande: vika, sortera och lägga in kläderna där de hör hemma.",
+      "tasks": [
+        "Vika tvätten när den är torr",
+        "Sortera per person och rum",
+        "Lägga in i garderober och lådor",
+        "Låta barnen lägga undan sina egna kläder"
+      ],
+      "value": "Kläderna finns där de ska vara, och soffan förblir en soffa i stället för en tvätthög.",
+      "ownership": "Du ser till att torr tvätt kommer på plats samma dag eller dagen efter. Din partner slipper gräva i korgar efter ett par rena strumpor."
+    },
+    {
+      "name": "Byta sängkläder och handdukar",
+      "intro": "Att bädda rent i alla sängar och byta handdukar i badrum och kök. Lätt att glömma, särskilt i barnens sängar.",
+      "tasks": [
+        "Byta sängkläder i en fast rytm",
+        "Byta handdukar och kökshanddukar oftare",
+        "Ha extra lakan och madrasskydd för nattliga olyckor",
+        "Byta direkt vid sjukdom eller vinterkräksjuka"
+      ],
+      "value": "Alla sover i rena sängar, och en natt med vinterkräksjuka blir lättare när det finns rena lakan i garderoben.",
+      "ownership": "Du håller rytmen och ser till att det finns rena reservlakan. Din partner behöver inte hålla reda på när det senast byttes."
+    },
+    {
+      "name": "Återvinning",
+      "intro": "Sortera förpackningar, tidningar, matavfall och pant och få det till rätt ställe. Grovavfall, elavfall och farligt avfall lämnas på återvinningscentralen.",
+      "tasks": [
+        "Sortera förpackningar och matavfall hemma",
+        "Tömma sorteringskärlen innan de svämmar över",
+        "Panta burkar och flaskor",
+        "Köra grovavfall, elektronik och batterier till återvinningscentralen",
+        "Ta reda på vad som gäller för sortering i er kommun"
+      ],
+      "value": "Hemmet slipper överfulla påsar i hallen, och det ni slänger tas om hand på rätt sätt.",
+      "ownership": "Du har ett system som fungerar och ser till att det töms. Din partner behöver inte titta på pantpåsarna som samlas på balkongen och undra när någon tar dem."
+    },
+    {
+      "name": "Underhåll och reparationer",
+      "intro": "Det som går sönder och det som behöver skötas för att inte gå sönder: droppande kranar, lösa handtag, brandvarnare och filter.",
+      "tasks": [
+        "Testa brandvarnarna och byta batterier",
+        "Laga mindre saker själv eller ta in hjälp",
+        "Rensa avlopp och byta filter i köksfläkten",
+        "Ha en lista över det som behöver åtgärdas",
+        "Ha grundläggande verktyg hemma"
+      ],
+      "value": "Små fel åtgärdas innan de blir dyra, och hemmet är tryggt för barnen.",
+      "ownership": "Du har listan över vad som behöver lagas, prioriterar och ser till att det blir gjort. Din partner kan säga till om något och sedan släppa det."
+    },
+    {
+      "name": "Möbler och förvaring",
+      "intro": "Att möbler och förvaring fungerar för en familj där behoven ändras. Barnen växer, leksakerna byts ut och snart behövs plats för skolväskan.",
+      "tasks": [
+        "Anpassa barnens rum efter ålder",
+        "Se över förvaringen i hallen och i barnens rum",
+        "Fästa bokhyllor och byråer i väggen",
+        "Köpa eller bygga förvaring när det behövs",
+        "Ordna en plats för skolväska och skolsaker inför skolstarten"
+      ],
+      "value": "Saker får en plats, barnen hittar själva och olyckor med möbler som välter undviks.",
+      "ownership": "Du märker när förvaringen inte längre räcker eller passar och gör något åt det. Din partner behöver inte stå och trycka in ännu en leksak i ett överfullt skåp."
+    },
+    {
+      "name": "Kontakt med hantverkare",
+      "intro": "Att hitta, anlita och följa upp hantverkare för det ni inte gör själva, från elektriker till rörmokare.",
+      "tasks": [
+        "Ta in offerter och jämföra",
+        "Kontrollera F-skatt och referenser",
+        "Komma överens skriftligt och boka tid",
+        "Vara hemma eller ordna med nyckel",
+        "Kontrollera att arbetet blivit rätt och spara fakturan"
+      ],
+      "value": "Jobben görs av rätt personer till ett rimligt pris, och ni har papper på det om något blir fel.",
+      "ownership": "Du sköter kontakten från första samtalet till godkänt arbete. Din partner behöver inte jaga svar eller hålla reda på vem som lovade att komma på tisdag."
+    },
+    {
+      "name": "Rensa och organisera hemmet",
+      "intro": "Att regelbundet rensa ut det ni inte behöver och ge resten en plats, så att hemmet inte långsamt fylls upp.",
+      "tasks": [
+        "Gå igenom ett rum eller en garderob i taget",
+        "Rensa bland leksakerna tillsammans med barnen",
+        "Sälja, skänka eller slänga det som ska bort",
+        "Hitta platser för det som blir kvar"
+      ],
+      "value": "Mindre att städa runt, lättare att hitta saker och mer plats för det ni faktiskt använder.",
+      "ownership": "Du märker när det börjar bli trångt, planerar in rensningen och ser till att sakerna faktiskt lämnar huset. Din partner slipper känna att hemmet växer igen medan ingen gör något."
+    },
+    {
+      "name": "Hemberedskap",
+      "intro": "Att familjen klarar sig hemma i ungefär en vecka om el, vatten, betalningar eller butiker slutar fungera. Myndigheternas råd är att ha hemberedskap för minst en vecka.",
+      "tasks": [
+        "Ha vatten hemma i dunkar eller flaskor, ungefär tre liter per person och dygn",
+        "Ha mat som klarar sig utan kyl och går att äta utan att lagas",
+        "Ha en radio som går på batteri, vev eller solceller",
+        "Ha ficklampor, extra batterier, värmeljus och tändstickor",
+        "Ha kontanter i små valörer",
+        "Ha extra av mediciner, blöjor och annat som barnen behöver",
+        "Skriva upp viktiga telefonnummer på papper",
+        "Gå igenom förrådet en gång om året, till exempel under Beredskapsveckan i slutet av september"
+      ],
+      "value": "Ett längre strömavbrott eller en annan störning blir hanterbar, och ni slipper lösa allt i stunden med oroliga barn.",
+      "ownership": "Du ser till att förrådet finns, är komplett och inte har gått ut. Din partner behöver veta var sakerna står, men inte hålla reda på vad som saknas."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+@* Who has how many: a stacked bar plus a legend that carries the numbers. *@
+@model Dictionary<Owner, int>
+@{
+    var total = Math.Max(1, Model.Values.Sum());
+}
+<partial name="_Stack" model="Model" />
+<ul class="legend">
+    @foreach (var o in Family.Order)
+    {
+        var n = Model.GetValueOrDefault(o);
+        <li>@Family.Chip(o) <strong class="num">@n</strong> <span class="text-muted">@(n * 100 / total) %</span></li>
+    }
+</ul>

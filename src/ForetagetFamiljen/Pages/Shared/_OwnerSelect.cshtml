@@ -1,0 +1,15 @@
+@* The owner dropdown of one responsibility; a choice saves at once. ReturnUrl: where to land afterwards, when that is not the Ansvar page. *@
+@model (Responsibility R, string? ReturnUrl)
+@{
+    var r = Model.R;
+}
+<form method="post" asp-page="/Ansvar/Index" asp-page-handler="Owner" asp-route-id="@r.Id" asp-route-returnUrl="@Model.ReturnUrl">
+    <select name="owner" class="form-select form-select-sm owner-sel o-@Family.Css(r.Owner)" aria-label="Ansvarig för @r.Name"
+            onchange="this.form.requestSubmit()">
+        @foreach (var o in Enum.GetValues<Owner>())
+        {
+            <option value="@o" selected="@(o == r.Owner)">@Family.Name(o)</option>
+        }
+    </select>
+    <noscript><button class="btn btn-sm btn-outline-secondary mt-1">Spara</button></noscript>
+</form>

@@ -1,0 +1,20 @@
+@* How each parent feels, the choice of the step "avslut", inside the step form. *@
+@model MeetingPageModel
+<fieldset class="mb-3">
+    <legend class="col-form-label pt-0">Hur känns det just nu?</legend>
+    <p class="small text-muted mb-2">Svara var för sig. Det är till för att se hur det går över tid, inte för att jämföra.</p>
+    @foreach (var (who, field) in new[] { (Owner.Parent1, nameof(Model.Feel1)), (Owner.Parent2, nameof(Model.Feel2)) })
+    {
+        <div class="meeting-feel" role="radiogroup" aria-labelledby="@(field)-who">
+            <span id="@(field)-who">@Family.Name(who)</span>
+            @foreach (var f in Enum.GetValues<Feel>())
+            {
+                <div class="form-check form-check-inline">
+                    @* The field name varies, so the HTML helper and not asp-for; like asp-for it keeps what was chosen after a refused save. *@
+                    @Html.RadioButton(field, f, new { id = $"{field}-{f}", @class = "form-check-input" })
+                    <label for="@(field)-@f" class="form-check-label">@f.Label()</label>
+                </div>
+            }
+        </div>
+    }
+</fieldset>

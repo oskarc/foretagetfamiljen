@@ -1,0 +1,88 @@
+@* One to-do row. On the overview it also shows which responsibility it belongs to and who owns it. *@
+@model (TodoItem Todo, bool Overview)
+@{
+    var t = Model.Todo;
+    var today = Schedule.Today;
+    var overdue = !t.Done && t.Due < today;
+}
+<li>
+    <form method="post" asp-page="/Ansvar/Detalj" asp-page-handler="Done" asp-route-id="@t.ResponsibilityId"
+          asp-route-todoId="@t.Id" asp-route-returnUrl="@(Model.Overview ? (Context.Request.Path + Context.Request.QueryString).ToString() : null)">
+        <button class="btn btn-sm @(t.Done ? "btn-success" : "btn-outline-secondary")"
+                title="@(t.Done ? "Ångra" : t.Repeat == Repeat.None ? "Klar" : "Klar – flyttas till nästa gång")"
+                aria-label="@(t.Done ? "Markera som ej klar" : "Markera som klar"): @t.Title">✓</button>
+    </form>
+    <div class="grow">
+        <span class="@(t.Done ? "text-decoration-line-through text-muted" : "")">@t.Title</span>
+        @if (Model.Overview)
+        {
+            <a class="sub" asp-page="/Ansvar/Detalj" asp-route-id="@t.ResponsibilityId">@t.Responsibility!.Name</a>
+        }
+    </div>
+    @if (t.Repeat != Repeat.None)
+    {
+        <span class="small text-muted text-nowrap" title="Upprepas">↻ @t.Repeat.Label()</span>
+    }
+    @if (t.Due is DateOnly due)
+    {
+        var date = due.ToString(due.Year == today.Year ? "d MMM" : "d MMM yyyy");
+        if (overdue)
+        {
+            <span class="status status-critical text-nowrap" data-icon="!">Försenad @date</span>
+        }
+        else
+        {
+            <span class="small text-muted text-nowrap">@(due == today ? "Idag" : date)</span>
+        }
+    }
+    @if (Model.Overview)
+    {
+        @Family.Chip(t.Responsibility!.Owner)
+    }
+    else
+    {
+        <form method="post" asp-page-handler="DeleteTodo" asp-route-id="@t.ResponsibilityId" asp-route-todoId="@t.Id"
+              onsubmit="return confirm('Ta bort det här att göra?')">
+            <button class="btn btn-sm btn-link text-danger" aria-label="Ta bort: @t.Title">Ta bort</button>
+        </form>
+        if (!t.Done)
+        {
+            // After a refused save (DetaljModel.EditTodo) this row's form comes back open, with what was typed.
+            var edit = ViewData["EditTodo"] is TodoItem typed && typed.Id == t.Id ? typed : t;
+            <details id="t@(t.Id)" class="edit" open="@(edit != t)">
+                <summary aria-label="Ändra: @t.Title">Ändra</summary>
+                <form method="post" asp-page-handler="EditTodo" asp-route-id="@t.ResponsibilityId" asp-route-todoId="@t.Id"
+                      asp-fragment="t@(t.Id)" class="row g-2">
+                    <div class="col-md-6">
+                        <label for="t@(t.Id)-title" class="form-label small">Titel</label>
+                        <input id="t@(t.Id)-title" name="EditTodo.Title" value="@edit.Title" class="form-control" required maxlength="200" />
+                        @if (edit != t)
+                        {
+                            @Html.ValidationMessage("EditTodo.Title", new { @class = "text-danger" })
+                        }
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label for="t@(t.Id)-due" class="form-label small">Datum</label>
+                        <input id="t@(t.Id)-due" name="EditTodo.Due" type="date" value="@(edit.Due?.ToString("yyyy-MM-dd"))" class="form-control" />
+                        @if (edit != t)
+                        {
+                            @Html.ValidationMessage("EditTodo.Due", new { @class = "text-danger" })
+                        }
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label for="t@(t.Id)-repeat" class="form-label small">Upprepa</label>
+                        <select id="t@(t.Id)-repeat" name="EditTodo.Repeat" class="form-select">
+                            @foreach (var r in Enum.GetValues<Repeat>())
+                            {
+                                <option value="@r" selected="@(r == edit.Repeat)">@r.Label()</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-primary">Spara</button>
+                    </div>
+                </form>
+            </details>
+        }
+    }
+</li>

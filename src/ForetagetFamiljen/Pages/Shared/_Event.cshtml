@@ -1,0 +1,17 @@
+@* A calendar event as a compact item: time, VAB marker, title, owner (colour edge plus the name for screen readers). *@
+@model CalendarEvent
+<a class="item o-@Family.Css(Model.Who)" asp-page="/Kalender/Handelse" asp-route-id="@Model.Id"
+   title="@Model.Title · @Family.Name(Model.Who)@(Model.Vab ? " · VAB" : "")@(Model.RepeatWeekly ? " · varje vecka" : "")@(Model.RepeatYearly ? " · varje år" : "")">
+    <span class="t">@(Model.Start is TimeOnly s ? s.ToString("HH:mm") : "Heldag")</span>
+    @if (Model.Vab)
+    {
+        @* Before the title, so it survives when a narrow month cell cuts the title short. *@
+        <span class="border border-secondary rounded px-1 fw-semibold">VAB</span>
+    }
+    @Model.Title
+    @if (Model.RepeatWeekly || Model.RepeatYearly)
+    {
+        <span aria-hidden="true">↻</span>
+    }
+    <span class="visually-hidden">, @Family.Name(Model.Who)</span>
+</a>

@@ -1,0 +1,34 @@
+@page
+@model InstallningarModel
+@{
+    ViewData["Title"] = "Inställningar";
+}
+
+<header class="page-head">
+    <h1>Inställningar</h1>
+    <p>Namnen syns överallt där ansvar, rutiner och händelser fördelas.</p>
+</header>
+
+@if (Model.Saved)
+{
+    <p class="status status-good" data-icon="✓" role="status">Sparat.</p>
+}
+
+<form method="post" class="panel narrow">
+    <h2>Föräldrar</h2>
+    <div class="mb-3">
+        <label asp-for="Parent1" class="form-label">Förälder 1</label>
+        <input asp-for="Parent1" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Parent1" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Parent2" class="form-label">Förälder 2</label>
+        <input asp-for="Parent2" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Parent2" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary">Spara</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

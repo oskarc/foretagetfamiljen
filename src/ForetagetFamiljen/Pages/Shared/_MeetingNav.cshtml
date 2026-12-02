@@ -1,0 +1,31 @@
+@* The end of the step form: the note and the buttons. The page opens the form (id MeetingPageModel.FormId, handler Go),
+   puts the step's own fields first and calls this last. ViewData["NoteLabel"] is the label of the note. *@
+@model MeetingPageModel
+@{
+    var i = Model.StepIndex;
+}
+<input type="hidden" name="step" value="@i" />
+<div class="mb-3">
+    <label asp-for="Note" class="form-label">@ViewData["NoteLabel"]</label>
+    <textarea asp-for="Note" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Note" class="text-danger"></span>
+</div>
+<div class="meeting-nav">
+    @if (i > 0)
+    {
+        <button name="go" value="@(i - 1)" class="btn btn-outline-secondary">← Tillbaka</button>
+    }
+    @if (i < Model.Steps.Length - 1)
+    {
+        <button name="go" value="@(i + 1)" class="btn btn-primary">Nästa: @Model.Steps[i + 1].Title →</button>
+    }
+    else
+    {
+        <button asp-page-handler="Close" class="btn btn-primary">Avsluta mötet</button>
+    }
+    @* The text is read from data-confirm, as on the other pages. *@
+    <button asp-page-handler="Cancel" class="btn btn-sm btn-link text-muted ms-auto"
+            data-confirm="Ta bort det här mötet och dess anteckningar?" onclick="return confirm(this.dataset.confirm)">Avbryt mötet</button>
+</div>
+@* Without this the only way out that shows is the button that deletes the meeting. *@
+<p class="small text-muted mt-3 mb-0">Behöver ni pausa? Lämna bara sidan. Mötet ligger kvar och ni fortsätter där ni var.</p>

@@ -1,0 +1,251 @@
+@page
+@model ManadsmoteModel
+@{
+    ViewData["Title"] = "Månadsmöte";
+    const int MaxLinks = 8;
+}
+
+<header class="page-head">
+    <h1>Månadsmöte</h1>
+    <p class="cap">@Model.Today.ToString("MMMM yyyy")</p>
+</header>
+
+@if (Model.Meeting is not { } meeting)
+{
+    <partial name="_MeetingStart" model="Model" />
+}
+else
+{
+    var key = Model.Current.Key;
+    var until = Model.Until.ToString("d MMMM");
+    var backToFordela = Request.Path + "#fordela";
+
+    <div class="meeting">
+        <partial name="_MeetingSteps" model="Model" />
+
+        @* One step: its heading, what to do, what is needed for it, and last the step form. The to-do rows and the owner
+           controls post forms of their own, so everything with them stays above the step form: a form cannot sit inside another. *@
+        <section class="panel meeting-step">
+            @switch (key)
+            {
+                case "tack":
+                    ViewData["NoteLabel"] = "Det vi tackade för (om ni vill spara det)";
+                    <h2>Tack</h2>
+                    <p class="meeting-ask">Börja med ett tack. Säg var sin sak som den andra gjorde den här månaden och som du uppskattade.</p>
+                    break;
+
+                case "tillbaka":
+                    ViewData["NoteLabel"] = "Var blev det annorlunda, och varför? Vad ändrar vi till nästa månad?";
+                    <h2>Tillbakablick <a asp-page="/Moten/Index">Trender →</a></h2>
+                    <p class="meeting-ask">Titta på vad ni bestämde förra månadsmötet och på hur månaden blev.</p>
+                    @if (Model.Recent.FirstOrDefault() is { Notes.Count: > 0 } last)
+                    {
+                        <h3 class="day-label">Det här bestämde vi förra mötet <span class="num">@last.HeldOn.ToString("d MMMM")</span></h3>
+                        <partial name="_MeetingNotes" model="last" />
+                    }
+                    @* How the month went, week by week: each row opens what was written at that weekly meeting. *@
+                    <h3 class="day-label">Veckomöten senaste 30 dagarna <span class="num">@Model.WeeklyMeetings.Count</span></h3>
+                    @if (Model.WeeklyMeetings.Count == 0)
+                    {
+                        <p class="empty small">Inget veckomöte sparat de senaste 30 dagarna.</p>
+                    }
+                    else
+                    {
+                        <ul class="rows">
+                            @foreach (var w in Model.WeeklyMeetings)
+                            {
+                                <partial name="_MeetingRow" model="w" />
+                            }
+                        </ul>
+                    }
+                    <h3 class="day-label">Ansvar som ofta blir sena <span class="num">@Model.OftenLate.Count</span></h3>
+                    @if (Model.OftenLate.Count == 0)
+                    {
+                        <p class="empty small">Inget ansvar har blivit sent mer än en gång de senaste 90 dagarna.</p>
+                    }
+                    else
+                    {
+                        <p class="small">När ett ansvar ofta blir sent säger det något om ansvaret, inte om den som har det. Ska det delas upp, byta ägare eller få ett annat datum?</p>
+                        <ul class="rows">
+                            @foreach (var s in Model.OftenLate)
+                            {
+                                <li>
+                                    <a class="grow" asp-page="/Ansvar/Detalj" asp-route-id="@s.Id">@s.Name</a>
+                                    <span class="small text-muted text-nowrap num">@s.Late av @s.Total sena</span>
+                                </li>
+                            }
+                        </ul>
+                        <p class="small text-muted mt-2 mb-0">Räknat på det som bockats av de senaste 90 dagarna.</p>
+                    }
+                    break;
+
+                case "manad":
+                    ViewData["NoteLabel"] = "Det vi kom fram till";
+                    // The same rows under two headings. The yearly days come first: they are the ones that need a present or a party.
+                    var groups = new[]
+                    {
+                        ("Födelsedagar och årsdagar", Model.Events.Where(x => x.Event.RepeatYearly).ToList(), "Inga födelsedagar eller årsdagar inlagda för den här tiden."),
+                        ("Annat i kalendern", Model.Events.Where(x => !x.Event.RepeatYearly).ToList(), "Inget annat inplanerat."),
+                    };
+                    <h2>
+                        Månaden framåt
+                        <span class="small text-muted fw-normal">@Model.Today.ToString("d MMM") – @Model.Until.ToString("d MMM")</span>
+                    </h2>
+                    <p class="meeting-ask">Vad behöver bokas, köpas eller förberedas, och vem tar det?</p>
+                    <p class="small text-muted">Det som upprepas varje vecka visas inte här.</p>
+                    @foreach (var (label, items, empty) in groups)
+                    {
+                        <h3 class="day-label">@label <span class="num">@items.Count</span></h3>
+                        @if (items.Count == 0)
+                        {
+                            <p class="empty small">@empty</p>
+                        }
+                        else
+                        {
+                            <ul class="rows">
+                                @foreach (var (day, e) in items)
+                                {
+                                    <li>
+                                        <span class="time date">@day.ToString("ddd d'/'M")</span>
+                                        <a class="grow" asp-page="/Kalender/Handelse" asp-route-id="@e.Id">@e.Title</a>
+                                        @Family.Chip(e.Who)
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    }
+                    <p class="small text-muted mt-3 mb-0">En födelsedag lägger ni in som <a asp-page="/Kalender/Handelse">en händelse i kalendern</a> med kryssrutan Upprepa varje år ikryssad. Hela månaden ser ni i <a asp-page="/Kalender/Manad">kalendern</a>.</p>
+                    break;
+
+                case "gora":
+                    ViewData["NoteLabel"] = "Det vi kom fram till";
+                    <h2>Att göra <a asp-page="/Arshjul">Årshjul →</a></h2>
+                    <p class="meeting-ask">Gå igenom det som har datum till och med @until. Saknas något som kommer varje år?</p>
+                    <p class="small text-muted">Kom ni på något mer? Lägg till det under det <a asp-page="/Ansvar/Index">ansvar</a> det hör till, så får det en ägare.</p>
+                    @if (Model.Todos.Count == 0)
+                    {
+                        <p class="empty small">Inget att göra med datum den här tiden.</p>
+                    }
+                    else
+                    {
+                        <ul class="rows">
+                            @foreach (var t in Model.Todos)
+                            {
+                                <partial name="_Todo" model="(t, true)" />
+                            }
+                        </ul>
+                    }
+                    break;
+
+                case "fordelning":
+                    ViewData["NoteLabel"] = "Det vi kom fram till";
+                    <h2>Fördelning <a asp-page="/Ansvar/Index">Ansvar →</a></h2>
+                    <p class="meeting-ask">Känns fördelningen rimlig för er båda? Ge några ansvar utan ägare en ägare, några i taget.</p>
+                    <h3 class="day-label">Balans</h3>
+                    <partial name="_Balans" model="Model.Balance" />
+
+                    @* The id stays when nothing is left, so assigning the last one still lands here. *@
+                    <div id="fordela" class="mt-3">
+                        @if (Model.UnownedCount == 0)
+                        {
+                            <p class="empty small">Alla ansvar har en ägare.</p>
+                        }
+                        else
+                        {
+                            <h3 class="day-label">Fördela några till <span class="num">@Model.UnownedCount utan ägare</span></h3>
+                            <p class="small text-muted mb-1">Ta några i taget. Det som görs oftast kommer först.</p>
+                            <ul class="rows">
+                                @foreach (var r in Model.Unowned)
+                                {
+                                    <li>
+                                        @* The basis makes the two controls drop to a line of their own, together, when the panel is narrow. *@
+                                        <span class="grow" style="flex-basis:12rem">
+                                            <a asp-page="/Ansvar/Detalj" asp-route-id="@r.Id">@r.Name</a>
+                                            <span class="sub">@r.Rhythm.Label()</span>
+                                        </span>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <partial name="_OwnerSelect" model="(r, backToFordela)" />
+                                            @* The text is read from data-confirm, so a name with quotes in it cannot break out of the script. *@
+                                            <form method="post" asp-page="/Ansvar/Detalj" asp-page-handler="Delete" asp-route-id="@r.Id" asp-route-returnUrl="@backToFordela"
+                                                  data-confirm="Ta bort ansvaret @r.Name? Dess att göra och historik försvinner också. Det går inte att ångra."
+                                                  onsubmit="return confirm(this.dataset.confirm)">
+                                                <button class="btn btn-sm btn-link text-danger" aria-label="Gäller inte oss, ta bort: @r.Name">Gäller inte oss</button>
+                                            </form>
+                                        </div>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </div>
+
+                    <h3 class="day-label">Båda äger, ingen håller koll <span class="num">@Model.Unwatched.Count</span></h3>
+                    @if (Model.Unwatched.Count == 0)
+                    {
+                        <p class="empty small">Alla ansvar ni delar har någon som håller koll.</p>
+                    }
+                    else
+                    {
+                        <ul class="list-unstyled d-flex flex-wrap column-gap-3 row-gap-1 small mb-0">
+                            @foreach (var r in Model.Unwatched.Take(MaxLinks))
+                            {
+                                <li><a asp-page="/Ansvar/Detalj" asp-route-id="@r.Id">@r.Name</a></li>
+                            }
+                            @if (Model.Unwatched.Count > MaxLinks)
+                            {
+                                <li><a asp-page="/Ansvar/Index">och @(Model.Unwatched.Count - MaxLinks) till</a></li>
+                            }
+                        </ul>
+                    }
+
+                    <h3 class="day-label">VAB i år</h3>
+                    @if (Model.Vab.Count == 0)
+                    {
+                        <p class="empty small">Inga VAB-dagar hittills i år.</p>
+                    }
+                    else
+                    {
+                        <ul class="legend mt-0">
+                            @foreach (var o in Family.Order)
+                            {
+                                var n = Model.Vab.GetValueOrDefault(o);
+                                // The two parents always, so a 0 next to a 9 is visible; Båda and Ej fördelat only when they have any.
+                                if (n == 0 && (o is Owner.Both or Owner.Unassigned)) continue;
+                                <li>@Family.Chip(o) <strong class="num">@n</strong> @(n == 1 ? "dag" : "dagar")</li>
+                            }
+                        </ul>
+                    }
+                    <p class="small text-muted mt-2 mb-0">En VAB-dag lägger ni in som <a asp-page="/Kalender/Handelse">en händelse i kalendern</a> med kryssrutan VAB ikryssad, på den förälder som var hemma.</p>
+                    break;
+
+                case "avslut":
+                    ViewData["NoteLabel"] = "Något att komma ihåg till nästa möte";
+                    <h2>Avslut</h2>
+                    <p class="meeting-ask">Sammanfatta: vad tar var och en med sig från mötet?</p>
+                    <h3 class="day-label">Det ni har skrivit på mötet</h3>
+                    @if (meeting.Notes.Count == 0)
+                    {
+                        <p class="empty small">Inget skrivet på det här mötet.</p>
+                    }
+                    else
+                    {
+                        <partial name="_MeetingNotes" model="meeting" />
+                    }
+                    break;
+            }
+
+            <form method="post" asp-page-handler="Go" id="@MeetingPageModel.FormId" class="meeting-form">
+                @switch (key)
+                {
+                    case "tillbaka":
+                        <partial name="_MeetingFollowed" model="Model" />
+                        break;
+
+                    case "avslut":
+                        <partial name="_MeetingFeel" model="Model" />
+                        break;
+                }
+                <partial name="_MeetingNav" model="Model" />
+            </form>
+        </section>
+    </div>
+}

@@ -1,0 +1,59 @@
+@page
+@model ManadModel
+@using System.Globalization
+@{
+    ViewData["Title"] = Model.First.ToString("MMMM yyyy");
+    var fmt = CultureInfo.CurrentCulture.DateTimeFormat;
+    const int MaxPerDay = 4;
+}
+
+<header class="page-head">
+    <div class="head-row">
+        <h1 class="cap">@Model.First.ToString("MMMM yyyy")</h1>
+        <a class="btn btn-sm btn-outline-secondary" asp-route-datum="@Model.First.AddMonths(-1).ToString("yyyy-MM-dd")">← Föregående</a>
+        <a class="btn btn-sm btn-outline-secondary" asp-page="Manad">Denna månad</a>
+        <a class="btn btn-sm btn-outline-secondary" asp-route-datum="@Model.First.AddMonths(1).ToString("yyyy-MM-dd")">Nästa →</a>
+        @* The date this page was opened with: back to the week one came from, or this week for "Denna månad". *@
+        <a class="btn btn-sm btn-outline-secondary" asp-page="Index" asp-route-datum="@(Request.Query["datum"])">Vecka</a>
+        <a class="btn btn-sm btn-primary" asp-page="Handelse">Ny händelse</a>
+    </div>
+</header>
+
+<partial name="_CalLegend" />
+
+<div class="month-wrap">
+    <div class="month">
+        <div class="dow" title="Vecka">v.</div>
+        @foreach (var d in Schedule.WeekDays)
+        {
+            <div class="dow">@fmt.GetAbbreviatedDayName(d)</div>
+        }
+        @for (var w = 0; w < Model.Weeks; w++)
+        {
+            var monday = Model.Start.AddDays(7 * w);
+            <a class="wk" asp-page="Index" asp-route-datum="@monday.ToString("yyyy-MM-dd")"
+               aria-label="Vecka @ISOWeek.GetWeekOfYear(monday.ToDateTime(TimeOnly.MinValue))">@ISOWeek.GetWeekOfYear(monday.ToDateTime(TimeOnly.MinValue))</a>
+            @for (var i = 0; i < 7; i++)
+            {
+                var day = monday.AddDays(i);
+                var events = Schedule.On(Model.Events, day).ToList();
+                var more = events.Count - MaxPerDay;
+                <div class="mday @(day.Month != Model.First.Month ? "out" : "") @(day == Model.Today ? "today" : "")"
+                     aria-current="@(day == Model.Today ? "date" : null)">
+                    <a class="dnum" asp-page="Handelse" asp-route-datum="@day.ToString("yyyy-MM-dd")"
+                       title="Ny händelse @day.ToString("d MMMM")" aria-label="@day.ToString("dddd d MMMM"), ny händelse">@day.Day</a>
+                    @* Only shown on phones, where the month becomes a list and loses its weekday header. *@
+                    <span class="mdow" aria-hidden="true">@fmt.GetAbbreviatedDayName(day.DayOfWeek)</span>
+                    @foreach (var e in events.Take(MaxPerDay))
+                    {
+                        <partial name="_Event" model="e" />
+                    }
+                    @if (more > 0)
+                    {
+                        <a class="small text-muted d-block mt-1" asp-page="Index" asp-route-datum="@day.ToString("yyyy-MM-dd")">+@more till</a>
+                    }
+                </div>
+            }
+        }
+    </div>
+</div>

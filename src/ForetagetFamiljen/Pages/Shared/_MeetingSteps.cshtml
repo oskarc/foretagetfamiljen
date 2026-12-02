@@ -1,0 +1,35 @@
+@* The progress above every step of an open meeting. Each step is a button that submits the step form from outside it (form="..."),
+   so what is typed on the current step is saved when jumping to another. *@
+@model MeetingPageModel
+@{
+    var i = Model.StepIndex;
+    var last = Model.Steps.Length - 1;
+    var started = Model.Meeting!.HeldOn;
+}
+<nav class="meeting-steps" aria-label="Mötets steg">
+    <p>
+        Steg @(i + 1) av @Model.Steps.Length
+        @if (started < Model.Today)
+        {
+            <text>· Påbörjat @started.ToString("dddd d'/'M")</text>
+        }
+    </p>
+    @* Enter in a form presses its first button in the page, which would be step 1 below. This one comes first, so Enter means Nästa. *@
+    <button form="@MeetingPageModel.FormId" name="go" value="@Math.Min(i + 1, last)" class="visually-hidden" tabindex="-1" aria-hidden="true">Nästa</button>
+    @* shortcut: the ticks follow the position, so jumping back unticks the later steps, store the furthest step reached if that confuses *@
+    <ol>
+        @for (var n = 0; n <= last; n++)
+        {
+            <li>
+                <button form="@MeetingPageModel.FormId" name="go" value="@n" class="@(n < i ? "done" : null)" aria-current="@(n == i ? "step" : null)">
+                    <span aria-hidden="true">@(n < i ? "✓" : n + 1)</span>
+                    @Model.Steps[n].Title
+                    @if (n < i)
+                    {
+                        <span class="visually-hidden">(klart)</span>
+                    }
+                </button>
+            </li>
+        }
+    </ol>
+</nav>

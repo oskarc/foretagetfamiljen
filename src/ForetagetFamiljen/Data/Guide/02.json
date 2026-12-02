@@ -1,0 +1,105 @@
+{
+  "name": "Förskola och skolstart",
+  "intro": "Kontakten med förskolan och förberedelserna inför skolstarten. Här samlas information, datum, samtal och ansökningar, ofta med fasta sista dagar.",
+  "tasks": [
+    "Läsa och sortera information från förskolan",
+    "Hålla koll på stängningsdagar och andra datum",
+    "Anmäla frånvaro och ledighet",
+    "Gå på utvecklingssamtal och föräldramöten",
+    "Söka skola och fritids i tid"
+  ],
+  "value": "Inga datum missas, barnet får en trygg övergång till skolan och ni kan planera jobbet runt stängningsdagarna i god tid.",
+  "ownership": "Den som äger området är familjens länk till förskolan och skolan: läser allt, för in datum i kalendern och ser till att ansökningar skickas i tid. Den andra föräldern behöver inte hålla koll på varje veckobrev eller ansökningsperiod.",
+  "responsibilities": [
+    {
+      "name": "Läsa information från förskolan",
+      "intro": "Veckobrev, meddelanden i förskolans app, mejl och lappar i hallen. Någon behöver läsa allt och plocka ut det som kräver något av er.",
+      "tasks": [
+        "Läsa meddelanden och veckobrev när de kommer",
+        "Föra in datum och händelser i familjekalendern",
+        "Svara på frågor och lappar som kräver svar",
+        "Hålla koll på vad som ska med till utflykter och temadagar",
+        "Berätta det viktigaste för den andra föräldern",
+        "Stå som första kontakt hos förskolan, så att de ringer och skriver till dig först"
+      ],
+      "value": "Barnet har med sig rätt saker på rätt dag, och ni missar varken utflykten, fotograferingen eller sista svarsdagen.",
+      "ownership": "Du läser allt som kommer från förskolan och gör om det till datum, uppgifter och korta besked hemma. Din partner kan lita på att det viktiga står i kalendern utan att själv läsa varje utskick."
+    },
+    {
+      "name": "Hålla koll på stängningsdagar",
+      "intro": "Förskolan har planeringsdagar och kan ha stängt eller slå ihop avdelningar under sommaren och kring helger. De dagarna behöver lösas i god tid.",
+      "tasks": [
+        "Ta reda på årets stängningsdagar, kolla med förskolan",
+        "Lägga in dem i familjekalendern direkt",
+        "Bestämma vem som är ledig eller ordna barnvakt",
+        "Ta upp sommarens stängning i god tid inför semesterplaneringen"
+      ],
+      "value": "Stängningsdagar blir planerade lediga dagar i stället för stressade lösningar kvällen innan.",
+      "ownership": "Du ser till att varje stängningsdag har en lösning långt i förväg och tar upp det med din partner när ni behöver bestämma vem som är ledig. Datumen ligger hos dig, inte i huvudet på er båda."
+    },
+    {
+      "name": "Anmäla ledighet och frånvaro",
+      "intro": "Att meddela förskolan när barnet är sjukt eller ledigt och lämna in schema och semesterplaner när förskolan frågar. I förskoleklassen gäller skolplikt, och ledighet söks då hos rektorn.",
+      "tasks": [
+        "Sjukanmäla enligt förskolans rutin",
+        "Lämna in vistelsetider och ändringar i schemat",
+        "Svara när förskolan frågar om semester och lov",
+        "Söka ledighet hos rektorn när barnet har börjat förskoleklass"
+      ],
+      "value": "Förskolan kan planera bemanning och mat, och ni behåller ett gott samarbete med personalen.",
+      "ownership": "Du ser till att förskolan vet när barnet kommer och inte, att schemat stämmer och att frågan om sommaren besvaras i tid. Rutinen för sjukanmälan är tydlig, så din partner vet exakt vad som gäller de morgnar hen är hemma med barnet."
+    },
+    {
+      "name": "Utvecklingssamtal",
+      "intro": "Ett samtal med förskolan om hur barnet utvecklas, trivs och fungerar i gruppen, oftast en gång per år.",
+      "tasks": [
+        "Boka tid när förskolan erbjuder det",
+        "Fundera tillsammans på vad ni vill ta upp",
+        "Fylla i eventuella frågeformulär i förväg",
+        "Anteckna det viktigaste under samtalet",
+        "Följa upp det ni kommit överens om"
+      ],
+      "value": "Ni får en bild av barnets vardag som ni annars inte ser, och kan fånga upp sådant som behöver stöd tidigt.",
+      "ownership": "Du bokar tiden, samlar era frågor och ser till att det ni kommer överens om med förskolan blir av. Gärna går ni båda, men ingen behöver undra om samtalet är bokat eller vad som sades."
+    },
+    {
+      "name": "Föräldramöten",
+      "intro": "Möten där förskolan eller skolan berättar om verksamheten, planer och förändringar. De ligger ofta på kvällstid och kommer ibland med kort varsel.",
+      "tasks": [
+        "Föra in mötet i kalendern",
+        "Bestämma vem som går och ordna barnvakt vid behov",
+        "Gå på mötet eller se till att någon av er gör det",
+        "Återberätta det viktiga och föra in nya datum"
+      ],
+      "value": "Ni vet vad som händer i barnets vardag och kan påverka det som rör er, även när bara en av er är på plats.",
+      "ownership": "Du ser till att familjen är representerad och att informationen kommer hem. Din partner får en kort sammanfattning och behöver inte gå på varje möte för att hänga med."
+    },
+    {
+      "name": "Skolval och skolstart",
+      "intro": "Övergången till förskoleklass, som börjar på hösten det år barnet fyller sex. Det innebär att välja skola, söka i tid och förbereda barnet på det nya.",
+      "tasks": [
+        "Ta reda på hur skolvalet går till i er kommun",
+        "Besöka skolor och gå på informationsträffar",
+        "Ställa barnet i kö till fristående skolor i god tid",
+        "Göra skolvalet när kommunen öppnar ansökan",
+        "Hålla koll på besked, inskolning och första skoldagen",
+        "Förbereda barnet på skolan, skolvägen och nya rutiner"
+      ],
+      "value": "Barnet hamnar i en skola ni har valt medvetet, och starten blir trygg i stället för hastig.",
+      "ownership": "Du tar reda på när ansökan öppnar, vilka köer som finns och vad som gäller i kommunen, och tar fram underlag så att ni kan bestämma tillsammans. Den andra föräldern behöver inte bevaka datum eller hålla reda på blanketter."
+    },
+    {
+      "name": "Ansökan om fritids",
+      "intro": "Fritidshemmet tar hand om barnet före och efter skoldagen och under lov. Platsen söks ofta separat från skolvalet, så kolla med kommunen när och hur.",
+      "tasks": [
+        "Ta reda på hur och när ansökan görs i er kommun",
+        "Söka fritidsplats i god tid före skolstarten",
+        "Kolla när förskoleplatsen upphör och fritids börjar",
+        "Säga upp förskoleplatsen enligt kommunens regler",
+        "Lämna inkomstuppgift för avgiften"
+      ],
+      "value": "Barnet har en plats före och efter skolan från första dagen, och sommaren mellan förskola och skola blir inte ett glapp i omsorgen.",
+      "ownership": "Du ser till att ansökan skickas i tid, att det inte blir några dagar utan omsorg vid övergången och att uppsägning och avgift blir rätt. Din partner kan räkna med att platsen finns när skolan börjar."
+    }
+  ]
+}

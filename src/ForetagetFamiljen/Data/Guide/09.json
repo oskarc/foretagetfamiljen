@@ -1,0 +1,92 @@
+{
+  "name": "Semester och resor",
+  "intro": "Semestrar, resor och lov. Med barn i förskola och snart i skola behöver ledigheterna pusslas ihop med jobb, förskola och fritids.",
+  "tasks": [
+    "Hitta resmål och bestämma upplägg",
+    "Boka resor och boende",
+    "Samordna ledigheterna med era arbetsgivare",
+    "Packa och hålla ordning på reseutrustningen",
+    "Planera lov och sommar"
+  ],
+  "value": "Ledigheterna blir vila och tid tillsammans i stället för stress, och bokningarna görs innan priserna stiger och platserna tar slut.",
+  "ownership": "Den som äger området tar initiativ i god tid, tar fram alternativ och ser till att det ni bestämt blir bokat och packat. Den andra föräldern är med och väljer men behöver inte driva planeringen.",
+  "responsibilities": [
+    {
+      "name": "Hitta resmål och semesteralternativ",
+      "intro": "Att ta fram förslag på resor och ledigheter som passar familjen, barnens ålder och budgeten.",
+      "tasks": [
+        "Fråga hela familjen vad ni vill få ut av ledigheten",
+        "Ta fram några alternativ med kostnad och restid",
+        "Väga in barnens ålder, ork och sovtider",
+        "Kolla pass, id-kort och eventuella vaccinationer",
+        "Bestämma tillsammans"
+      ],
+      "value": "Ni hittar resor som fungerar för både vuxna och barn, och beslutet blir enklare när det finns konkreta alternativ.",
+      "ownership": "Du drar igång planeringen långt i förväg och tar fram förslag. Din partner får välja bland genomtänkta alternativ i stället för att börja från noll."
+    },
+    {
+      "name": "Boka boende och resor",
+      "intro": "Bokningar av resa, boende, hyrbil och annat som behövs när resmålet är bestämt.",
+      "tasks": [
+        "Boka resa och boende",
+        "Kontrollera avbokningsregler och reseskydd",
+        "Beställa EU-kort från Försäkringskassan inför resor inom EU",
+        "Samla bokningsbekräftelser på ett ställe",
+        "Boka bilstolar till hyrbilen eller ta med egna"
+      ],
+      "value": "Resan blir av till rätt pris, och alla papper finns när ni behöver dem.",
+      "ownership": "Du sköter bokningarna och håller ordning på bekräftelser, tider och villkor. Din partner behöver inte leta i mejlen efter incheckningstiden."
+    },
+    {
+      "name": "Samordna semesterledighet",
+      "intro": "Att få ihop båda föräldrarnas semester med förskolans stängning, loven och familjens planer.",
+      "tasks": [
+        "Ta reda på när era arbetsgivare vill ha semesteransökan",
+        "Stämma av sommarplaneringen med förskolan eller fritids",
+        "Bestämma vilka veckor ni är lediga tillsammans och vilka ni delar upp",
+        "Lämna in ansökningarna i tid",
+        "Planera in föräldradagar som komplement"
+      ],
+      "value": "Ni får tid tillsammans som familj, och barnen har alltid en vuxen hemma när förskolan har stängt.",
+      "ownership": "Du ser till att planen finns och att båda ansökningarna lämnas in i tid. Din partner behöver inte förhandla med sin chef utan underlag."
+    },
+    {
+      "name": "Barnens packning",
+      "intro": "Att packa det barnen behöver på resan och under vistelsen: kläder, gosedjur, mediciner och sådant som håller dem sysselsatta.",
+      "tasks": [
+        "Ha en packlista för barnen som kan användas igen",
+        "Packa kläder efter väder och aktiviteter",
+        "Ta med mediciner, plåster och termometer",
+        "Packa sysselsättning och mellanmål till resan",
+        "Ha med gosedjur och annat som gör det tryggt att sova borta"
+      ],
+      "value": "Resan börjar lugnt, och ingen behöver köpa ett nytt gosedjur på flygplatsen.",
+      "ownership": "Du skriver listan, packar eller låter barnen packa med stöd och kontrollerar innan ni åker. Din partner kan packa sin egen väska och lita på att barnens saker är med."
+    },
+    {
+      "name": "Reseutrustning",
+      "intro": "Väskor, resesäng, vagn, bärsele, campingutrustning och annat som används på resor och behöver finnas och fungera.",
+      "tasks": [
+        "Hålla koll på vad familjen har och var det förvaras",
+        "Köpa, låna eller hyra det som saknas",
+        "Laga eller ersätta det som gått sönder",
+        "Rensa bort det barnen har vuxit ifrån"
+      ],
+      "value": "Utrustningen finns och fungerar när ni ska iväg, och ni slipper köpa nytt i sista stund.",
+      "ownership": "Du vet vad som finns i förrådet och i vilket skick det är. Din partner behöver inte leta efter resesängen kvällen före avresan."
+    },
+    {
+      "name": "Planera lov och sommarledighet",
+      "intro": "Lov och långa ledigheter behöver planeras: vem är ledig, vem tar hand om barnen och vad ska ni göra. När barnet börjar skolan tillkommer höstlov, jullov, sportlov och påsklov.",
+      "tasks": [
+        "Föra in lov och stängningsdagar i kalendern, kolla med kommunen",
+        "Bestämma vem som är ledig vilka veckor",
+        "Anmäla barnet till fritids under loven i tid",
+        "Planera aktiviteter, läger eller tid med släkten",
+        "Använda sparade föräldradagar för att täcka luckor"
+      ],
+      "value": "Loven blir planerade och roliga i stället för en vecka då båda försöker jobba hemifrån och samtidigt ta hand om barnen.",
+      "ownership": "Du ser loven långt innan de kommer och tar fram en plan för vem som gör vad. Din partner slipper upptäcka i februari att sportlovet börjar nästa vecka."
+    }
+  ]
+}

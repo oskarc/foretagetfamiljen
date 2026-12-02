@@ -1,0 +1,79 @@
+{
+  "name": "Tillfälliga projekt",
+  "intro": "Större projekt som inte hör till vardagen men tar tid och kraft medan de pågår: renoveringar, större inköp, försäljningar och annat.",
+  "tasks": [
+    "Bestämma vad ni vill göra och vad det får kosta",
+    "Ta fram underlag och jämföra alternativ",
+    "Hålla i kontakterna med företag och säljare",
+    "Följa upp tidsplan och budget",
+    "Avsluta projektet ordentligt"
+  ],
+  "value": "Projekten blir klara i stället för halvfärdiga, och vardagen påverkas så lite som möjligt.",
+  "ownership": "Varje projekt behöver en ägare som driver det från idé till avslut och tar upp större beslut med den andra. Den andra föräldern behöver inte hålla reda på alla trådar. Förarbetet ingår i ansvaret: du tar reda på alternativen och lägger fram ett förslag, så att din partner kan ta ställning utan att göra om jobbet.",
+  "responsibilities": [
+    {
+      "name": "Renovering och kontakt med entreprenörer",
+      "intro": "Större renoveringar av till exempel kök eller badrum, med offerter, avtal och kontakt med entreprenörer medan arbetet pågår.",
+      "tasks": [
+        "Ta in flera offerter och kontrollera F-skatt och referenser",
+        "Kolla med kommunen om det krävs bygglov eller anmälan",
+        "Skriva ett tydligt avtal med tidsplan och betalplan",
+        "Anlita behöriga företag för el och våtrum",
+        "Följa upp arbetet och göra en slutbesiktning",
+        "Spara fakturor för ROT-avdraget och en framtida försäljning"
+      ],
+      "value": "Renoveringen blir som ni har tänkt, inom budget och med papper på att arbetet är rätt utfört.",
+      "ownership": "Du är entreprenörens kontaktperson, svarar på frågor, bevakar tidsplanen och tar upp större val med din partner. Din partner behöver inte ringa runt eller hålla reda på vem som ska komma när."
+    },
+    {
+      "name": "Inredningsprojekt",
+      "intro": "Att möblera om, måla, inreda barnrummet eller byta möbler. Mindre än en renovering men ändå något som behöver planeras.",
+      "tasks": [
+        "Bestämma tillsammans vad ni vill åstadkomma",
+        "Mäta och planera",
+        "Köpa material och möbler",
+        "Göra jobbet själva eller boka hjälp",
+        "Ta hand om det som ska bort"
+      ],
+      "value": "Hemmet blir mer funktionellt och trivsamt, och barnen får rum som passar deras ålder.",
+      "ownership": "Du driver projektet framåt, stämmer av med din partner vid viktiga val och ser till att det blir klart. Ingen behöver leva med en halvmålad vägg i månader."
+    },
+    {
+      "name": "Större inköp",
+      "intro": "Inköp där det lönar sig att läsa på och jämföra, som vitvaror, bil, möbler eller elektronik.",
+      "tasks": [
+        "Ta reda på vad ni behöver och sätta en budget",
+        "Jämföra alternativ, priser och omdömen",
+        "Köpa och ordna leverans",
+        "Spara kvitton och garantibevis",
+        "Känna till att reklamationsrätten gäller i tre år"
+      ],
+      "value": "Ni gör genomtänkta köp som håller, och vet vad som gäller om något går sönder.",
+      "ownership": "Du gör grundarbetet och tar fram två eller tre alternativ som ni sedan väljer mellan tillsammans. Din partner behöver inte läsa tester och jämförelser själv. Förarbetet ingår i ansvaret: du lägger också fram ett förslag, så att din partner kan ta ställning utan att göra om jobbet."
+    },
+    {
+      "name": "Försäljning av saker",
+      "intro": "Att sälja möbler, barnsaker, cyklar och annat ni inte längre behöver, via annonser eller på loppis.",
+      "tasks": [
+        "Bestämma vad som ska säljas",
+        "Fotografera och skriva annonser",
+        "Svara på frågor och boka tid för hämtning",
+        "Sänka priset eller skänka bort det som inte säljs"
+      ],
+      "value": "Mindre saker i hemmet och lite pengar tillbaka, och sakerna kommer till nytta hos någon annan.",
+      "ownership": "Du tar hand om hela försäljningen från annons till hämtning. Din partner behöver inte svara på frågor om cykelns skick eller vänta in köpare."
+    },
+    {
+      "name": "Övriga familjeprojekt",
+      "intro": "Allt annat som under en period kräver tid och planering: en flytt, ett stort kalas, en trädgårdsplan eller ett nytt husdjur.",
+      "tasks": [
+        "Beskriva vad projektet ska leda till",
+        "Dela upp det i steg",
+        "Fördela uppgifter och sätta datum",
+        "Följa upp och avsluta"
+      ],
+      "value": "Projekt som annars bara blir prat blir faktiskt av.",
+      "ownership": "Du äger projektet från idé till avslut och håller din partner uppdaterad. De stora besluten tar ni tillsammans, men bara en av er behöver bära planen."
+    }
+  ]
+}

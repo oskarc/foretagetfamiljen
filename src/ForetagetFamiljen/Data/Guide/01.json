@@ -1,0 +1,104 @@
+{
+  "name": "Barnens kläder och utrustning",
+  "intro": "Allt barnen har på sig och behöver för förskolan, vädret och leken. Kläder, skor och ytterkläder som hela tiden behöver bytas ut i takt med att barnen växer.",
+  "tasks": [
+    "Ha koll på vad som finns och vilka storlekar som gäller just nu",
+    "Köpa kläder, skor och ytterkläder innan det blir akut",
+    "Byta garderob inför varje årstid",
+    "Hålla förskolans fack fyllt med extrakläder",
+    "Märka det som lämnar hemmet",
+    "Rensa ut det som blivit för litet"
+  ],
+  "value": "Barnen har kläder som passar och håller dem varma och torra oavsett väder. Morgnarna går smidigare när rätt saker finns på rätt plats, och ni slipper panikköp när första snön kommer.",
+  "ownership": "Den som äger området märker när byxorna blir för korta och vantarna tar slut, planerar inköpen och håller förskolans fack påfyllt. Den andra föräldern behöver inte fundera på storlekar, säsongsbyten eller vad som saknas i hallen.",
+  "responsibilities": [
+    {
+      "name": "Inventera kläder och storlekar",
+      "intro": "Att regelbundet gå igenom vad barnen har, vad som fortfarande passar och vad som behöver köpas. Det är grunden för alla andra beslut om kläder.",
+      "tasks": [
+        "Prova och gå igenom kläderna några gånger per år",
+        "Notera aktuella storlekar på kläder, skor och vantar",
+        "Skriva en lista över vad som saknas inför nästa säsong",
+        "Kolla vad som finns i sparlådor eller kan ärvas från syskon och släkt"
+      ],
+      "value": "Ni köper det som behövs och inget annat. Det sparar både pengar och onödiga vändor till affären, och barnen slipper gå i kläder som stramar eller skaver.",
+      "ownership": "Att äga det här betyder att du vet vilka storlekar barnen har just nu och vad som fattas, och att listan uppdateras när något ändras. Din partner kan köpa ett par strumpor eller svara mormor om storlekar utan att först fråga dig."
+    },
+    {
+      "name": "Köpa kläder",
+      "intro": "Inköp av vardagskläder, ytterkläder och underkläder till barnen, helst innan behovet blir akut och med både budget och slitage i åtanke.",
+      "tasks": [
+        "Köpa utifrån inventeringslistan",
+        "Hålla utkik efter rea och begagnat",
+        "Prioritera ytterkläder som klarar förskolans utevistelse",
+        "Lämna tillbaka eller byta det som inte passar",
+        "Hålla reda på vad som redan är köpt så att det inte blir dubbelt"
+      ],
+      "value": "Barnen har kläder som fungerar för både lek och väder, och hushållet slipper dyra snabbköp i sista stund.",
+      "ownership": "Du ser till att det som behövs blir köpt i tid och inom den budget ni kommit överens om. Ingen ska behöva upptäcka en morgon att det inte finns ett par hela byxor kvar."
+    },
+    {
+      "name": "Köpa skor",
+      "intro": "Barnfötter växer snabbt och skorna behöver bytas oftare än man tror. Det gäller allt från innetofflor till vinterkängor och stövlar.",
+      "tasks": [
+        "Mäta fötterna med jämna mellanrum",
+        "Köpa vinterkängor, stövlar, sommarskor och innetofflor",
+        "Se till att barnet har inneskor på förskolan som passar",
+        "Kontrollera slitage, sulor och kardborreband"
+      ],
+      "value": "Skor som passar gör att barnen kan springa, leka och vara ute länge utan att frysa om fötterna eller få skavsår.",
+      "ownership": "Du håller koll på när det är dags att mäta igen och köper nya skor innan de gamla börjar klämma. Den andra föräldern behöver inte känna på tårna i hallen eller minnas vilken storlek barnet hade i fjol."
+    },
+    {
+      "name": "Säsongsanpassa barnens garderob",
+      "intro": "Att plocka fram och packa undan kläder när årstiden skiftar, så att barnen har rätt saker till hands när vädret slår om.",
+      "tasks": [
+        "Plocka fram vinterkläder i god tid före första kylan",
+        "Packa undan det som inte används just nu",
+        "Tvätta och laga innan kläderna läggs i förrådet",
+        "Byta regnkläder, overaller och mössor efter säsong",
+        "Se över vad som hänger i hallen"
+      ],
+      "value": "Hallen fungerar året runt, och ingen behöver leta efter vantarna i en kartong i förrådet en kall morgon i november.",
+      "ownership": "Du bevakar väderomslagen och gör bytet innan det behövs. Din partner kan räkna med att rätt jacka hänger på kroken och att sommarkläderna ligger tvättade och sorterade när de ska fram igen."
+    },
+    {
+      "name": "Förskolans extrakläder",
+      "intro": "Förskolan vill att varje barn har ombyten på plats. Facket eller lådan behöver fyllas på när något har gått åt, blivit för litet eller inte passar årstiden.",
+      "tasks": [
+        "Ta reda på vilka ombyten förskolan vill ha",
+        "Fylla på efter att barnet har fått byta",
+        "Byta storlek och årstid i facket",
+        "Ta hem blöta och smutsiga kläder",
+        "Ha regnkläder, stövlar och vantar på plats"
+      ],
+      "value": "Barnet har alltid något torrt att byta till, och personalen slipper låna ut kläder eller ringa hem.",
+      "ownership": "Du kikar i facket regelbundet, ser vad som fattas och fyller på innan förskolan behöver påminna. Den som lämnar eller hämtar kan göra det utan att undra om det finns ombyte."
+    },
+    {
+      "name": "Märka kläder",
+      "intro": "Namnlappar eller märkpenna på allt som lämnar hemmet. På förskolan finns många likadana mössor, vantar och overaller.",
+      "tasks": [
+        "Märka nya kläder, skor och ytterkläder direkt när de köps",
+        "Ha namnlappar och märkpenna hemma",
+        "Märka matlåda, vattenflaska och gosedjur som följer med",
+        "Komplettera när märkningen har tvättats bort"
+      ],
+      "value": "Sakerna kommer tillbaka i stället för att försvinna i hittegodslådan, och ni köper inte samma sak två gånger.",
+      "ownership": "Inget nytt hamnar i förskolans hall utan namn, eftersom du märker det redan hemma. Din partner slipper fundera på om de nya vantarna är märkta, och ingen av er behöver leta i hittegodset."
+    },
+    {
+      "name": "Rensa, sälja och skänka urvuxet",
+      "intro": "Kläder och skor som barnen har vuxit ur tar snabbt plats. Här handlar det om att sortera ut dem och se till att de kommer till användning igen.",
+      "tasks": [
+        "Sortera ut urvuxet i samband med säsongsbytet",
+        "Bestämma vad som sparas till syskon eller släkt",
+        "Sälja på loppis eller via köp- och säljgrupper",
+        "Skänka det som inte säljs till en klädinsamling",
+        "Slänga det som är för slitet"
+      ],
+      "value": "Garderoberna blir lättare att hålla i ordning, det kommer tillbaka lite pengar och kläderna gör nytta hos någon annan.",
+      "ownership": "Du ser till att påsarna med urvuxet inte blir stående i förrådet i månader utan faktiskt säljs, skänks eller sparas. Den andra föräldern behöver inte ta ställning till varje plagg, bara till det som är värt att spara."
+    }
+  ]
+}
